@@ -1,0 +1,32 @@
+{
+  "nom": "Millefeuille d'aubergine à la crème de chèvre",
+  "categorie": "Plat principal",
+  "types": ["Végétarien"],
+  "portions": 4,
+  "temps_preparation": 20,
+  "temps_cuisson": 30,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 2, "nom": "Aubergine"},
+    {"quantite": 2, "nom": "Fromage frais de brebis", "precision": "ou chèvre frais", "rayon": "Fromages"},
+    {"quantite": 5, "unite": "gousse", "nom": "Ail"},
+    {"quantite": 20, "unite": "g", "nom": "Amandes effilées", "rayon": "Épicerie sucrée"},
+    {"quantite": 60, "unite": "g", "nom": "Abricots secs", "rayon": "Épicerie sucrée"},
+    {"quantite": 4, "unite": "brin", "nom": "Thym"},
+    {"quantite": 1, "nom": "Salade verte", "precision": "de saison", "rayon": "Légumes"},
+    {"quantite": 2, "nom": "Brioche au sésame", "rayon": "Boulangerie"},
+    {"quantite": 10, "unite": "cl", "nom": "Huile d'olive"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Coupez l'aubergine en rondelles d'environ 5 mm. Épluchez l'ail et coupez les abricots en dés. Tranchez la brioche en deux dans la largeur, puis recoupez chaque morceau en deux dans l'épaisseur.",
+    "Chauffez l'huile d'olive dans une petite casserole à feu doux et ajoutez l'ail. Quand l'huile crépite légèrement, coupez le feu et laissez l'ail infuser 15 à 20 min : l'huile ne doit pas trop chauffer et l'ail ne doit pas colorer.",
+    "Chauffez une poêle à feu moyen avec un trait d'huile (celle de l'ail, par exemple) et faites-y cuire les tranches d'aubergine 4 min par face, en ajoutant un peu d'huile si besoin. Réservez-les dans une assiette, puis faites dorer la face intérieure des brioches dans la poêle.",
+    "Une fois l'ail confit, mettez les gousses dans un bol avec le fromage frais, écrasez bien l'ail à la fourchette et mélangez. Salez, poivrez et ajoutez un peu d'huile d'infusion.",
+    "Ajoutez les abricots et les amandes effilées (torréfiées à la poêle pour un goût grillé, si vous voulez), effeuillez le thym directement dans le bol et mélangez bien.",
+    "Posez une tranche d'aubergine sur chaque morceau de brioche, étalez un peu de crème de chèvre et alternez les couches. Servez avec la salade assaisonnée d'un filet d'huile d'olive et de sel."
+  ],
+  "notes": ""
+}

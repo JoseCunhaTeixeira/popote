@@ -1,0 +1,30 @@
+{
+  "nom": "Salade niçoise",
+  "categorie": "Plat principal",
+  "types": ["Léger", "Poisson", "Salade"],
+  "portions": 4,
+  "temps_preparation": 20,
+  "temps_cuisson": 10,
+  "frequence": "normal",
+  "description": "Pour les soirs d'été, quand on n'a pas envie d'allumer le four.",
+  "ingredients": [
+    {"quantite": 4, "nom": "Tomate"},
+    {"quantite": 4, "nom": "Œuf"},
+    {"quantite": 1, "unite": "boîte", "nom": "Thon en boîte"},
+    {"quantite": 200, "unite": "g", "nom": "Haricot vert"},
+    {"quantite": 1, "nom": "Poivron", "precision": "vert"},
+    {"quantite": 1, "nom": "Laitue"},
+    {"quantite": 50, "unite": "g", "nom": "Olives noires"},
+    {"quantite": 4, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"quantite": 1, "unite": "c. à soupe", "nom": "Vinaigre de vin"},
+    {"nom": "Sel"}
+  ],
+  "etapes": [
+    "Cuire les haricots verts 8 minutes à l'eau salée et les œufs 10 minutes. Refroidir.",
+    "Laver la salade, couper les tomates en quartiers et le poivron en lanières.",
+    "Disposer les légumes, le thon émietté, les œufs en quartiers et les olives.",
+    "Arroser d'une vinaigrette à l'huile d'olive au moment de servir."
+  ],
+  "notes": "",
+  "exemple": true
+}

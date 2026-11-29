@@ -1,0 +1,28 @@
+{
+  "nom": "Gratin dauphinois",
+  "categorie": "Plat principal",
+  "types": ["Gratin", "Réconfortant", "Végétarien"],
+  "portions": 4,
+  "temps_preparation": 20,
+  "temps_cuisson": 75,
+  "frequence": "normal",
+  "description": "Le vrai, sans fromage, cuit doucement dans le lait et la crème.",
+  "ingredients": [
+    {"quantite": 1.2, "unite": "kg", "nom": "Pomme de terre", "precision": "à chair ferme"},
+    {"quantite": 50, "unite": "cl", "nom": "Lait"},
+    {"quantite": 20, "unite": "cl", "nom": "Crème fraîche"},
+    {"quantite": 1, "unite": "gousse", "nom": "Ail"},
+    {"quantite": 20, "unite": "g", "nom": "Beurre"},
+    {"quantite": 1, "unite": "pincée", "nom": "Muscade"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Préchauffer le four à 160 °C. Frotter un plat à gratin avec l'ail coupé en deux, puis le beurrer.",
+    "Éplucher les pommes de terre et les couper en fines rondelles, sans les laver.",
+    "Porter le lait et la crème à frémissement avec la muscade, le sel et le poivre. Y cuire les rondelles 10 minutes.",
+    "Verser le tout dans le plat et enfourner 1 heure, jusqu'à ce que le dessus soit bien doré."
+  ],
+  "notes": "",
+  "exemple": true
+}

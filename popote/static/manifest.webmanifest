@@ -1,0 +1,11 @@
+{
+  "name": "Popote",
+  "short_name": "Popote",
+  "description": "Recettes, menus de la semaine et liste de courses",
+  "lang": "fr",
+  "start_url": "/#/semaine",
+  "display": "standalone",
+  "background_color": "#f4f5f7",
+  "theme_color": "#12804f",
+  "icons": [{ "src": "/icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

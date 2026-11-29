@@ -1,0 +1,32 @@
+{
+  "nom": "Wraps de poulet pané au yaourt",
+  "categorie": "Plat principal",
+  "types": ["Volaille", "Cuisine du monde"],
+  "portions": 4,
+  "temps_preparation": 20,
+  "temps_cuisson": 20,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 4, "nom": "Blanc de poulet"},
+    {"quantite": 8, "nom": "Tortilla", "rayon": "Épicerie salée"},
+    {"quantite": 3, "nom": "Yaourt nature"},
+    {"quantite": 6, "unite": "g", "nom": "Pimentón de la Vera", "rayon": "Épices & condiments"},
+    {"quantite": 1, "nom": "Concombre", "precision": "noa"},
+    {"quantite": 1, "nom": "Salade verte", "precision": "de saison", "rayon": "Légumes"},
+    {"quantite": 140, "unite": "g", "nom": "Chapelure panko", "rayon": "Épicerie salée"},
+    {"quantite": 120, "unite": "g", "nom": "Cheddar râpé", "rayon": "Fromages"},
+    {"quantite": 2, "unite": "c. à soupe", "nom": "Huile de tournesol", "precision": "ou autre huile neutre"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Épluchez et épépinez le concombre, puis coupez-le en bâtonnets. Lavez, essorez et ciselez la salade. Dans un bol, mélangez la moitié des yaourts avec le pimentón de la Vera, salez et poivrez : c'est la sauce. Réservez.",
+    "Coupez le poulet en lanières. Versez la chapelure panko dans un bol et le reste des yaourts dans un autre.",
+    "Roulez les morceaux de poulet dans le yaourt, puis dans la chapelure : ils doivent être bien recouverts.",
+    "Chauffez une poêle à feu vif avec un fond d'huile neutre et faites dorer les nuggets 5 min par face (baissez le feu s'ils colorent trop vite). Réservez-les sur du papier absorbant et gardez la poêle.",
+    "Parsemez les tortillas de cheddar, ajoutez les nuggets, le concombre et la salade. Repliez les côtés puis roulez en wrap (piquez avec des cure-dents si besoin).",
+    "Faites dorer les wraps sur toutes les faces dans la poêle à feu vif, avec un filet d'huile si besoin. Coupez-les en deux et dégustez aussitôt avec la sauce au yaourt."
+  ],
+  "notes": ""
+}

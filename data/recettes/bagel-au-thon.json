@@ -1,0 +1,29 @@
+{
+  "nom": "Bagel au thon",
+  "categorie": "Plat principal",
+  "types": ["Poisson", "Léger"],
+  "portions": 4,
+  "temps_preparation": 15,
+  "temps_cuisson": 2,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 2, "unite": "boîte", "nom": "Thon à l'huile d'olive", "rayon": "Épicerie salée"},
+    {"quantite": 4, "nom": "Bagel", "rayon": "Boulangerie"},
+    {"quantite": 2, "nom": "Concombre", "precision": "noa"},
+    {"quantite": 1, "nom": "Oignon rouge"},
+    {"quantite": 1, "nom": "Citron", "precision": "jaune, bio"},
+    {"quantite": 200, "unite": "g", "nom": "Cream cheese", "rayon": "Fromages"},
+    {"quantite": 2, "unite": "c. à café", "nom": "Thym séché", "rayon": "Épices & condiments"},
+    {"quantite": 10, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Si vous n'avez pas de grille-pain, préchauffez le four à 200 °C (chaleur traditionnelle). Épluchez le concombre et taillez-le en tagliatelles à l'économe. Épluchez et émincez finement l'oignon rouge.",
+    "Égouttez le thon et mettez-le dans un bol. Ajoutez le zeste du citron (râpe fine), le cream cheese et le thym, salez et poivrez. Remuez énergiquement à la fourchette pour un résultat crémeux.",
+    "Assaisonnez les tagliatelles de concombre de jus de citron et d'huile d'olive, salez et poivrez. Coupez les bagels en deux dans l'épaisseur et réchauffez-les 2 min au grille-pain ou au four.",
+    "Étalez les rillettes de thon sur les bagels, disposez les tagliatelles de concombre par-dessus et parsemez d'oignon rouge. Refermez et dégustez sans tarder."
+  ],
+  "notes": ""
+}

@@ -1,0 +1,28 @@
+{
+  "nom": "Poireaux vinaigrette",
+  "categorie": "Entrée",
+  "types": ["Léger", "Végétarien"],
+  "portions": 4,
+  "temps_preparation": 15,
+  "temps_cuisson": 20,
+  "frequence": "normal",
+  "description": "Un classique de bistrot, avec des œufs mimosa.",
+  "ingredients": [
+    {"quantite": 6, "nom": "Poireau", "precision": "jeunes et fins"},
+    {"quantite": 2, "nom": "Œuf"},
+    {"quantite": 1, "unite": "c. à soupe", "nom": "Moutarde"},
+    {"quantite": 2, "unite": "c. à soupe", "nom": "Vinaigre de vin"},
+    {"quantite": 6, "unite": "c. à soupe", "nom": "Huile de tournesol"},
+    {"quantite": 1, "unite": "bouquet", "nom": "Ciboulette"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Nettoyer les poireaux et les cuire 15 à 20 minutes à l'eau bouillante salée. Égoutter.",
+    "Cuire les œufs 10 minutes pour qu'ils soient durs, puis les écaler.",
+    "Fouetter la moutarde avec le vinaigre, le sel et le poivre, puis ajouter l'huile.",
+    "Napper les poireaux tièdes de vinaigrette, parsemer d'œuf haché et de ciboulette."
+  ],
+  "notes": "",
+  "exemple": true
+}

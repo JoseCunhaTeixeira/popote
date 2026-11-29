@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Popote</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Popote">
+  <link rel="icon" href="/icone.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <script src="/js/theme.js"></script>
+  <link rel="preload" href="/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/app.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="nav-marque" href="#/semaine">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#12804f"/>
+          <path d="M14 30h36v5a13 13 0 0 1-13 13H27a13 13 0 0 1-13-13z" fill="#fff"/>
+          <rect x="10" y="25" width="44" height="5" rx="2.5" fill="#fff"/>
+          <path d="M27 21c0-3 2-4.5 5-4.5s5 1.5 5 4.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span>Popote</span>
+      </a>
+      <ul class="nav-liens">
+        <li><a class="nav-lien" href="#/semaine" data-nav="semaine">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+          <span>Semaine</span></a></li>
+        <li><a class="nav-lien" href="#/recettes" data-nav="recettes">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.5-1.5 5.5-1.5 8 0V20c-2.5-1.5-5.5-1.5-8 0z"/><path d="M20 5.5c-2.5-1.5-5.5-1.5-8 0V20c2.5-1.5 5.5-1.5 8 0z"/></svg>
+          <span>Recettes</span></a></li>
+        <li><a class="nav-lien" href="#/courses" data-nav="courses">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.1 11h10.4l2-8H6.3"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>
+          <span>Courses</span></a></li>
+        <li><a class="nav-lien" href="#/saisons" data-nav="saisons">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c3-4 6-7 10-9"/></svg>
+          <span>Saisons</span></a></li>
+        <li><a class="nav-lien" href="#/reglages" data-nav="reglages">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+          <span>Réglages</span></a></li>
+      </ul>
+      <div class="nav-pied"></div>
+    </nav>
+    <main id="page" tabindex="-1">
+      <p class="chargement">Chargement…</p>
+    </main>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
+  <noscript><p>Popote a besoin de JavaScript pour fonctionner.</p></noscript>
+</body>
+</html>

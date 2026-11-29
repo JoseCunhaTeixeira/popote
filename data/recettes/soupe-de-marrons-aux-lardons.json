@@ -1,0 +1,31 @@
+{
+  "nom": "Soupe de marrons aux lardons",
+  "categorie": "Plat principal",
+  "types": ["Soupe", "Viande", "Réconfortant"],
+  "portions": 4,
+  "temps_preparation": 15,
+  "temps_cuisson": 25,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 2, "unite": "paquet", "nom": "Marrons cuits", "rayon": "Épicerie salée"},
+    {"quantite": 500, "unite": "g", "nom": "Pomme de terre"},
+    {"quantite": 2, "nom": "Oignon"},
+    {"quantite": 150, "unite": "g", "nom": "Lardons", "precision": "fumés"},
+    {"quantite": 4, "nom": "Petit pain", "rayon": "Boulangerie"},
+    {"quantite": 4, "unite": "c. à café", "nom": "Beurre"},
+    {"quantite": 1, "nom": "Cube de bouillon", "precision": "de légumes"},
+    {"quantite": 120, "unite": "ml", "nom": "Lait"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Épluchez les pommes de terre et coupez-les en gros dés. Ciselez l'oignon.",
+    "Dans une grande casserole, faites revenir l'oignon 2 à 3 min dans une noix de beurre à feu moyen-vif. Ajoutez les pommes de terre et les marrons (gardez-en 1 ou 2), couvrez d'eau à hauteur et émiettez le cube de bouillon. Portez à ébullition, puis laissez cuire 17 à 20 min à couvert, à feu moyen.",
+    "Pendant ce temps, faites chauffer une poêle à sec à feu vif. Faites-y dorer 3 à 5 min les marrons réservés, grossièrement coupés, et les lardons, puis réservez-les.",
+    "Coupez les petits pains en dés de 1 cm et faites-les dorer 6 à 8 min dans la poêle avec une noix de beurre, jusqu'à ce qu'ils soient croustillants. Salez, poivrez.",
+    "Ajoutez le lait à la soupe et mixez jusqu'à obtenir une texture lisse. Salez légèrement et poivrez bien.",
+    "Servez dans des assiettes creuses ou de grands bols, garnie des lardons, des marrons et des croûtons."
+  ],
+  "notes": ""
+}

@@ -1,0 +1,31 @@
+{
+  "nom": "Crumble de tomates, feta et parmesan",
+  "categorie": "Plat principal",
+  "types": ["Végétarien", "Gratin"],
+  "portions": 4,
+  "temps_preparation": 15,
+  "temps_cuisson": 32,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 8, "nom": "Tomate"},
+    {"quantite": 80, "unite": "g", "nom": "Chapelure panko", "rayon": "Épicerie salée"},
+    {"quantite": 80, "unite": "g", "nom": "Parmesan", "precision": "râpé"},
+    {"quantite": 4, "unite": "g", "nom": "Thym"},
+    {"quantite": 100, "unite": "g", "nom": "Feta"},
+    {"quantite": 40, "unite": "g", "nom": "Olives noires"},
+    {"quantite": 1, "nom": "Salade verte", "precision": "de saison", "rayon": "Légumes"},
+    {"quantite": 2, "unite": "c. à soupe", "nom": "Vinaigre de vin", "precision": "ou au choix"},
+    {"quantite": 6, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"quantite": 60, "unite": "g", "nom": "Beurre", "precision": "ramolli"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Préchauffez le four à 200 °C (chaleur traditionnelle). Coupez les tomates en dés et les olives en morceaux, disposez le tout dans un plat à four, salez, poivrez et arrosez d'un filet d'huile d'olive. Émiettez la feta par-dessus et enfournez 20 min.",
+    "Dans un bol, coupez le beurre en morceaux, ajoutez la chapelure panko, le parmesan et le thym, et mélangez du bout des doigts jusqu'à obtenir une texture sableuse à gros grains.",
+    "Au bout de 20 min, sortez le plat, répartissez le crumble sur les tomates et enfournez à nouveau 12 min, jusqu'à ce que le crumble soit bien doré.",
+    "Lavez et essorez la salade, assaisonnez-la d'huile et de vinaigre, et servez-la avec le crumble tiède ou chaud."
+  ],
+  "notes": "Laissez ramollir le beurre : le crumble se fait plus facilement."
+}

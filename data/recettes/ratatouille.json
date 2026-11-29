@@ -1,0 +1,30 @@
+{
+  "nom": "Ratatouille",
+  "categorie": "Plat principal",
+  "types": ["Mijoté", "Végan", "Végétarien"],
+  "portions": 4,
+  "temps_preparation": 30,
+  "temps_cuisson": 60,
+  "frequence": "normal",
+  "description": "Encore meilleure réchauffée le lendemain.",
+  "ingredients": [
+    {"quantite": 1, "nom": "Aubergine"},
+    {"quantite": 2, "nom": "Courgette"},
+    {"quantite": 2, "nom": "Poivron", "precision": "un rouge, un jaune"},
+    {"quantite": 4, "nom": "Tomate"},
+    {"quantite": 1, "nom": "Oignon"},
+    {"quantite": 2, "unite": "gousse", "nom": "Ail"},
+    {"quantite": 4, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"quantite": 1, "unite": "c. à café", "nom": "Herbes de Provence"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Couper tous les légumes en dés de même taille, émincer l'oignon et hacher l'ail.",
+    "Faire revenir séparément l'aubergine, les courgettes et les poivrons dans l'huile d'olive.",
+    "Dans une cocotte, faire fondre l'oignon puis ajouter les tomates, l'ail et les herbes.",
+    "Ajouter les autres légumes, saler, poivrer et laisser mijoter 45 minutes à couvert."
+  ],
+  "notes": "",
+  "exemple": true
+}

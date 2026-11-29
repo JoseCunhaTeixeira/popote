@@ -1,0 +1,29 @@
+{
+  "nom": "Boulettes de porc au caramel et nouilles soba",
+  "categorie": "Plat principal",
+  "types": ["Viande", "Pâtes", "Cuisine du monde"],
+  "portions": 4,
+  "temps_preparation": 15,
+  "temps_cuisson": 30,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 500, "unite": "g", "nom": "Chair à saucisse", "rayon": "Boucherie"},
+    {"quantite": 80, "unite": "g", "nom": "Sucre"},
+    {"quantite": 1, "nom": "Cube de bouillon", "precision": "de volaille"},
+    {"quantite": 2, "nom": "Cébette", "precision": "tiges", "rayon": "Légumes"},
+    {"quantite": 320, "unite": "g", "nom": "Nouilles soba", "rayon": "Épicerie salée"},
+    {"quantite": 60, "unite": "g", "nom": "Chapelure panko", "rayon": "Épicerie salée"},
+    {"quantite": 2, "unite": "c. à soupe", "nom": "Sauce soja", "rayon": "Épicerie salée"},
+    {"quantite": 2, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Préchauffez le four à 200 °C en chaleur tournante. Dans une casserole à feu moyen, faites chauffer 300 ml d'eau avec le bouillon de volaille. Mélangez, puis ajoutez le sucre en pluie. Laissez frémir, baissez à feu doux et laissez cuire 25 min en surveillant de temps à autre : patience, cela va former un caramel.",
+    "Dans un saladier, mélangez la chair à saucisse, la chapelure panko et 100 ml d'eau. Formez des boulettes de la taille de balles de ping-pong, disposez-les dans un plat allant au four, poivrez et arrosez d'un filet d'huile d'olive. Enfournez 25 min.",
+    "12 min avant la fin de cuisson des boulettes, faites bouillir une casserole d'eau salée. Retirez si besoin la première peau de la cébette, puis émincez-la. Plongez les nouilles soba 8 min dans l'eau bouillante.",
+    "Quand les boulettes sont cuites, enrobez-les de caramel (ajoutez un trait de sauce soja si vous voulez). Égouttez les nouilles et servez-les avec les boulettes, parsemées de cébette."
+  ],
+  "notes": ""
+}

@@ -1,0 +1,29 @@
+{
+  "nom": "Bœuf bourguignon",
+  "categorie": "Plat principal",
+  "types": ["Viande", "Mijoté", "Réconfortant"],
+  "portions": 4,
+  "temps_preparation": 60,
+  "temps_cuisson": 240,
+  "frequence": "normal",
+  "description": "Le grand classique mijoté au vin rouge, encore meilleur réchauffé le lendemain.",
+  "ingredients": [
+    {"quantite": 600, "unite": "g", "nom": "Bœuf à bourguignon", "rayon": "Boucherie"},
+    {"quantite": 4, "nom": "Oignon"},
+    {"quantite": 4, "nom": "Carotte"},
+    {"quantite": 75, "unite": "cl", "nom": "Vin rouge", "precision": "une bouteille, assez bon"},
+    {"quantite": 100, "unite": "g", "nom": "Beurre"},
+    {"quantite": 1, "nom": "Bouquet garni", "rayon": "Légumes"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Coupez la viande en cubes de 3 cm de côté et retirez les gros morceaux de gras.",
+    "Coupez les oignons en morceaux et faites-les revenir dans une poêle avec du beurre. Une fois transparents, versez-les dans une cocotte, en fonte de préférence.",
+    "Faites de même avec la viande, en plusieurs fois, jusqu'à ce que tous les morceaux soient bien dorés, et ajoutez-les au fur et à mesure dans la cocotte. N'hésitez pas à remettre du beurre entre chaque fournée.",
+    "Quand toute la viande est dans la cocotte, déglacez la poêle avec un peu d'eau ou de vin et faites bouillir en raclant pour récupérer les sucs. Salez, poivrez et versez dans la cocotte.",
+    "Recouvrez le tout d'une partie du vin, ajoutez le bouquet garni et les carottes en rondelles, et laissez mijoter quelques heures à feu très doux.",
+    "Le lendemain, faites mijoter encore au moins 2 heures, en plusieurs fois, en ajoutant du vin ou de l'eau si nécessaire."
+  ],
+  "notes": "Le secret : faire revenir la viande à feu vif pour qu'elle soit très dorée, presque noire. Plus le plat mijote doucement, avec des temps de repos, meilleur il est ; sur trois jours, c'est encore mieux. Se prépare la veille."
+}

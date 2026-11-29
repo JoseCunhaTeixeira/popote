@@ -1,0 +1,31 @@
+{
+  "nom": "Croquettes de courgettes au chèvre",
+  "categorie": "Plat principal",
+  "types": ["Végétarien"],
+  "portions": 4,
+  "temps_preparation": 25,
+  "temps_cuisson": 10,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 4, "nom": "Courgette"},
+    {"quantite": 2, "nom": "Chèvre frais", "rayon": "Fromages"},
+    {"quantite": 60, "unite": "g", "nom": "Chapelure panko", "rayon": "Épicerie salée"},
+    {"quantite": 40, "unite": "g", "nom": "Parmesan", "precision": "Grana Padano râpé"},
+    {"quantite": 8, "nom": "Tomate", "precision": "noires"},
+    {"quantite": 2, "unite": "c. à soupe", "nom": "Épices tzatziki", "rayon": "Épices & condiments"},
+    {"quantite": 2, "unite": "c. à soupe", "nom": "Huile d'olive", "precision": "et de quoi frire"},
+    {"quantite": 60, "unite": "g", "nom": "Farine"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Dans un saladier, râpez les courgettes avec une râpe à gros trous (ou une râpe électrique).",
+    "Dans le même saladier, ajoutez le chèvre frais, le grana padano, les épices tzatziki et la farine. Salez, poivrez et mélangez bien pour former une farce homogène.",
+    "Les mains mouillées, formez des boulettes avec la farce (environ 5 par personne). Roulez-les dans la chapelure panko disposée dans une assiette, puis réservez-les au frais : elles tiendront mieux à la cuisson.",
+    "Coupez les tomates en quartiers dans un saladier, arrosez d'huile d'olive, salez, poivrez, mélangez délicatement et réservez au frais.",
+    "Chauffez une poêle à feu moyen avec un fond d'huile d'olive (soyez généreux pour frire) et faites cuire les croquettes 2 min par face. Elles doivent dorer : surveillez, ça grille vite.",
+    "Déposez-les sur du papier absorbant et servez-les bien chaudes avec la salade de tomates."
+  ],
+  "notes": ""
+}

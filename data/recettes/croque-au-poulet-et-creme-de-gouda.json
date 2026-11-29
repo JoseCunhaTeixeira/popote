@@ -1,0 +1,33 @@
+{
+  "nom": "Croque au poulet et crème de gouda",
+  "categorie": "Plat principal",
+  "types": ["Volaille", "Réconfortant"],
+  "portions": 4,
+  "temps_preparation": 10,
+  "temps_cuisson": 10,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 8, "unite": "tranche", "nom": "Pain de campagne", "rayon": "Boulangerie"},
+    {"quantite": 8, "unite": "tranche", "nom": "Poulet cuit", "precision": "en tranches", "rayon": "Charcuterie & traiteur"},
+    {"quantite": 2, "unite": "pot", "nom": "Crème fraîche", "precision": "épaisse"},
+    {"quantite": 2, "unite": "sachet", "nom": "Gouda râpé", "rayon": "Fromages"},
+    {"quantite": 2, "unite": "sachet", "nom": "Salade verte", "precision": "en sachet", "rayon": "Légumes"},
+    {"quantite": 1, "nom": "Huile d'olive à la truffe", "precision": "un petit flacon", "rayon": "Épicerie salée"},
+    {"quantite": 4, "unite": "c. à café", "nom": "Beurre"},
+    {"quantite": 4, "unite": "c. à café", "nom": "Moutarde"},
+    {"quantite": 4, "unite": "c. à café", "nom": "Vinaigre balsamique", "precision": "noir", "rayon": "Épices & condiments"},
+    {"quantite": 4, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Préchauffez le four à 230 °C (210 °C chaleur tournante). Beurrez une tranche de pain par personne et posez-y deux tranches de poulet.",
+    "Dans un bol, mélangez la crème avec 1 c. à café de moutarde par personne et les ⅔ du gouda. Étalez une partie de cette crème sur une autre tranche de pain par personne, en en gardant un peu pour le dessus.",
+    "Assemblez les tranches pour former un croque par personne et posez-les sur une plaque recouverte de papier sulfurisé. Étalez le reste de crème par-dessus et parsemez du reste de gouda.",
+    "Enfournez 6 à 8 min en haut du four, sans attendre qu'il soit tout à fait chaud, jusqu'à ce que le fromage soit fondu.",
+    "Pendant ce temps, préparez une vinaigrette dans un saladier avec un peu de vinaigre balsamique, un filet d'huile d'olive, du sel et du poivre. Ajoutez la salade juste avant de servir.",
+    "Arrosez les croques d'huile à la truffe (selon votre goût, surtout s'il y a des enfants), coupez-les en deux et servez deux moitiés par personne avec la salade."
+  ],
+  "notes": "Prolongez la cuisson de quelques minutes si vous les aimez bien gratinés, en surveillant qu'ils ne brûlent pas."
+}

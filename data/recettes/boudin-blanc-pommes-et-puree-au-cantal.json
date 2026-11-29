@@ -1,0 +1,37 @@
+{
+  "nom": "Boudin blanc, pommes et purée au cantal",
+  "categorie": "Plat principal",
+  "types": ["Viande", "Réconfortant"],
+  "portions": 4,
+  "temps_preparation": 20,
+  "temps_cuisson": 25,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 1, "unite": "kg", "nom": "Pomme de terre"},
+    {"quantite": 3, "nom": "Oignon"},
+    {"quantite": 2, "unite": "gousse", "nom": "Ail"},
+    {"quantite": 4, "nom": "Pomme"},
+    {"quantite": 4, "nom": "Boudin blanc", "rayon": "Charcuterie & traiteur"},
+    {"quantite": 1, "nom": "Cantal", "precision": "AOP, un morceau", "rayon": "Fromages"},
+    {"quantite": 1, "unite": "sachet", "nom": "Thym séché", "rayon": "Épices & condiments"},
+    {"quantite": 1, "unite": "paquet", "nom": "Crème liquide"},
+    {"quantite": 6, "unite": "c. à soupe", "nom": "Beurre"},
+    {"quantite": 2, "unite": "c. à café", "nom": "Sucre"},
+    {"quantite": 2, "unite": "c. à soupe", "nom": "Vinaigre balsamique", "precision": "noir", "rayon": "Épices & condiments"},
+    {"nom": "Lait", "precision": "un filet"},
+    {"quantite": 2, "unite": "c. à café", "nom": "Moutarde"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Portez une casserole d'eau salée à ébullition. Épluchez les pommes de terre et coupez-les en dés de 2 cm. Coupez les oignons en fines demi-lunes et ciselez l'ail. Lavez les pommes (ou épluchez-les), ôtez le trognon et coupez-les en huit quartiers.",
+    "Faites cuire les pommes de terre 12 à 15 min, jusqu'à ce qu'elles s'écrasent facilement. Réservez un peu d'eau de cuisson (environ ¼ de louche pour 2 personnes), puis égouttez.",
+    "Faites fondre 1 c. à soupe de beurre par personne dans une grande poêle à feu moyen-vif (deux poêles si vous êtes nombreux). Faites-y revenir les pommes, les oignons et le boudin 6 à 8 min, jusqu'à ce qu'ils commencent à dorer.",
+    "Retournez le boudin et les pommes, ajoutez le sucre, l'ail et 1 c. à soupe d'eau par personne. Poursuivez 8 à 10 min à feu moyen, jusqu'à ce que pommes et oignons soient fondants et colorés, sans les laisser brûler. Déglacez au vinaigre balsamique, salez et poivrez.",
+    "Râpez le cantal. Écrasez les pommes de terre au presse-purée avec ½ c. à soupe de beurre par personne, un filet de lait et l'eau de cuisson réservée. Ajoutez le cantal et ¼ de sachet de thym par personne, salez, poivrez et mélangez. Réservez à couvert.",
+    "Réservez pommes, oignons et boudin hors de la poêle. Versez-y la crème et ½ c. à café de moutarde par personne, salez, poivrez et laissez réduire 3 à 5 min à feu moyen.",
+    "Servez la purée avec le boudin, les oignons et les pommes, nappez de sauce et rectifiez l'assaisonnement."
+  ],
+  "notes": "Si la sauce est trop liquide, prolongez la cuisson de quelques minutes ; si elle est trop épaisse, ajoutez un petit filet d'eau."
+}

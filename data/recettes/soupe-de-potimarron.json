@@ -1,0 +1,29 @@
+{
+  "nom": "Soupe de potimarron",
+  "categorie": "Plat principal",
+  "types": ["Réconfortant", "Soupe", "Végétarien"],
+  "portions": 4,
+  "temps_preparation": 15,
+  "temps_cuisson": 30,
+  "frequence": "normal",
+  "description": "Douce et veloutée, sans même éplucher le potimarron.",
+  "ingredients": [
+    {"quantite": 1, "unite": "kg", "nom": "Potimarron", "precision": "lavé et épépiné"},
+    {"quantite": 1, "nom": "Oignon"},
+    {"quantite": 1, "nom": "Pomme de terre"},
+    {"quantite": 1, "nom": "Cube de bouillon", "precision": "de légumes"},
+    {"quantite": 10, "unite": "cl", "nom": "Crème fraîche"},
+    {"quantite": 1, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"quantite": 1, "unite": "pincée", "nom": "Muscade"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Couper le potimarron en cubes avec la peau, émincer l'oignon et couper la pomme de terre.",
+    "Faire revenir l'oignon 5 minutes dans l'huile, au fond d'une grande casserole.",
+    "Ajouter les légumes, couvrir d'eau et émietter le cube de bouillon. Cuire 25 minutes.",
+    "Mixer avec la crème, saler, poivrer et ajouter la muscade."
+  ],
+  "notes": "",
+  "exemple": true
+}

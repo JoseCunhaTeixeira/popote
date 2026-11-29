@@ -1,0 +1,32 @@
+{
+  "nom": "Mijoté de légumes au porto, purée de céleri",
+  "categorie": "Plat principal",
+  "types": ["Végétarien", "Mijoté", "Réconfortant"],
+  "portions": 4,
+  "temps_preparation": 20,
+  "temps_cuisson": 30,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 500, "unite": "g", "nom": "Champignon de Paris"},
+    {"quantite": 3, "nom": "Carotte"},
+    {"quantite": 1, "nom": "Oignon", "precision": "jaune"},
+    {"quantite": 400, "unite": "g", "nom": "Pomme de terre"},
+    {"quantite": 1, "nom": "Céleri-rave"},
+    {"quantite": 20, "unite": "cl", "nom": "Crème liquide"},
+    {"quantite": 12, "unite": "cl", "nom": "Porto", "rayon": "Boissons"},
+    {"quantite": 6, "unite": "brin", "nom": "Persil"},
+    {"quantite": 50, "unite": "g", "nom": "Beurre"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Retirez la peau du céleri au couteau et coupez-le en morceaux. Épluchez les pommes de terre et coupez-les en morceaux. Mettez-les dans une casserole d'eau froide salée, portez à ébullition et laissez cuire 25 à 30 min à feu doux.",
+    "Pendant ce temps, épluchez les carottes et coupez-les en fines rondelles. Épluchez l'oignon et coupez-le en quartiers. Ôtez le pied des champignons s'il est terreux et coupez-les en quatre. Hachez le persil avec les tiges.",
+    "Dans une sauteuse à feu moyen, faites fondre une noix de beurre et faites revenir l'oignon 2 min en remuant, sans le colorer. Ajoutez les carottes et les champignons, salez, poivrez et laissez cuire 5 min en surveillant.",
+    "Déglacez au porto et laissez réduire. Baissez à feu doux, ajoutez la crème, portez à frémissement, puis couvrez et laissez mijoter encore 5 min. Goûtez et rectifiez l'assaisonnement.",
+    "Vérifiez la cuisson des pommes de terre et du céleri en les piquant. S'ils sont fondants, égouttez-les et remettez-les dans la casserole. Salez, poivrez et écrasez-les au fouet ou au presse-purée en ajoutant le reste du beurre et le persil au fur et à mesure.",
+    "Servez les légumes au porto avec la purée onctueuse."
+  ],
+  "notes": ""
+}

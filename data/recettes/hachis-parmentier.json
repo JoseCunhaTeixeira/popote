@@ -1,0 +1,29 @@
+{
+  "nom": "Hachis parmentier",
+  "categorie": "Plat principal",
+  "types": ["Gratin", "Réconfortant", "Viande"],
+  "portions": 4,
+  "temps_preparation": 30,
+  "temps_cuisson": 30,
+  "frequence": "normal",
+  "description": "Se prépare à l'avance et se réchauffe au four.",
+  "ingredients": [
+    {"quantite": 1, "unite": "kg", "nom": "Pomme de terre"},
+    {"quantite": 500, "unite": "g", "nom": "Bœuf haché"},
+    {"quantite": 1, "nom": "Oignon"},
+    {"quantite": 20, "unite": "cl", "nom": "Lait"},
+    {"quantite": 40, "unite": "g", "nom": "Beurre"},
+    {"quantite": 70, "unite": "g", "nom": "Gruyère râpé"},
+    {"quantite": 1, "unite": "pincée", "nom": "Muscade"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Cuire les pommes de terre épluchées 20 minutes à l'eau salée, puis les écraser avec le lait chaud, le beurre et la muscade.",
+    "Faire revenir l'oignon haché, puis la viande. Saler et poivrer.",
+    "Dans un plat, étaler la viande puis la purée et parsemer de gruyère.",
+    "Gratiner 20 minutes à 200 °C."
+  ],
+  "notes": "",
+  "exemple": true
+}

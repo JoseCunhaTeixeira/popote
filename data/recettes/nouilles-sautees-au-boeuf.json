@@ -1,0 +1,36 @@
+{
+  "nom": "Nouilles sautées au bœuf",
+  "categorie": "Plat principal",
+  "types": ["Pâtes", "Viande", "Cuisine du monde"],
+  "portions": 4,
+  "temps_preparation": 15,
+  "temps_cuisson": 15,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 400, "unite": "g", "nom": "Nouilles de blé", "rayon": "Épicerie salée"},
+    {"quantite": 2, "nom": "Carotte"},
+    {"quantite": 125, "unite": "g", "nom": "Oignon nouveau", "rayon": "Légumes"},
+    {"quantite": 2, "unite": "gousse", "nom": "Ail"},
+    {"quantite": 0.5, "nom": "Piment", "rayon": "Légumes"},
+    {"quantite": 1, "unite": "sachet", "nom": "Cacahuètes", "precision": "non salées", "rayon": "Épicerie salée"},
+    {"quantite": 1, "nom": "Citron"},
+    {"nom": "Coriandre"},
+    {"nom": "Menthe"},
+    {"quantite": 1, "unite": "paquet", "nom": "Bœuf haché"},
+    {"quantite": 1, "unite": "sachet", "nom": "Sauce soja", "rayon": "Épicerie salée"},
+    {"quantite": 2, "unite": "sachet", "nom": "Sauce asiatique sucrée", "rayon": "Épicerie salée"},
+    {"quantite": 2, "unite": "c. à soupe", "nom": "Huile de tournesol"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Portez une grande casserole d'eau salée à ébullition et faites-y cuire les nouilles 2 à 3 min. Égouttez-les, rincez-les à l'eau froide et remuez-les pour qu'elles ne collent pas.",
+    "Épluchez la carotte et coupez-la en dés de 5 mm. Ciselez séparément le blanc et le vert de l'oignon nouveau, ainsi que l'ail. Épépinez et émincez le piment (ça pique : dosez selon votre goût).",
+    "Dans un wok ou une sauteuse, faites revenir l'ail, le blanc d'oignon et la carotte 3 à 5 min à feu moyen-vif dans un filet d'huile de tournesol.",
+    "En attendant, concassez les cacahuètes, coupez le citron en quartiers, effeuillez et ciselez les herbes.",
+    "Ajoutez le piment et la viande au wok et faites sauter 2 à 3 min en émiettant la viande. Versez la sauce soja et la sauce sucrée et laissez réduire 1 à 2 min.",
+    "Ajoutez les nouilles et faites sauter le tout 1 à 2 min. Servez garni de cacahuètes, d'herbes et du vert d'oignon, arrosé du jus de ¼ de citron par personne. Poivrez."
+  ],
+  "notes": ""
+}

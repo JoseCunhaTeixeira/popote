@@ -1,0 +1,35 @@
+{
+  "nom": "Salade de couscous perlé, feta rôtie et grenade",
+  "categorie": "Plat principal",
+  "types": ["Végétarien", "Salade", "Cuisine du monde"],
+  "portions": 2,
+  "temps_preparation": 20,
+  "temps_cuisson": 15,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 150, "unite": "g", "nom": "Couscous perlé", "rayon": "Épicerie salée"},
+    {"quantite": 1, "nom": "Oignon rouge"},
+    {"quantite": 100, "unite": "g", "nom": "Feta"},
+    {"quantite": "2/3", "unite": "sachet", "nom": "Origan séché", "rayon": "Épices & condiments"},
+    {"quantite": 1, "nom": "Avocat"},
+    {"quantite": 4, "unite": "g", "nom": "Persil", "precision": "plat"},
+    {"quantite": 4, "unite": "g", "nom": "Menthe"},
+    {"quantite": "1/4", "nom": "Grenade"},
+    {"quantite": 20, "unite": "g", "nom": "Graines de courge", "rayon": "Épicerie salée"},
+    {"quantite": 40, "unite": "g", "nom": "Roquette"},
+    {"quantite": 5, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"quantite": 2, "unite": "c. à café", "nom": "Vinaigre balsamique", "precision": "blanc (ou de riz)", "rayon": "Épices & condiments"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Préchauffez le four à 220 °C (200 °C chaleur tournante). Portez une grande casserole d'eau salée à ébullition et faites-y cuire le couscous perlé 12 à 15 min. Égouttez-le, égrainez-le à la fourchette et laissez-le refroidir.",
+    "Coupez l'oignon en fines demi-lunes et placez-les dans un plat à four, la feta par-dessus. Saupoudrez de ⅓ de sachet d'origan par personne, arrosez d'un généreux filet d'huile d'olive et enfournez 12 à 14 min, jusqu'à ce que la feta commence à dorer.",
+    "Coupez l'avocat en deux, retirez le noyau et taillez la chair en dés. Effeuillez et ciselez finement les herbes. Coupez la grenade en quatre et retirez-en les graines au-dessus de l'évier ; prévoyez une vingtaine de graines par personne.",
+    "Faites griller les graines de courge à sec dans une petite poêle à feu vif, jusqu'à ce qu'elles commencent à sauter, puis réservez-les.",
+    "Juste avant de servir, mixez au mixeur plongeant, par personne, 1½ c. à soupe d'huile d'olive et 1 c. à café de vinaigre avec la moitié des herbes et ⅓ de la roquette. Salez, poivrez. Ne mixez pas trop longtemps : la vinaigrette chaufferait et perdrait sa jolie couleur.",
+    "Dans un saladier, mélangez le couscous avec l'avocat, le reste des herbes et de la roquette, la feta et l'oignon rôtis, les graines de courge, la grenade et la vinaigrette. Servez et ajustez l'assaisonnement."
+  ],
+  "notes": "Pas pressés ? Attendez que le couscous perlé ait complètement refroidi avant de servir. Les graines de grenade restantes se mangent en salade, avec un yaourt ou nature."
+}

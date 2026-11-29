@@ -1,0 +1,31 @@
+{
+  "nom": "Veau rôti à la mode de Fafe",
+  "categorie": "Plat principal",
+  "types": ["Viande", "Réconfortant", "Cuisine du monde"],
+  "portions": 4,
+  "temps_preparation": 20,
+  "temps_cuisson": 120,
+  "frequence": "normal",
+  "description": "Un plat traditionnel de Fafe, dans le nord du Portugal : le veau rôtit lentement avec l'ail, le romarin et le paprika.",
+  "ingredients": [
+    {"quantite": 1.2, "unite": "kg", "nom": "Veau", "precision": "épaule, paleron et plat de côtes", "rayon": "Boucherie"},
+    {"quantite": 3, "unite": "gousse", "nom": "Ail", "precision": "hachées"},
+    {"quantite": 3, "unite": "brin", "nom": "Romarin"},
+    {"quantite": 2, "unite": "c. à café", "nom": "Paprika", "precision": "doux"},
+    {"quantite": 2, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"quantite": 15, "unite": "cl", "nom": "Vin blanc"},
+    {"quantite": 1, "nom": "Citron", "precision": "le jus"},
+    {"quantite": 800, "unite": "g", "nom": "Pomme de terre", "precision": "petites, à rôtir"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Préchauffez le four à 180 °C.",
+    "Assaisonnez le veau avec l'ail haché, le romarin, le paprika, du sel, du poivre, l'huile d'olive et le jus de citron. Laissez mariner au moins 30 minutes.",
+    "Placez le veau dans un plat en terre cuite, arrosez-le de vin blanc et enfournez.",
+    "Si vous le souhaitez, disposez les petites pommes de terre entières autour de la viande : elles cuisent en absorbant les saveurs.",
+    "Laissez rôtir lentement environ 2 heures, en arrosant régulièrement la viande de son jus pour qu'elle reste moelleuse, jusqu'à ce qu'elle soit tendre et bien dorée.",
+    "Sortez le plat du four, laissez reposer quelques minutes, puis servez nappé du jus de cuisson."
+  ],
+  "notes": "La marinade parfume la viande et l'attendrit. Cuisson lente à four moyen : la viande reste juteuse et dorée. Les morceaux traditionnels sont l'épaule, le paleron et le plat de côtes ; un peu de travers de porc enrichit encore la sauce. Pour une plus grosse pièce (2 kg, 6 à 8 personnes), comptez jusqu'à 3 heures."
+}

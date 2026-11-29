@@ -1,0 +1,35 @@
+{
+  "nom": "Velouté de chou-fleur au parmesan",
+  "categorie": "Plat principal",
+  "types": ["Soupe", "Végétarien", "Réconfortant"],
+  "portions": 3,
+  "temps_preparation": 15,
+  "temps_cuisson": 30,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": "1 1/2", "unite": "gousse", "nom": "Ail"},
+    {"quantite": "1 1/2", "nom": "Oignon"},
+    {"quantite": 150, "unite": "g", "nom": "Pomme de terre", "precision": "à chair farineuse"},
+    {"quantite": 750, "unite": "g", "nom": "Chou-fleur"},
+    {"quantite": 60, "unite": "g", "nom": "Amandes effilées", "rayon": "Épicerie sucrée"},
+    {"quantite": 3, "nom": "Petit pain", "precision": "aux graines de pavot", "rayon": "Boulangerie"},
+    {"quantite": 7, "unite": "g", "nom": "Ciboulette"},
+    {"quantite": 80, "unite": "g", "nom": "Crème fraîche"},
+    {"quantite": 1, "unite": "pincée", "nom": "Muscade"},
+    {"quantite": 75, "unite": "g", "nom": "Parmesan", "precision": "en copeaux (Parmigiano Reggiano)"},
+    {"quantite": "4 1/2", "unite": "c. à soupe", "nom": "Beurre"},
+    {"quantite": "3/4", "nom": "Cube de bouillon", "precision": "de légumes"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Pressez ou ciselez l'ail. Coupez l'oignon en demi-rondelles. Épluchez les pommes de terre et coupez-les en morceaux moyens. Coupez le chou-fleur en fleurettes et les tiges en morceaux, en réservant quelques fleurettes pour les poêler (et une à râper crue au service, si vous voulez).",
+    "Dans une casserole avec couvercle, faites fondre une noix de beurre et faites revenir les oignons, le chou-fleur (fleurettes et tiges) et la pomme de terre 3 à 4 min. Couvrez d'eau à hauteur, émiettez le cube de bouillon, ajoutez l'ail, la moitié des amandes et du poivre, couvrez et laissez mijoter 15 à 20 min.",
+    "Dans une poêle à feu moyen-doux, faites fondre 1 c. à soupe de beurre par personne. Quand il mousse, ajoutez les fleurettes réservées et faites-les dorer 3 à 4 min en remuant régulièrement.",
+    "Coupez les petits pains en dés, ajoutez-les dans la poêle et faites cuire 7 à 8 min, jusqu'à ce qu'ils soient dorés. Pendant ce temps, ciselez la ciboulette.",
+    "Une fois les légumes cuits, ajoutez la crème, râpez un peu de muscade et mixez au mixeur plongeant jusqu'à obtenir une consistance onctueuse (ajoutez un peu d'eau pour un velouté plus liquide). Goûtez, salez et poivrez.",
+    "Servez dans des assiettes à soupe ou des bols, avec les fleurettes poêlées, les croûtons, les copeaux de parmesan, le reste des amandes et la ciboulette."
+  ],
+  "notes": "Avec du lait à la place de l'eau (en totalité ou à moitié), le velouté sera bien blanc."
+}

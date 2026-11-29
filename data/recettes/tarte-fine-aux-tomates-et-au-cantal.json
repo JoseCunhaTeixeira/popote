@@ -1,0 +1,31 @@
+{
+  "nom": "Tarte fine aux tomates et au cantal",
+  "categorie": "Plat principal",
+  "types": ["Végétarien", "Tarte & quiche"],
+  "portions": 2,
+  "temps_preparation": 15,
+  "temps_cuisson": 25,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": "2/3", "unite": "rouleau", "nom": "Pâte feuilletée"},
+    {"quantite": 4, "nom": "Tomate"},
+    {"quantite": 24, "unite": "ml", "nom": "Crème de basilic", "rayon": "Épicerie salée"},
+    {"quantite": 100, "unite": "g", "nom": "Cantal", "precision": "AOP", "rayon": "Fromages"},
+    {"quantite": 2, "unite": "c. à café", "nom": "Origan séché", "rayon": "Épices & condiments"},
+    {"quantite": 1, "nom": "Carotte"},
+    {"quantite": 60, "unite": "g", "nom": "Salade verte", "precision": "roquette et mâche", "rayon": "Légumes"},
+    {"quantite": 1, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"quantite": 2, "unite": "c. à café", "nom": "Vinaigre de vin", "precision": "rouge"},
+    {"quantite": 1, "unite": "c. à café", "nom": "Moutarde"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Préchauffez le four à 200 °C (180 °C chaleur tournante). Disposez la pâte feuilletée dans un moule à tarte ou sur une plaque recouverte de papier sulfurisé, enfoncez-la et piquez le fond à la fourchette. Enfournez-la seule 3 à 5 min pour la cuire à blanc, puis sortez-la du four.",
+    "Coupez les ⅔ des tomates en rondelles de 5 mm et le reste en dés. Coupez le cantal en tranches. Étalez la crème de basilic sur la pâte, posez les rondelles de tomate (gardez les dés pour la salade), salez et poivrez. Ajoutez le cantal, saupoudrez de 1 c. à café d'origan par personne et enfournez 15 à 20 min, jusqu'à ce que la tarte soit dorée et le fromage gratiné.",
+    "Pendant ce temps, épluchez la carotte et taillez-la en rubans à l'éplucheur (finissez au couteau). Juste avant de servir, préparez la vinaigrette dans un saladier avec l'huile d'olive, la moutarde, le vinaigre, du sel et du poivre, puis ajoutez la salade, les dés de tomate et la carotte, et mélangez.",
+    "Coupez la tarte en parts et servez avec la salade à côté."
+  ],
+  "notes": "Cuire la pâte à blanc évite qu'elle détrempe avec le jus des tomates."
+}

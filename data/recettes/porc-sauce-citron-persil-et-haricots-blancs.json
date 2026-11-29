@@ -1,0 +1,36 @@
+{
+  "nom": "Porc, sauce citron-persil et haricots blancs",
+  "categorie": "Plat principal",
+  "types": ["Viande", "Léger"],
+  "portions": 2,
+  "temps_preparation": 15,
+  "temps_cuisson": 10,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 5, "unite": "g", "nom": "Persil", "precision": "plat"},
+    {"quantite": 0.5, "nom": "Échalote"},
+    {"quantite": 1, "nom": "Oignon", "precision": "jaune"},
+    {"quantite": 0.5, "nom": "Citron", "precision": "jaune"},
+    {"quantite": 60, "unite": "g", "nom": "Tomates semi-séchées", "rayon": "Épicerie salée"},
+    {"quantite": 1, "unite": "botte", "nom": "Radis"},
+    {"quantite": 1, "unite": "boîte", "nom": "Haricots blancs", "rayon": "Épicerie salée"},
+    {"quantite": 40, "unite": "g", "nom": "Jeunes pousses", "rayon": "Légumes"},
+    {"quantite": 200, "unite": "g", "nom": "Carré de porc", "precision": "en tranches", "rayon": "Boucherie"},
+    {"quantite": 1, "unite": "c. à café", "nom": "Origan séché", "rayon": "Épices & condiments"},
+    {"quantite": 2, "unite": "c. à café", "nom": "Miel"},
+    {"quantite": 4, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"quantite": 1, "unite": "c. à café", "nom": "Vinaigre de vin", "precision": "rouge"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Ciselez le persil et l'échalote, et coupez l'oignon en fines demi-lunes. Prélevez le zeste du citron avec une râpe fine, puis coupez-le en quartiers. Coupez les tomates séchées en petits morceaux et réservez leur huile. Lavez et équeutez les radis, puis coupez-les en deux. Égouttez les haricots blancs.",
+    "Dans un bol, mélangez le persil et, par personne, ½ c. à café de zeste de citron, 1 c. à café de miel et quelques gouttes de jus de citron. Salez, poivrez, puis ajoutez progressivement 1 c. à soupe d'huile d'olive par personne en remuant énergiquement à la fourchette.",
+    "Dans un saladier, mélangez l'huile des tomates séchées avec le vinaigre de vin rouge, salez et poivrez. Ajoutez les jeunes pousses, les tomates séchées et les radis au moment de servir.",
+    "Faites chauffer ½ c. à soupe d'huile d'olive par personne dans une poêle à feu moyen-vif. Quand elle est bien chaude, ajoutez l'origan, l'échalote et le porc, et faites dorer la viande 2 à 3 min de chaque côté.",
+    "Pendant ce temps, dans une autre poêle, faites chauffer ½ c. à soupe d'huile d'olive par personne à feu moyen-vif. Faites revenir l'oignon 4 à 5 min, puis ajoutez les haricots et prolongez de 2 à 3 min. Salez, poivrez.",
+    "Répartissez les haricots dans les assiettes, disposez la viande avec l'échalote et la salade à côté, et versez la sauce au persil sur la viande."
+  ],
+  "notes": "Un trait d'huile d'olive en plus dans la salade si vous voulez, mais la recette sera plus calorique. Les haricots blancs apportent protéines et fibres."
+}

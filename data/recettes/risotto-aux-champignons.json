@@ -1,0 +1,28 @@
+{
+  "nom": "Risotto aux champignons",
+  "categorie": "Plat principal",
+  "types": ["Riz & céréales", "Végétarien"],
+  "portions": 4,
+  "temps_preparation": 10,
+  "temps_cuisson": 30,
+  "frequence": "normal",
+  "description": "Il faut rester près de la casserole, mais c'est vite fait.",
+  "ingredients": [
+    {"quantite": 300, "unite": "g", "nom": "Riz arborio"},
+    {"quantite": 250, "unite": "g", "nom": "Champignon de Paris"},
+    {"quantite": 2, "nom": "Échalote"},
+    {"quantite": 2, "nom": "Cube de bouillon", "precision": "de légumes"},
+    {"quantite": 10, "unite": "cl", "nom": "Vin blanc"},
+    {"quantite": 50, "unite": "g", "nom": "Parmesan"},
+    {"quantite": 30, "unite": "g", "nom": "Beurre"},
+    {"quantite": 1, "unite": "c. à soupe", "nom": "Huile d'olive"}
+  ],
+  "etapes": [
+    "Préparer 1 litre de bouillon chaud avec les cubes. Émincer les échalotes et les champignons.",
+    "Faire revenir les échalotes dans l'huile, ajouter le riz et le nacrer 2 minutes.",
+    "Déglacer au vin blanc, puis ajouter le bouillon louche par louche en remuant, pendant 18 minutes.",
+    "Ajouter les champignons poêlés, le beurre et le parmesan. Servir aussitôt."
+  ],
+  "notes": "",
+  "exemple": true
+}

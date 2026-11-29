@@ -1,0 +1,26 @@
+{
+  "nom": "Tarte aux pommes",
+  "categorie": "Dessert",
+  "types": ["Tarte & quiche"],
+  "portions": 6,
+  "temps_preparation": 20,
+  "temps_cuisson": 35,
+  "frequence": "normal",
+  "description": "La tarte du dimanche, en rosace.",
+  "ingredients": [
+    {"quantite": 1, "unite": "rouleau", "nom": "Pâte brisée"},
+    {"quantite": 5, "nom": "Pomme"},
+    {"quantite": 40, "unite": "g", "nom": "Sucre"},
+    {"quantite": 1, "unite": "sachet", "nom": "Sucre vanillé"},
+    {"quantite": 20, "unite": "g", "nom": "Beurre"},
+    {"quantite": 1, "unite": "c. à café", "nom": "Cannelle", "precision": "facultatif"}
+  ],
+  "etapes": [
+    "Préchauffer le four à 180 °C et garnir un moule avec la pâte.",
+    "Éplucher les pommes, les couper en fines lamelles et les disposer en rosace.",
+    "Saupoudrer de sucre, de sucre vanillé et de cannelle, puis parsemer de noisettes de beurre.",
+    "Cuire 35 minutes, jusqu'à ce que les pommes soient dorées."
+  ],
+  "notes": "",
+  "exemple": true
+}

@@ -1,0 +1,38 @@
+{
+  "nom": "Moussaka",
+  "categorie": "Plat principal",
+  "types": ["Viande", "Gratin", "Cuisine du monde"],
+  "portions": 6,
+  "temps_preparation": 45,
+  "temps_cuisson": 40,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 2, "nom": "Aubergine"},
+    {"quantite": 2, "nom": "Tomate"},
+    {"quantite": 2, "nom": "Pomme de terre"},
+    {"quantite": 2, "nom": "Oignon"},
+    {"quantite": 2, "unite": "gousse", "nom": "Ail"},
+    {"quantite": 500, "unite": "g", "nom": "Agneau haché", "precision": "maigre (ou bœuf)", "rayon": "Boucherie"},
+    {"quantite": 2, "unite": "c. à soupe", "nom": "Purée de tomate", "rayon": "Épicerie salée"},
+    {"quantite": 1, "unite": "c. à soupe", "nom": "Persil", "precision": "haché"},
+    {"quantite": 0.5, "nom": "Cube de bouillon"},
+    {"nom": "Huile d'olive"},
+    {"quantite": 30, "unite": "g", "nom": "Beurre"},
+    {"quantite": 30, "unite": "g", "nom": "Farine"},
+    {"quantite": 30, "unite": "cl", "nom": "Lait"},
+    {"quantite": 2, "nom": "Œuf"},
+    {"quantite": 50, "unite": "g", "nom": "Gruyère râpé"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Lavez et essuyez les aubergines, coupez-les en tranches, salez-les et laissez-les dégorger 1 h. Pendant ce temps, coupez les tomates et les pommes de terre en tranches.",
+    "Faites dorer les tranches d'aubergine à l'huile d'olive des deux côtés, puis égouttez-les soigneusement sur du papier absorbant.",
+    "Dans une poêle, faites revenir la viande, l'oignon et l'ail hachés dans un peu d'huile. Ajoutez la purée de tomate, le persil, l'assaisonnement et le bouillon délayé dans 5 cl d'eau. Laissez cuire environ 15 min en remuant sans arrêt.",
+    "Dans un plat profond allant au four, disposez une couche de viande, une couche de tomates, une couche d'aubergines et une couche de pommes de terre.",
+    "Préparez une béchamel avec le beurre, la farine et le lait. Assaisonnez, puis hors du feu ajoutez les jaunes d'œufs et le fromage râpé. Incorporez éventuellement les blancs battus en neige.",
+    "Versez la sauce dans le plat et enfournez 40 min à four chaud."
+  ],
+  "notes": "Comptez 1 h de plus pour faire dégorger les aubergines."
+}

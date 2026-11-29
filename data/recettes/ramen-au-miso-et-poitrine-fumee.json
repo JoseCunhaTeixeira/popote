@@ -1,0 +1,37 @@
+{
+  "nom": "Ramen au miso et poitrine fumée",
+  "categorie": "Plat principal",
+  "types": ["Soupe", "Viande", "Pâtes", "Cuisine du monde"],
+  "portions": 4,
+  "temps_preparation": 15,
+  "temps_cuisson": 20,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 200, "unite": "g", "nom": "Nouilles de blé", "rayon": "Épicerie salée"},
+    {"quantite": 2, "unite": "paquet", "nom": "Poitrine fumée", "precision": "en tranches", "rayon": "Charcuterie & traiteur"},
+    {"quantite": 1, "unite": "botte", "nom": "Cébette", "rayon": "Légumes"},
+    {"quantite": 4, "nom": "Champignon portobello", "rayon": "Légumes"},
+    {"quantite": 2, "unite": "gousse", "nom": "Ail"},
+    {"quantite": "1 1/3", "unite": "sachet", "nom": "Purée de gingembre", "rayon": "Épicerie salée"},
+    {"quantite": 1, "unite": "boîte", "nom": "Maïs en conserve", "rayon": "Épicerie salée"},
+    {"quantite": 1, "unite": "sachet", "nom": "Miso blanc", "rayon": "Épicerie salée"},
+    {"quantite": 1, "unite": "sachet", "nom": "Sauce soja", "rayon": "Épicerie salée"},
+    {"quantite": 1, "unite": "sachet", "nom": "Oignons frits", "rayon": "Épicerie salée"},
+    {"quantite": 4, "nom": "Œuf"},
+    {"quantite": 2, "unite": "c. à soupe", "nom": "Huile de tournesol"},
+    {"quantite": 2, "unite": "c. à soupe", "nom": "Vinaigre de riz", "precision": "ou balsamique blanc", "rayon": "Épices & condiments"},
+    {"quantite": 2, "unite": "c. à café", "nom": "Miel"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Portez une casserole d'eau à ébullition (avec un couvercle, c'est plus rapide) pour les œufs et les nouilles. Faites chauffer un filet d'huile de tournesol dans une marmite à feu moyen et faites-y dorer les tranches de poitrine fumée 3 à 4 min.",
+    "Pendant ce temps, ciselez le blanc et le vert de la cébette. Nettoyez les portobellos avec un essuie-tout humide et coupez-les en fines tranches. Ciselez l'ail.",
+    "Augmentez le feu à moyen-vif et ajoutez les légumes (sauf le vert de cébette) dans la marmite avec ⅓ de sachet de purée de gingembre par personne (ça pique : dosez selon votre goût). Faites revenir 3 à 4 min. Déglacez avec le vinaigre et le miel, puis versez 250 ml d'eau par personne et portez à ébullition.",
+    "Lorsque l'eau de la casserole bout, rincez les œufs et plongez-les 3 min avec une écumoire. Ajoutez aussitôt 50 g de nouilles par personne et prolongez de 3 min, puis égouttez le tout. Égouttez le maïs.",
+    "Mélangez le miso et ¼ de sachet de sauce soja par personne au bouillon de la marmite, 1 à 2 min. Écalez les œufs (sous l'eau froide, c'est plus facile) et coupez-les en deux.",
+    "Servez les nouilles dans des bols, versez le bouillon par-dessus, ajoutez un peu de maïs et un œuf par personne, et parsemez d'oignons frits et de vert de cébette."
+  ],
+  "notes": "Vous pouvez cuire les œufs dans une autre casserole si vous le souhaitez."
+}

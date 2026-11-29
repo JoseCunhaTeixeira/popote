@@ -1,0 +1,39 @@
+{
+  "nom": "Bai sach chrouk (porc mariné, riz et légumes marinés)",
+  "categorie": "Plat principal",
+  "types": ["Viande", "Riz & céréales", "Cuisine du monde"],
+  "portions": 3,
+  "temps_preparation": 25,
+  "temps_cuisson": 15,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": "1 1/2", "unite": "gousse", "nom": "Ail"},
+    {"nom": "Gingembre frais", "precision": "2,5 cm"},
+    {"quantite": 3, "nom": "Échine de porc", "precision": "désossée", "rayon": "Boucherie"},
+    {"quantite": 115, "unite": "ml", "nom": "Lait de coco"},
+    {"quantite": 30, "unite": "ml", "nom": "Nuoc-mâm", "rayon": "Épices & condiments"},
+    {"quantite": 250, "unite": "g", "nom": "Riz basmati"},
+    {"quantite": "1 1/2", "nom": "Carotte"},
+    {"quantite": "3/4", "nom": "Concombre"},
+    {"quantite": "1 1/2", "unite": "botte", "nom": "Radis"},
+    {"quantite": "1 1/2", "nom": "Citron vert"},
+    {"quantite": 20, "unite": "g", "nom": "Noix de coco râpée", "rayon": "Épicerie sucrée"},
+    {"quantite": 15, "unite": "g", "nom": "Ciboulette"},
+    {"quantite": "1 1/2", "unite": "c. à café", "nom": "Miel"},
+    {"quantite": 3, "unite": "c. à soupe", "nom": "Huile de tournesol"},
+    {"quantite": 3, "unite": "c. à soupe", "nom": "Vinaigre de vin", "precision": "blanc"},
+    {"quantite": 3, "unite": "c. à café", "nom": "Sucre"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Portez une grande quantité d'eau à ébullition dans une casserole avec couvercle pour le riz. Pour la marinade, émincez l'ail et le gingembre, et coupez la viande en lanières. Dans un bol, mélangez le porc avec le lait de coco, le nuoc-mâm et ½ c. à café de miel par personne. Laissez mariner au moins 15 min.",
+    "Quand l'eau bout, réduisez un peu le feu, ajoutez le riz et faites-le cuire 12 à 14 min à couvert. Égouttez-le et réservez-le sans couvercle.",
+    "Épluchez la carotte et le concombre et coupez-les en fins bâtonnets. Coupez les radis en quartiers (ou en deux s'ils sont petits). Coupez les citrons verts en deux : pressez le jus d'une moitié et coupez le reste en quartiers. Dans un bol, mélangez le jus de citron vert avec 1 c. à café de sucre et 1 c. à soupe de vinaigre par personne, ajoutez les légumes et remuez de temps à autre.",
+    "Dans un wok ou une grande poêle à feu moyen, faites torréfier la noix de coco râpée quelques minutes, jusqu'à ce qu'elle soit légèrement dorée. Réservez-la. Ciselez la ciboulette.",
+    "Remettez le wok sur le feu avec un filet d'huile de tournesol, à feu moyen-vif. Versez la viande avec sa marinade et faites-la revenir 10 à 12 min, jusqu'à ce qu'elle soit cuite et bien caramélisée. Poivrez.",
+    "Servez le riz dans des assiettes creuses avec la viande, les légumes marinés et les quartiers de citron vert. Saupoudrez le riz de noix de coco et de ciboulette."
+  ],
+  "notes": "Un petit-déjeuner de rue cambodgien : porc mariné et grillé, servi avec du riz et des légumes marinés. Vous pouvez épépiner le concombre pour ne garder que la chair ferme ; le miel de la marinade aide la viande à caraméliser."
+}

@@ -1,0 +1,27 @@
+{
+  "nom": "Salade de lentilles, radis et mozzarella",
+  "categorie": "Plat principal",
+  "types": ["Végétarien", "Salade", "Léger"],
+  "portions": 4,
+  "temps_preparation": 10,
+  "temps_cuisson": 15,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 320, "unite": "g", "nom": "Lentilles vertes"},
+    {"quantite": 2, "nom": "Mozzarella"},
+    {"quantite": 1, "unite": "botte", "nom": "Radis"},
+    {"quantite": 1, "nom": "Citron"},
+    {"quantite": 6, "unite": "brin", "nom": "Estragon", "rayon": "Légumes"},
+    {"quantite": 6, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Versez les lentilles dans une grande casserole d'eau froide non salée, portez à ébullition et laissez cuire 12 min. Coupez les radis en deux dans la longueur et effeuillez l'estragon.",
+    "Dans un saladier, pressez le jus du citron, ajoutez l'huile d'olive, salez et poivrez.",
+    "Égouttez la mozzarella. Vérifiez la cuisson des lentilles (elles doivent rester légèrement fermes), égouttez-les et rincez-les à l'eau froide pour les tiédir. Mélangez-les à la vinaigrette, puis ajoutez les radis et les feuilles d'estragon. Goûtez et rectifiez l'assaisonnement.",
+    "Servez la salade avec la mozzarella, en râpant le zeste du citron par-dessus pour encore plus de fraîcheur."
+  ],
+  "notes": ""
+}

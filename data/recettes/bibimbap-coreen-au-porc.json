@@ -1,0 +1,39 @@
+{
+  "nom": "Bibimbap coréen au porc",
+  "categorie": "Plat principal",
+  "types": ["Viande", "Riz & céréales", "Cuisine du monde"],
+  "portions": 4,
+  "temps_preparation": 20,
+  "temps_cuisson": 25,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 300, "unite": "g", "nom": "Riz"},
+    {"quantite": 40, "unite": "ml", "nom": "Huile de sésame", "rayon": "Épicerie salée"},
+    {"quantite": 2, "unite": "gousse", "nom": "Ail"},
+    {"quantite": 1, "unite": "botte", "nom": "Cébette", "rayon": "Légumes"},
+    {"quantite": 0.5, "nom": "Piment", "rayon": "Légumes"},
+    {"nom": "Gingembre frais", "precision": "½ cm"},
+    {"quantite": 1, "nom": "Carotte"},
+    {"quantite": 1, "nom": "Concombre"},
+    {"quantite": 20, "unite": "g", "nom": "Graines de sésame", "rayon": "Épicerie salée"},
+    {"quantite": 35, "unite": "g", "nom": "Miso blanc", "rayon": "Épicerie salée"},
+    {"quantite": 4, "unite": "sachet", "nom": "Sauce asiatique sucrée", "rayon": "Épicerie salée"},
+    {"quantite": 400, "unite": "g", "nom": "Chair à saucisse", "rayon": "Boucherie"},
+    {"quantite": 5, "unite": "c. à soupe", "nom": "Vinaigre de riz", "precision": "ou balsamique blanc", "rayon": "Épices & condiments"},
+    {"quantite": 4, "unite": "c. à soupe", "nom": "Huile de tournesol"},
+    {"quantite": 2, "unite": "c. à café", "nom": "Sucre"},
+    {"quantite": 4, "nom": "Œuf"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Portez une casserole d'eau à ébullition et faites-y cuire le riz 12 à 14 min. Égouttez-le, mélangez-y la moitié de l'huile de sésame et ½ c. à soupe de vinaigre par personne. Poivrez et réservez à couvert.",
+    "Râpez l'ail. Ciselez séparément le blanc et le vert de la cébette. Épépinez et ciselez le piment ; râpez le gingembre, avec la peau si vous le souhaitez (ça pique : dosez selon votre goût). Épluchez et râpez la carotte, coupez le concombre en fines demi-lunes. Dans un bol, mélangez un filet d'huile de tournesol et de vinaigre avec la moitié du piment, du sel et du poivre, ajoutez la carotte et réservez.",
+    "Dans un saladier, mélangez les graines de sésame et, par personne, ½ c. à café de sucre, ½ c. à café de miso et ½ c. à soupe de vinaigre. Ajoutez le concombre, mélangez et réservez. Dans un petit bol, mélangez la sauce asiatique sucrée avec le reste d'huile de sésame et la moitié de l'ail et du gingembre.",
+    "Dans une poêle chaude à sec, à feu vif, faites revenir la chair à saucisse 3 à 5 min en l'émiettant, avec le reste de l'ail, du gingembre et du piment, jusqu'à ce qu'elle soit dorée. À feu moyen-vif, ajoutez le blanc de cébette et, par personne, 1 c. à soupe de sauce et ½ c. à café de miso. Faites revenir 2 à 3 min, puis réservez hors de la poêle (gardez-la pour les œufs).",
+    "Dans la même poêle à feu moyen, faites chauffer un filet d'huile de tournesol et cassez-y les œufs. Salez, poivrez et faites-les cuire au plat 3 à 4 min.",
+    "Servez le riz dans des bols. Disposez la carotte, le concombre et la viande en cercle, l'œuf au centre, saupoudrez de vert de cébette et nappez de sauce. Mélangez le tout pour que le riz soit imbibé de sauce."
+  ],
+  "notes": ""
+}

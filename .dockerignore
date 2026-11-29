@@ -1,0 +1,12 @@
+.git
+.gitignore
+**/__pycache__
+**/*.pyc
+tests
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/data-tmp
+data/recettes/corbeille
+docker-compose.yml
+README.md

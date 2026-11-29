@@ -1,0 +1,31 @@
+{
+  "nom": "Curry de pois chiches aux épinards",
+  "categorie": "Plat principal",
+  "types": ["Cuisine du monde", "Végan", "Végétarien"],
+  "portions": 4,
+  "temps_preparation": 15,
+  "temps_cuisson": 25,
+  "frequence": "normal",
+  "description": "Épicé juste ce qu'il faut, prêt en quarante minutes.",
+  "ingredients": [
+    {"quantite": 2, "unite": "boîte", "nom": "Pois chiches", "precision": "égouttés"},
+    {"quantite": 200, "unite": "g", "nom": "Épinard", "precision": "frais"},
+    {"quantite": 40, "unite": "cl", "nom": "Lait de coco"},
+    {"quantite": 1, "unite": "boîte", "nom": "Tomates concassées"},
+    {"quantite": 1, "nom": "Oignon"},
+    {"quantite": 2, "unite": "gousse", "nom": "Ail"},
+    {"quantite": 20, "unite": "g", "nom": "Gingembre frais"},
+    {"quantite": 2, "unite": "c. à café", "nom": "Curry"},
+    {"quantite": 250, "unite": "g", "nom": "Riz basmati"},
+    {"quantite": 1, "unite": "c. à soupe", "nom": "Huile de tournesol"},
+    {"nom": "Sel"}
+  ],
+  "etapes": [
+    "Faire revenir l'oignon émincé, l'ail et le gingembre râpé dans l'huile.",
+    "Ajouter le curry, puis les tomates et le lait de coco. Laisser frémir 10 minutes.",
+    "Incorporer les pois chiches et cuire encore 10 minutes. Ajouter les épinards en fin de cuisson.",
+    "Servir avec le riz basmati cuit à part."
+  ],
+  "notes": "",
+  "exemple": true
+}

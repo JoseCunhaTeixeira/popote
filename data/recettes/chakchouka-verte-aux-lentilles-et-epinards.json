@@ -1,0 +1,36 @@
+{
+  "nom": "Chakchouka verte aux lentilles et épinards",
+  "categorie": "Plat principal",
+  "types": ["Végétarien", "Cuisine du monde"],
+  "portions": 4,
+  "temps_preparation": 15,
+  "temps_cuisson": 20,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 4, "unite": "gousse", "nom": "Ail"},
+    {"quantite": 2, "nom": "Oignon"},
+    {"quantite": 2, "nom": "Poivron", "precision": "verts"},
+    {"quantite": 125, "unite": "g", "nom": "Feta", "precision": "fromage grec"},
+    {"quantite": 2, "unite": "paquet", "nom": "Lentilles cuites", "rayon": "Épicerie salée"},
+    {"quantite": 400, "unite": "g", "nom": "Épinard"},
+    {"quantite": 100, "unite": "g", "nom": "Mascarpone", "rayon": "Crèmerie & œufs"},
+    {"quantite": 4, "unite": "c. à café", "nom": "Cumin"},
+    {"quantite": 4, "nom": "Pain libanais", "precision": "complet", "rayon": "Boulangerie"},
+    {"quantite": 40, "unite": "g", "nom": "Amandes effilées", "rayon": "Épicerie sucrée"},
+    {"quantite": 8, "nom": "Œuf"},
+    {"quantite": 1, "nom": "Cube de bouillon", "precision": "de légumes"},
+    {"quantite": 3, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Préchauffez le four à 200 °C. Pressez ou émincez l'ail et hachez l'oignon. Épépinez le poivron et coupez-le en petits dés. Émiettez le fromage. Égouttez les lentilles en gardant leur jus.",
+    "Dans un bol profond, mixez la moitié des épinards avec le mascarpone et le jus des lentilles. Émiettez le cube de bouillon par-dessus, salez, poivrez et mixez jusqu'à obtenir une sauce homogène (ajoutez un filet d'eau si besoin). Déchirez le reste des épinards en petits morceaux.",
+    "Dans une sauteuse ou un wok avec couvercle, faites revenir l'oignon, l'ail et le poivron 3 min à feu moyen-vif dans l'huile d'olive, en ajoutant le cumin à mi-cuisson. Ajoutez la sauce au mascarpone, les lentilles et le reste des épinards, et laissez réduire 3 à 5 min en remuant.",
+    "Avec une cuillère en bois, formez un petit creux dans les légumes pour chaque œuf et cassez-les dedans. Salez, poivrez, saupoudrez de la moitié du fromage et faites cuire à couvert 8 à 10 min à feu moyen-vif. Si c'est trop liquide, retirez le couvercle à mi-cuisson.",
+    "Pendant ce temps, enfournez le pain libanais 3 à 4 min sur une plaque recouverte de papier sulfurisé.",
+    "Répartissez la chakchouka dans les assiettes, saupoudrez du reste de fromage et des amandes effilées, et servez avec le pain chaud."
+  ],
+  "notes": "L'œuf est cuit quand le blanc commence à blanchir mais que le jaune est encore mou ; prolongez la cuisson si vous aimez les jaunes durs. Vous pouvez frotter le pain d'huile d'olive et du reste de cumin avant de l'enfourner. Riche en fer grâce aux lentilles, aux légumes, au fromage et aux œufs."
+}

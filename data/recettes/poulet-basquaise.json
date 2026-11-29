@@ -1,0 +1,29 @@
+{
+  "nom": "Poulet basquaise",
+  "categorie": "Plat principal",
+  "types": ["Mijoté", "Volaille"],
+  "portions": 4,
+  "temps_preparation": 20,
+  "temps_cuisson": 50,
+  "frequence": "normal",
+  "description": "Avec du riz ou des pommes de terre vapeur.",
+  "ingredients": [
+    {"quantite": 4, "nom": "Cuisse de poulet"},
+    {"quantite": 3, "nom": "Poivron", "precision": "rouges et verts"},
+    {"quantite": 4, "nom": "Tomate"},
+    {"quantite": 2, "nom": "Oignon"},
+    {"quantite": 2, "unite": "gousse", "nom": "Ail"},
+    {"quantite": 1, "unite": "c. à café", "nom": "Piment d'Espelette"},
+    {"quantite": 10, "unite": "cl", "nom": "Vin blanc"},
+    {"quantite": 2, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"nom": "Sel"}
+  ],
+  "etapes": [
+    "Faire dorer les cuisses de poulet dans l'huile d'olive, puis les réserver.",
+    "Dans la même cocotte, faire revenir les oignons et les poivrons émincés 10 minutes.",
+    "Ajouter les tomates en morceaux, l'ail, le piment et le vin blanc.",
+    "Remettre le poulet, couvrir et laisser mijoter 40 minutes."
+  ],
+  "notes": "",
+  "exemple": true
+}

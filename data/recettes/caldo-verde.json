@@ -1,0 +1,28 @@
+{
+  "nom": "Caldo verde",
+  "categorie": "Plat principal",
+  "types": ["Soupe", "Viande", "Cuisine du monde", "Réconfortant"],
+  "portions": 4,
+  "temps_preparation": 15,
+  "temps_cuisson": 30,
+  "frequence": "normal",
+  "description": "La soupe portugaise au chou vert et au chorizo, simple et réconfortante les soirs froids.",
+  "ingredients": [
+    {"quantite": 200, "unite": "g", "nom": "Chou kale", "precision": "ou chou vert, en fines lanières"},
+    {"quantite": 800, "unite": "g", "nom": "Pomme de terre"},
+    {"quantite": 1, "nom": "Carotte"},
+    {"quantite": 1, "nom": "Oignon"},
+    {"quantite": 2, "unite": "gousse", "nom": "Ail"},
+    {"quantite": 2, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"quantite": 150, "unite": "g", "nom": "Chorizo", "precision": "doux, ou linguiça portugaise", "rayon": "Charcuterie & traiteur"},
+    {"nom": "Sel"}
+  ],
+  "etapes": [
+    "Dans une grande casserole, faites revenir l'oignon et l'ail hachés dans l'huile d'olive.",
+    "Pendant ce temps, épluchez les pommes de terre et la carotte, et coupez-les en morceaux. Quand l'oignon et l'ail sont dorés, ajoutez-les et couvrez d'eau à hauteur (environ 1,2 l). Salez et laissez cuire à couvert.",
+    "Quand les pommes de terre et la carotte sont tendres (20 à 30 minutes), mixez le tout jusqu'à obtenir une soupe crémeuse et homogène.",
+    "Si la soupe est trop épaisse, ajoutez un peu d'eau. Coupez le chorizo en rondelles et le chou en fines lanières, ajoutez-les à la soupe et laissez cuire encore 10 minutes en remuant.",
+    "Rectifiez l'assaisonnement et servez bien chaud."
+  ],
+  "notes": "Délicieux avec des croûtons ou du pain grillé. Au Portugal, on utilise du chou galicien (couve galega) et de la linguiça : le chou kale et un chorizo doux les remplacent bien."
+}

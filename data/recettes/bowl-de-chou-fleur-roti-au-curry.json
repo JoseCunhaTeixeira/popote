@@ -1,0 +1,35 @@
+{
+  "nom": "Bowl de chou-fleur rôti au curry",
+  "categorie": "Plat principal",
+  "types": ["Végétarien", "Riz & céréales", "Cuisine du monde"],
+  "portions": 4,
+  "temps_preparation": 15,
+  "temps_cuisson": 30,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 2, "nom": "Oignon"},
+    {"quantite": 150, "unite": "g", "nom": "Boulgour", "rayon": "Épicerie salée"},
+    {"quantite": 1, "unite": "sachet", "nom": "Raisins secs", "precision": "sultanines", "rayon": "Épicerie sucrée"},
+    {"quantite": 2, "nom": "Chou-fleur"},
+    {"quantite": 2, "unite": "paquet", "nom": "Pois chiches"},
+    {"quantite": 2, "unite": "pot", "nom": "Yaourt à la grecque", "rayon": "Crèmerie & œufs"},
+    {"quantite": 2, "unite": "sachet", "nom": "Curry"},
+    {"quantite": 1, "nom": "Citron"},
+    {"quantite": 1, "unite": "bouquet", "nom": "Persil"},
+    {"quantite": 3, "unite": "gousse", "nom": "Ail"},
+    {"quantite": 4, "unite": "c. à café", "nom": "Huile d'olive"},
+    {"quantite": 1, "nom": "Cube de bouillon", "precision": "de légumes, pour 600 ml"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Préchauffez le four à 220 °C (200 °C chaleur tournante) et portez une casserole d'eau à ébullition. Coupez le chou-fleur en fleurettes et les tiges en dés, plongez-le 2 à 3 min dans l'eau bouillante, puis égouttez. Coupez l'oignon en demi-lunes.",
+    "Égouttez les pois chiches. Sur une plaque recouverte de papier sulfurisé, mélangez les légumes avec un filet d'huile d'olive et 1 c. à café de curry par personne (ça pique : dosez selon votre goût). Salez, poivrez, ajoutez les gousses d'ail entières non pelées et enfournez 25 à 30 min, en remuant à mi-cuisson.",
+    "Préparez 600 ml de bouillon avec de l'eau chaude. Dans une casserole, faites revenir le boulgour 1 min à feu moyen avec ½ c. à café de curry par personne et un filet d'huile d'olive. Versez le bouillon et laissez mijoter à couvert 10 à 12 min à feu doux, puis égrainez à la fourchette.",
+    "Effeuillez et ciselez le persil. Prélevez le zeste du citron avec une râpe fine et coupez-le en quartiers. Dans un petit bol, mélangez le yaourt avec le persil, du sel et du poivre.",
+    "Dans un saladier, mélangez par personne un filet d'huile d'olive, le jus de ¼ de citron et une pincée de zeste. Salez, poivrez. Écrasez l'ail rôti pour en récupérer la pulpe et mélangez-la au boulgour.",
+    "Ajoutez au saladier les légumes rôtis, le boulgour et les raisins secs, mélangez bien et servez avec la sauce au yaourt."
+  ],
+  "notes": ""
+}

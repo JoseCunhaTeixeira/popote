@@ -1,0 +1,27 @@
+{
+  "nom": "Quiche lorraine",
+  "categorie": "Plat principal",
+  "types": ["Tarte & quiche", "Viande"],
+  "portions": 6,
+  "temps_preparation": 15,
+  "temps_cuisson": 35,
+  "frequence": "normal",
+  "description": "Avec une salade verte, c'est un dîner complet.",
+  "ingredients": [
+    {"quantite": 1, "unite": "rouleau", "nom": "Pâte brisée"},
+    {"quantite": 200, "unite": "g", "nom": "Lardons"},
+    {"quantite": 3, "nom": "Œuf"},
+    {"quantite": 20, "unite": "cl", "nom": "Crème fraîche"},
+    {"quantite": 15, "unite": "cl", "nom": "Lait"},
+    {"quantite": 1, "unite": "pincée", "nom": "Muscade"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Préchauffer le four à 200 °C et garnir un moule avec la pâte. Piquer le fond à la fourchette.",
+    "Faire dorer les lardons à la poêle sans matière grasse, puis les égoutter.",
+    "Battre les œufs avec la crème, le lait, la muscade et le poivre.",
+    "Répartir les lardons sur la pâte, verser l'appareil et cuire 30 à 35 minutes."
+  ],
+  "notes": "",
+  "exemple": true
+}

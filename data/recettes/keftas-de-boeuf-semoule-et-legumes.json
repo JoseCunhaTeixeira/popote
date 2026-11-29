@@ -1,0 +1,39 @@
+{
+  "nom": "Keftas de bœuf, semoule et légumes",
+  "categorie": "Plat principal",
+  "types": ["Viande", "Cuisine du monde"],
+  "portions": 4,
+  "temps_preparation": 20,
+  "temps_cuisson": 25,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 2, "nom": "Carotte"},
+    {"quantite": 2, "nom": "Oignon"},
+    {"quantite": 2, "unite": "gousse", "nom": "Ail"},
+    {"quantite": 1, "unite": "bouquet", "nom": "Menthe"},
+    {"quantite": 1, "nom": "Citron"},
+    {"quantite": 400, "unite": "g", "nom": "Bœuf haché"},
+    {"quantite": 2, "unite": "sachet", "nom": "Épices du Moyen-Orient", "rayon": "Épices & condiments"},
+    {"quantite": 1, "unite": "sachet", "nom": "Épinard"},
+    {"quantite": 300, "unite": "g", "nom": "Semoule", "rayon": "Épicerie salée"},
+    {"quantite": 1, "unite": "pot", "nom": "Yaourt à la grecque", "rayon": "Crèmerie & œufs"},
+    {"quantite": 2, "unite": "c. à café", "nom": "Huile d'olive"},
+    {"quantite": 2, "unite": "c. à café", "nom": "Huile de tournesol"},
+    {"quantite": 1, "nom": "Cube de bouillon", "precision": "de bœuf"},
+    {"nom": "Lait", "precision": "un filet"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Épluchez la carotte et coupez-la en fines demi-lunes de 5 mm ; ciselez finement l'oignon. Dans une grande sauteuse, faites revenir la carotte et les ⅔ de l'oignon dans un petit filet d'huile d'olive, avec un filet d'eau, 10 à 15 min à couvert.",
+    "Pendant ce temps, ciselez l'ail. Effeuillez et ciselez la menthe. Prélevez le zeste du citron avec une râpe fine et coupez-le en quartiers.",
+    "Dans un saladier, mélangez le bœuf avec le reste d'oignon, la moitié de l'ail, ⅓ de la menthe, ½ c. à café d'épices par personne (ça pique : dosez selon votre goût), une pincée de zeste, du sel, du poivre et un petit filet de lait. Formez 3 petites boulettes allongées et aplaties par personne, bien tassées.",
+    "Faites-les cuire dans un petit filet d'huile de tournesol, 4 à 5 min de chaque côté à feu moyen-vif ; gardez le jus de cuisson.",
+    "Dans une casserole, portez à ébullition à couvert ¼ de cube de bouillon et 100 ml d'eau par personne.",
+    "Ajoutez aux légumes le reste de l'ail, ⅓ de la menthe et 1 c. à café d'épices par personne, puis les épinards lavés et déchirés, et 1 à 2 c. à soupe d'eau par personne. Couvrez et laissez cuire 8 à 10 min à feu doux. Salez, poivrez.",
+    "Hors du feu, versez la semoule dans le bouillon, mélangez, couvrez et laissez gonfler. Égrainez-la et assaisonnez-la avec le jus des keftas, un peu de jus de citron, le reste de menthe, du sel et du poivre.",
+    "Mélangez le yaourt avec un peu de jus et de zeste de citron, du sel, du poivre et un petit filet d'eau. Servez la semoule dans des assiettes creuses, avec les légumes puis les keftas, et arrosez de sauce."
+  ],
+  "notes": "Si vous ne surveillez pas les calories : un filet d'huile d'olive pendant la cuisson des keftas, et un peu de beurre dans la semoule."
+}

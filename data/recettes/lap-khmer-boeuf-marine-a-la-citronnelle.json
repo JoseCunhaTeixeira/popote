@@ -1,0 +1,34 @@
+{
+  "nom": "Lap khmer (bœuf mariné à la citronnelle)",
+  "categorie": "Plat principal",
+  "types": ["Viande", "Riz & céréales", "Cuisine du monde", "Léger"],
+  "portions": 2,
+  "temps_preparation": 20,
+  "temps_cuisson": 15,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 1, "unite": "gousse", "nom": "Ail"},
+    {"quantite": 1, "nom": "Échalote"},
+    {"quantite": "1/3", "nom": "Piment", "rayon": "Légumes"},
+    {"quantite": 1, "nom": "Citronnelle", "precision": "fraîche", "rayon": "Légumes"},
+    {"quantite": 200, "unite": "g", "nom": "Émincé de bœuf", "rayon": "Boucherie"},
+    {"quantite": 1, "unite": "c. à soupe", "nom": "Nuoc-mâm", "precision": "sauce poisson", "rayon": "Épices & condiments"},
+    {"quantite": 150, "unite": "g", "nom": "Riz jasmin", "rayon": "Épicerie salée"},
+    {"quantite": 1, "nom": "Pak choï", "rayon": "Légumes"},
+    {"quantite": 1, "nom": "Citron vert"},
+    {"quantite": 50, "unite": "g", "nom": "Pousses de haricot mungo", "rayon": "Légumes"},
+    {"quantite": 20, "unite": "ml", "nom": "Huile de sésame", "rayon": "Épicerie salée"},
+    {"quantite": 1, "unite": "c. à soupe", "nom": "Miel"},
+    {"quantite": 1, "unite": "c. à soupe", "nom": "Huile de tournesol"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Portez une grande casserole d'eau à ébullition pour le riz. Ciselez l'ail et l'échalote. Épépinez et émincez le piment (ça pique : dosez selon votre goût). Retirez les extrémités et les premières peaux de la citronnelle, puis coupez-la en fines rondelles. Coupez le bœuf en petits morceaux et mettez-le dans un bol avec l'ail, le piment, l'échalote, la citronnelle, le miel et la sauce poisson. Poivrez, remuez et laissez mariner.",
+    "Faites cuire le riz 12 à 15 min à feu moyen, égouttez-le et réservez-le sans couvercle. Lavez bien le pak choï, retirez la base dure, coupez-le en lanières et ciselez très finement un peu de vert pour le dressage. Coupez le citron vert en quartiers.",
+    "Dans un wok à feu vif, faites revenir le bœuf avec sa marinade 1 à 2 min dans l'huile de tournesol, puis réservez-le dans une assiette couverte d'aluminium. Faites sauter le pak choï et les pousses de haricot mungo 3 à 4 min à feu vif, arrosez d'huile de sésame et laissez cuire 1 min de plus.",
+    "Servez le riz, versez les légumes par-dessus, ajoutez le bœuf et le vert de pak choï, et pressez ¼ de citron vert sur chaque assiette. Goûtez et ajustez l'assaisonnement."
+  ],
+  "notes": "Pas pressé ? Laissez mariner la viande plus longtemps pour plus de saveur. Salez peu : la sauce poisson l'est déjà."
+}

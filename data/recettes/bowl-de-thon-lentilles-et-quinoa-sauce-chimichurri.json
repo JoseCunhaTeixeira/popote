@@ -1,0 +1,30 @@
+{
+  "nom": "Bowl de thon, lentilles et quinoa, sauce chimichurri",
+  "categorie": "Plat principal",
+  "types": ["Poisson", "Riz & céréales", "Cuisine du monde", "Léger"],
+  "portions": 4,
+  "temps_preparation": 10,
+  "temps_cuisson": 22,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 2, "unite": "boîte", "nom": "Thon à l'huile d'olive", "rayon": "Épicerie salée"},
+    {"quantite": 200, "unite": "g", "nom": "Lentilles vertes"},
+    {"quantite": 200, "unite": "g", "nom": "Quinoa", "rayon": "Épicerie salée"},
+    {"quantite": 1, "unite": "sachet", "nom": "Roquette"},
+    {"quantite": 1, "nom": "Oignon rouge"},
+    {"quantite": 50, "unite": "g", "nom": "Câpres", "rayon": "Épices & condiments"},
+    {"quantite": 4, "unite": "c. à café", "nom": "Épices chimichurri", "rayon": "Épices & condiments"},
+    {"quantite": 6, "unite": "brin", "nom": "Persil"},
+    {"quantite": 6, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Faites bouillir une casserole d'eau non salée pour les lentilles et le quinoa. Lavez et essorez la roquette. Hachez le persil avec les tiges. Épluchez et ciselez l'oignon rouge. Égouttez le thon.",
+    "Plongez les lentilles 8 min dans l'eau bouillante. Dans un bol, mélangez les câpres, le persil, l'oignon rouge et les épices chimichurri, ajoutez l'huile d'olive, salez et poivrez.",
+    "Au bout de 8 min, ajoutez le quinoa aux lentilles et prolongez la cuisson 14 min dans la même casserole. Salez l'eau de cuisson.",
+    "Goûtez, égouttez le quinoa et les lentilles et disposez-les au fond de bols ou d'assiettes creuses. Ajoutez une poignée de roquette et le thon émietté, arrosez de sauce chimichurri et dégustez aussitôt."
+  ],
+  "notes": ""
+}

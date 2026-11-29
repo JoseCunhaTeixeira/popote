@@ -1,0 +1,31 @@
+{
+  "nom": "Rôti de porc en crumble de sauge, tagliatelles de courgettes",
+  "categorie": "Plat principal",
+  "types": ["Viande"],
+  "portions": 4,
+  "temps_preparation": 15,
+  "temps_cuisson": 30,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 2, "nom": "Longe de porc", "rayon": "Boucherie"},
+    {"quantite": 2, "unite": "brin", "nom": "Romarin"},
+    {"quantite": 40, "unite": "g", "nom": "Chapelure panko", "rayon": "Épicerie salée"},
+    {"quantite": 70, "unite": "g", "nom": "Crème de sauge", "rayon": "Épicerie salée"},
+    {"quantite": 20, "unite": "cl", "nom": "Crème liquide"},
+    {"quantite": 3, "nom": "Courgette"},
+    {"quantite": 2, "nom": "Oignon"},
+    {"quantite": 2, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Préchauffez le four à 180 °C en chaleur tournante. Dans un bol, mélangez la crème de sauge et la chapelure panko pour faire le crumble.",
+    "Disposez la longe de porc dans un plat à four avec un filet d'huile d'olive, recouvrez-la de crumble à la sauge et enfournez 30 min.",
+    "Pendant ce temps, taillez les courgettes en tagliatelles à l'économe. Épluchez et émincez l'oignon, émincez finement le romarin.",
+    "Dans une poêle à feu moyen avec un filet d'huile d'olive, faites suer l'oignon 3 min en remuant. Ajoutez les tagliatelles de courgette, salez, poivrez et laissez cuire 1 à 2 min pour qu'elles restent al dente.",
+    "Une fois les courgettes cuites, ajoutez la crème et le romarin haché, portez à ébullition, couvrez et réservez hors du feu jusqu'au service.",
+    "Quand le rôti est cuit, coupez-le en tranches et servez-le avec les tagliatelles de courgettes."
+  ],
+  "notes": ""
+}

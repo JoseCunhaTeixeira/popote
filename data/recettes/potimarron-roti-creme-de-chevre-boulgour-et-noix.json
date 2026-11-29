@@ -1,0 +1,29 @@
+{
+  "nom": "Potimarron rôti, crème de chèvre, boulgour et noix",
+  "categorie": "Plat principal",
+  "types": ["Végétarien", "Riz & céréales"],
+  "portions": 4,
+  "temps_preparation": 15,
+  "temps_cuisson": 25,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 300, "unite": "g", "nom": "Boulgour", "precision": "gros", "rayon": "Épicerie salée"},
+    {"quantite": 150, "unite": "g", "nom": "Chèvre frais", "precision": "aux baies roses", "rayon": "Fromages"},
+    {"quantite": 100, "unite": "g", "nom": "Noix", "precision": "en coque", "rayon": "Épicerie sucrée"},
+    {"quantite": 1, "unite": "botte", "nom": "Persil", "precision": "plat"},
+    {"quantite": 1, "nom": "Potimarron"},
+    {"quantite": 1, "nom": "Échalote"},
+    {"nom": "Huile d'olive"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Préchauffez le four à 240 °C. Prévoyez une grande plaque, ou deux pour 4 personnes et plus, pour que les quartiers de potimarron ne se chevauchent pas trop : ils cuiront plus vite.",
+    "Pour le couper plus facilement, passez le potimarron 5 min au micro-ondes à pleine puissance (manipulez-le avec un torchon). Coupez-le en deux sans l'éplucher, retirez les graines, coupez-le en fins quartiers d'environ 2 cm et entaillez-les dans la largeur. Déposez-les sur la plaque, arrosez d'un filet d'huile d'olive, salez, poivrez et enfournez 20 à 25 min.",
+    "Portez une casserole d'eau à ébullition et faites cuire le boulgour 10 min, jusqu'à ce qu'il soit tendre, en remuant de temps en temps. Égouttez-le, remettez-le dans la casserole, salez, poivrez, ajoutez un filet d'huile d'olive et couvrez. Effeuillez et ciselez le persil, puis mélangez-le au boulgour.",
+    "Ouvrez les noix au casse-noix et concassez-les grossièrement. Faites-les dorer environ 5 min dans une poêle sans matière grasse, à feu moyen à vif, puis réservez-les. Pelez et ciselez l'échalote, mélangez-la au chèvre frais dans un bol, en ajoutant un peu d'eau pour une sauce plus onctueuse.",
+    "Servez le potimarron rôti nappé de crème de chèvre, avec le boulgour, et parsemez le tout de noix."
+  ],
+  "notes": ""
+}

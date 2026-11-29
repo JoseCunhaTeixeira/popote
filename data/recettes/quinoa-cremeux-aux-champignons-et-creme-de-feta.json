@@ -1,0 +1,27 @@
+{
+  "nom": "Quinoa crémeux aux champignons et crème de feta",
+  "categorie": "Plat principal",
+  "types": ["Végétarien", "Riz & céréales", "Léger"],
+  "portions": 4,
+  "temps_preparation": 10,
+  "temps_cuisson": 15,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 400, "unite": "g", "nom": "Champignon de Paris"},
+    {"quantite": 2, "nom": "Courgette"},
+    {"quantite": 160, "unite": "g", "nom": "Crème de feta à l'ail des ours", "rayon": "Fromages"},
+    {"quantite": 1, "nom": "Oignon", "precision": "jaune"},
+    {"quantite": 240, "unite": "g", "nom": "Quinoa", "rayon": "Épicerie salée"},
+    {"nom": "Huile d'olive"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Pour 4 personnes et plus, utilisez une grande sauteuse ou deux, pour que les légumes ne se chevauchent pas trop : ils cuiront plus vite.",
+    "Rincez le quinoa dans une passoire fine, mettez-le dans une casserole et couvrez-le très largement d'eau. Portez à ébullition, puis faites cuire à feu doux 10 à 15 min. Quand il est cuit (le petit germe blanc se détache de la graine), égouttez-le et remettez-le dans la casserole, à couvert.",
+    "Dans une sauteuse, faites chauffer un filet d'huile d'olive à feu moyen à vif. Ajoutez au fur et à mesure l'oignon pelé et émincé, la courgette en très fines demi-rondelles (environ 0,5 cm) et les champignons coupés en 2 ou en 4. Faites revenir 10 min en remuant régulièrement, jusqu'à ce qu'ils soient tendres. Salez légèrement et poivrez en fin de cuisson.",
+    "Ajoutez les légumes au quinoa avec la crème de feta, mélangez bien, salez, poivrez et servez sans attendre."
+  ],
+  "notes": ""
+}

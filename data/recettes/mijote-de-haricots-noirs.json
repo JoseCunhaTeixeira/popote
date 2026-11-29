@@ -1,0 +1,37 @@
+{
+  "nom": "Mijoté de haricots noirs",
+  "categorie": "Plat principal",
+  "types": ["Végétarien", "Soupe", "Mijoté", "Cuisine du monde"],
+  "portions": 2,
+  "temps_preparation": 15,
+  "temps_cuisson": 20,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 1, "unite": "gousse", "nom": "Ail"},
+    {"quantite": 1, "nom": "Oignon", "precision": "jaune"},
+    {"nom": "Gingembre frais", "precision": "2 cm"},
+    {"quantite": 1, "nom": "Carotte"},
+    {"quantite": 3, "unite": "g", "nom": "Aneth"},
+    {"quantite": 60, "unite": "g", "nom": "Tomates semi-séchées", "rayon": "Épicerie salée"},
+    {"quantite": 1, "unite": "c. à café", "nom": "Cumin"},
+    {"quantite": 1, "unite": "boîte", "nom": "Haricots noirs", "rayon": "Épicerie salée"},
+    {"quantite": 1, "nom": "Pain naan", "rayon": "Boulangerie"},
+    {"quantite": 50, "unite": "g", "nom": "Crème fraîche"},
+    {"quantite": 20, "unite": "g", "nom": "Amandes effilées", "rayon": "Épicerie sucrée"},
+    {"quantite": 1, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"quantite": 1, "unite": "c. à café", "nom": "Vinaigre balsamique", "precision": "noir", "rayon": "Épices & condiments"},
+    {"quantite": 0.5, "nom": "Cube de bouillon", "precision": "de légumes, pour 200 ml"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Préparez 200 ml de bouillon avec de l'eau chaude. Ciselez l'ail et l'oignon. Épluchez la carotte, puis râpez finement le gingembre (avec la peau si vous voulez) et la carotte. Effeuillez l'aneth. Coupez les tomates semi-séchées en petits morceaux.",
+    "Préchauffez le four à 200 °C (180 °C chaleur tournante) si vous n'avez pas de micro-ondes. Dans une grande casserole, faites revenir l'ail, le gingembre et l'oignon 1 à 2 min dans un filet d'huile d'olive à feu moyen-vif. Ajoutez ½ c. à café de cumin par personne et faites-le torréfier 1 min.",
+    "Ajoutez la carotte, les tomates semi-séchées et le bouillon, et laissez mijoter 10 à 15 min à feu moyen-doux, jusqu'à ce que la carotte soit presque cuite. 5 min avant la fin, ajoutez les haricots noirs avec leur jus. Salez, poivrez et ajoutez le vinaigre balsamique.",
+    "Humidifiez le naan, enfournez-le 3 min sur une grille (ou passez-le au micro-ondes), puis coupez-le en quatre.",
+    "Mixez légèrement au mixeur plongeant : la soupe doit être fluide mais garder quelques morceaux de haricots. Goûtez, salez et poivrez.",
+    "Servez dans des assiettes creuses ou de grands bols, parsemé de crème fraîche, d'aneth et d'amandes effilées, avec le naan."
+  ],
+  "notes": "Ce mijoté se déguste épais, mais vous pouvez ajouter un trait d'eau pour l'allonger."
+}

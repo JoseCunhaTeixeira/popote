@@ -1,0 +1,31 @@
+{
+  "nom": "Salade de haricots, avocat et chorizo",
+  "categorie": "Plat principal",
+  "types": ["Salade", "Viande", "Cuisine du monde"],
+  "portions": 4,
+  "temps_preparation": 15,
+  "temps_cuisson": 5,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 2, "unite": "sachet", "nom": "Chorizo", "precision": "en dés", "rayon": "Charcuterie & traiteur"},
+    {"quantite": 2, "unite": "sachet", "nom": "Épices mexicaines", "rayon": "Épices & condiments"},
+    {"quantite": 2, "nom": "Avocat"},
+    {"quantite": 2, "nom": "Sucrine"},
+    {"quantite": 1, "nom": "Tomate cerise", "precision": "une barquette"},
+    {"quantite": 1, "nom": "Citron"},
+    {"quantite": 1, "unite": "paquet", "nom": "Feta", "precision": "ou fromage à la grecque"},
+    {"quantite": 2, "unite": "boîte", "nom": "Mélange de haricots", "rayon": "Épicerie salée"},
+    {"quantite": 4, "unite": "c. à café", "nom": "Vinaigre balsamique", "precision": "noir", "rayon": "Épices & condiments"},
+    {"quantite": 6, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Faites dorer le chorizo 2 à 4 min dans une poêle à sec, à feu moyen-vif, avec ½ c. à café d'épices mexicaines par personne (ça pique : dosez selon votre goût). Coupez le feu, déglacez avec 1 c. à café de vinaigre balsamique par personne, mélangez et laissez refroidir dans la poêle.",
+    "Coupez l'avocat en deux, retirez le noyau et coupez la chair en dés. Coupez la sucrine en lanières et les tomates cerises en deux. Coupez le citron en quartiers et émiettez le fromage. Égouttez les haricots et rincez-les légèrement.",
+    "Dans un saladier, préparez la vinaigrette : par personne, 1½ c. à soupe d'huile d'olive, ½ c. à café d'épices, le jus de ¼ de citron, du sel et du poivre.",
+    "Au moment de servir, ajoutez les haricots, les tomates, l'avocat et la sucrine, et mélangez. Servez parsemé de chorizo et de fromage."
+  ],
+  "notes": "Retirez les premières feuilles de la sucrine si elles sont un peu flétries."
+}

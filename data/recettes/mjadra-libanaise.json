@@ -1,0 +1,36 @@
+{
+  "nom": "Mjadra libanaise",
+  "categorie": "Plat principal",
+  "types": ["Végétarien", "Riz & céréales", "Cuisine du monde"],
+  "portions": 4,
+  "temps_preparation": 15,
+  "temps_cuisson": 35,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 3, "nom": "Oignon"},
+    {"quantite": 3, "nom": "Ail", "precision": "têtes"},
+    {"quantite": 160, "unite": "g", "nom": "Lentilles vertes"},
+    {"quantite": 150, "unite": "g", "nom": "Riz"},
+    {"quantite": 2, "unite": "sachet", "nom": "Épices du Moyen-Orient", "rayon": "Épices & condiments"},
+    {"quantite": 1, "nom": "Citron"},
+    {"quantite": 1, "nom": "Grenade"},
+    {"nom": "Persil", "precision": "plat"},
+    {"nom": "Menthe"},
+    {"quantite": 1, "unite": "paquet", "nom": "Feta", "precision": "AOP"},
+    {"quantite": 1, "unite": "pot", "nom": "Labneh", "rayon": "Crèmerie & œufs"},
+    {"quantite": 1, "nom": "Cube de bouillon", "precision": "de légumes"},
+    {"quantite": "2,5", "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Portez une casserole d'eau à ébullition. Coupez les oignons en fines demi-lunes et ciselez l'ail.",
+    "Baissez le feu à moyen et faites cuire les lentilles 20 à 22 min. Émiettez ¼ de cube de bouillon par personne par-dessus, ajoutez l'ail et le riz, et prolongez la cuisson 12 à 14 min, jusqu'à ce que le riz soit tendre. Égouttez et réservez à couvert.",
+    "Pendant ce temps, dans une poêle à feu moyen-vif, faites dorer les oignons 5 à 8 min avec un généreux filet d'huile d'olive et 1 c. à café d'épices par personne (ça pique : dosez selon votre goût). Baissez à feu moyen et poursuivez 3 à 4 min pour bien les caraméliser. Salez, poivrez.",
+    "Coupez le citron en quartiers. Coupez la grenade en quatre et retirez-en les graines au-dessus de l'évier ; prévoyez une vingtaine de graines par personne. Effeuillez et ciselez les herbes. Émiettez la feta.",
+    "Assaisonnez le riz et les lentilles avec 1 c. à café d'épices par personne, un petit filet d'huile d'olive et quelques gouttes de jus de citron. Rectifiez l'assaisonnement.",
+    "Servez dans des assiettes creuses, garni des oignons, du labneh, de la feta, de la grenade et des herbes, avec les quartiers de citron."
+  ],
+  "notes": "Si vous êtes 3 ou moins, vous n'utiliserez pas tout le riz : gardez le reste pour un autre repas. Prenez un peu de chaque élément à chaque bouchée, ou mélangez tout avant de servir."
+}

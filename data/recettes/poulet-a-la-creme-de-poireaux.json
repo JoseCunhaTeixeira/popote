@@ -1,0 +1,31 @@
+{
+  "nom": "Poulet à la crème de poireaux",
+  "categorie": "Plat principal",
+  "types": ["Volaille", "Riz & céréales", "Réconfortant"],
+  "portions": 2,
+  "temps_preparation": 10,
+  "temps_cuisson": 25,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 1, "nom": "Poireau"},
+    {"quantite": 150, "unite": "g", "nom": "Riz basmati"},
+    {"quantite": 2, "nom": "Blanc de poulet"},
+    {"quantite": 1, "unite": "gousse", "nom": "Ail"},
+    {"quantite": 3, "unite": "g", "nom": "Persil", "precision": "frisé"},
+    {"quantite": 20, "unite": "cl", "nom": "Crème liquide"},
+    {"quantite": 40, "unite": "g", "nom": "Parmesan", "precision": "râpé (fromage italien)"},
+    {"quantite": 1, "unite": "pincée", "nom": "Muscade"},
+    {"quantite": 1, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"quantite": 1, "unite": "c. à soupe", "nom": "Beurre"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Portez une casserole d'eau salée à ébullition pour le riz. Coupez le poireau en deux dans l'épaisseur, lavez-le bien et taillez-le en très fines demi-lunes. Faites cuire le riz 12 à 14 min, égouttez-le et réservez-le sans couvercle.",
+    "Coupez le poulet en dés de 2 cm. Dans un wok ou une sauteuse, faites-le dorer 3 à 4 min sur tous les côtés dans un filet d'huile d'olive à feu moyen-vif : il ne doit pas encore être tout à fait cuit. Salez, poivrez et réservez-le hors de la sauteuse.",
+    "Remettez la sauteuse à feu moyen-vif et faites-y fondre une noix de beurre. Ajoutez le poireau, salez et poivrez. Baissez à feu moyen, couvrez et laissez cuire 8 à 10 min, jusqu'à ce qu'il soit fondant. Pendant ce temps, ciselez l'ail et le persil.",
+    "Retirez le couvercle, ajoutez le poulet, l'ail, la crème et la moitié du fromage, et râpez un peu de muscade par-dessus. Mélangez et laissez réduire 5 min à feu doux. Servez sur le riz, parsemé de persil et du reste de fromage."
+  ],
+  "notes": ""
+}

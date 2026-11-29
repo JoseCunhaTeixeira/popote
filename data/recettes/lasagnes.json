@@ -1,0 +1,42 @@
+{
+  "nom": "Lasagnes",
+  "categorie": "Plat principal",
+  "types": ["Pâtes", "Viande", "Gratin", "Réconfortant"],
+  "portions": 4,
+  "temps_preparation": 30,
+  "temps_cuisson": 75,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 300, "unite": "g", "nom": "Bœuf haché"},
+    {"quantite": 0.5, "unite": "paquet", "nom": "Lasagnes", "precision": "feuilles", "rayon": "Épicerie salée"},
+    {"quantite": 1.5, "nom": "Oignon", "precision": "jaunes"},
+    {"quantite": 1, "unite": "gousse", "nom": "Ail"},
+    {"quantite": 0.5, "nom": "Carotte"},
+    {"quantite": 0.5, "nom": "Céleri branche", "precision": "une demi-branche"},
+    {"quantite": 400, "unite": "g", "nom": "Purée de tomate", "rayon": "Épicerie salée"},
+    {"quantite": 10, "unite": "cl", "nom": "Vin rouge"},
+    {"quantite": 1, "unite": "feuille", "nom": "Laurier"},
+    {"nom": "Thym"},
+    {"nom": "Basilic"},
+    {"quantite": 50, "unite": "g", "nom": "Beurre"},
+    {"quantite": 50, "unite": "g", "nom": "Farine"},
+    {"quantite": 0.5, "unite": "l", "nom": "Lait"},
+    {"quantite": "1 1/2", "unite": "pincée", "nom": "Muscade", "precision": "râpée"},
+    {"quantite": 63, "unite": "g", "nom": "Parmesan"},
+    {"quantite": 35, "unite": "g", "nom": "Gruyère râpé"},
+    {"nom": "Huile d'olive"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Faites revenir l'ail haché et les oignons émincés dans un peu d'huile d'olive.",
+    "Ajoutez la carotte et le céleri hachés, puis la viande, et faites revenir le tout. Au bout de quelques minutes, versez le vin rouge et laissez cuire jusqu'à évaporation.",
+    "Ajoutez la purée de tomate, 8 cl d'eau et les herbes. Salez, poivrez et laissez mijoter 45 min à feu doux.",
+    "Préparez la béchamel : faites fondre le beurre, ajoutez la farine d'un coup hors du feu, puis remettez sur le feu en fouettant jusqu'à obtenir un mélange bien lisse. Versez le lait peu à peu en remuant sans cesse jusqu'à ce que la sauce épaississe. Parfumez de muscade, salez, poivrez et laissez cuire environ 5 min à feu très doux, en remuant.",
+    "Préchauffez le four à 200 °C. Huilez le plat, étalez une fine couche de béchamel, puis alternez feuilles de lasagne, bolognaise, béchamel et parmesan, trois fois de suite.",
+    "Sur la dernière couche de lasagnes, ne mettez que de la béchamel, recouvrez de fromage râpé et parsemez de quelques noisettes de beurre.",
+    "Enfournez pour environ 25 min."
+  ],
+  "notes": ""
+}

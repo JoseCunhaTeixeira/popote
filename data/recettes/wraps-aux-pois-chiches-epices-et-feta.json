@@ -1,0 +1,30 @@
+{
+  "nom": "Wraps aux pois chiches épicés et feta",
+  "categorie": "Plat principal",
+  "types": ["Végétarien", "Cuisine du monde"],
+  "portions": 2,
+  "temps_preparation": 10,
+  "temps_cuisson": 15,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 1, "unite": "boîte", "nom": "Pois chiches"},
+    {"quantite": 1, "unite": "sachet", "nom": "Épices du Moyen-Orient", "rayon": "Épices & condiments"},
+    {"quantite": 300, "unite": "g", "nom": "Concombre"},
+    {"quantite": 60, "unite": "g", "nom": "Tomates semi-séchées", "precision": "rouges et jaunes", "rayon": "Épicerie salée"},
+    {"quantite": 6, "nom": "Mini tortillas", "precision": "complètes", "rayon": "Épicerie salée"},
+    {"quantite": 50, "unite": "g", "nom": "Feta"},
+    {"quantite": 4, "unite": "g", "nom": "Persil", "precision": "plat"},
+    {"quantite": 80, "unite": "g", "nom": "Labneh", "rayon": "Crèmerie & œufs"},
+    {"quantite": 2, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Préchauffez le four à 200 °C (180 °C chaleur tournante). Rincez et égouttez les pois chiches, puis séchez-les en les tapotant avec de l'essuie-tout. Dans un bol, mélangez-les avec un filet d'huile d'olive et le mélange d'épices (ça pique : dosez selon votre goût). Salez, poivrez.",
+    "Dans une poêle à sec, faites revenir les pois chiches 10 à 12 min à feu moyen en remuant régulièrement (couvrez les premières minutes : ils peuvent sauter). Coupez le concombre en petits dés et les tomates séchées en deux, et mélangez-les dans un grand bol. Enveloppez les tortillas dans du papier d'aluminium et réchauffez-les 2 à 3 min au four.",
+    "Émiettez la feta. Effeuillez et ciselez grossièrement le persil. Une fois cuits, mélangez les pois chiches avec les tomates séchées et le concombre.",
+    "Disposez la feta, le persil et le labneh dans de petits bols. Répartissez les pois chiches sur les tortillas, arrosez d'un filet d'huile d'olive par personne et garnissez de feta, de persil et de labneh selon votre goût."
+  ],
+  "notes": "L'huile des tomates séchées parfume très bien le labneh ou les pois chiches."
+}

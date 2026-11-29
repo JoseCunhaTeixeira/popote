@@ -1,0 +1,31 @@
+{
+  "nom": "Spaghetti à la bolognaise",
+  "categorie": "Plat principal",
+  "types": ["Pâtes", "Réconfortant", "Viande"],
+  "portions": 4,
+  "temps_preparation": 15,
+  "temps_cuisson": 45,
+  "frequence": "normal",
+  "description": "La sauce se congèle très bien : doublez les quantités.",
+  "ingredients": [
+    {"quantite": 400, "unite": "g", "nom": "Spaghetti"},
+    {"quantite": 400, "unite": "g", "nom": "Bœuf haché"},
+    {"quantite": 1, "unite": "boîte", "nom": "Tomates concassées", "precision": "400 g"},
+    {"quantite": 1, "nom": "Oignon"},
+    {"quantite": 1, "nom": "Carotte"},
+    {"quantite": 1, "unite": "gousse", "nom": "Ail"},
+    {"quantite": 1, "unite": "c. à soupe", "nom": "Concentré de tomate"},
+    {"quantite": 2, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"quantite": 50, "unite": "g", "nom": "Parmesan", "precision": "râpé"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Hacher l'oignon, la carotte et l'ail, puis les faire revenir 5 minutes dans l'huile.",
+    "Ajouter la viande et la faire dorer en l'émiettant.",
+    "Incorporer les tomates et le concentré, saler, poivrer et laisser mijoter 30 minutes.",
+    "Cuire les spaghetti, les égoutter et servir avec la sauce et le parmesan."
+  ],
+  "notes": "",
+  "exemple": true
+}

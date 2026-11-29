@@ -1,0 +1,32 @@
+{
+  "nom": "Poke bowl au thon",
+  "categorie": "Plat principal",
+  "types": ["Poisson", "Riz & céréales", "Cuisine du monde", "Léger"],
+  "portions": 4,
+  "temps_preparation": 20,
+  "temps_cuisson": 15,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 300, "unite": "g", "nom": "Riz"},
+    {"quantite": 2, "nom": "Avocat"},
+    {"quantite": 1, "nom": "Oignon"},
+    {"quantite": 1, "nom": "Concombre", "precision": "mini"},
+    {"quantite": 2, "nom": "Carotte"},
+    {"quantite": 1, "unite": "sachet", "nom": "Mayonnaise", "rayon": "Épices & condiments"},
+    {"quantite": 1, "unite": "sachet", "nom": "Sauce sriracha", "rayon": "Épices & condiments"},
+    {"quantite": 2, "unite": "boîte", "nom": "Thon en boîte", "precision": "au naturel"},
+    {"quantite": 1, "unite": "sachet", "nom": "Cacahuètes", "precision": "non salées", "rayon": "Épicerie salée"},
+    {"quantite": 40, "unite": "ml", "nom": "Sauce soja", "precision": "réduite en sel", "rayon": "Épicerie salée"},
+    {"quantite": 4, "unite": "c. à café", "nom": "Vinaigre de riz", "precision": "ou balsamique blanc", "rayon": "Épices & condiments"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Faites cuire le riz 12 à 15 min dans une grande casserole d'eau bouillante. Égouttez-le, mélangez-le avec 1 c. à café de vinaigre de riz (ou de vin blanc) par personne et réservez à couvert.",
+    "Coupez l'avocat en deux, retirez le noyau, prélevez la chair à la cuillère et coupez-la en fines lanières. Ciselez très finement l'oignon. Coupez le concombre en deux dans l'épaisseur, puis en fines demi-lunes. Épluchez la carotte et taillez-la en fins bâtonnets.",
+    "Mélangez la mayonnaise et la sriracha dans un bol. Égouttez le thon et émiettez-le, puis mélangez-le avec ⅓ de la mayo-sriracha et l'oignon cru (selon votre goût). Salez, poivrez.",
+    "Servez le riz dans les bols, ajoutez le thon, le concombre, la carotte et l'avocat. Garnissez de sauce soja et de cacahuètes, et parsemez du reste de mayo-sriracha."
+  ],
+  "notes": "L'oignon se mange cru : coupez-le très finement et dosez-le selon votre goût."
+}

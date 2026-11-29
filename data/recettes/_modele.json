@@ -1,0 +1,22 @@
+{
+  "nom": "Nom de la recette",
+  "categorie": "Plat principal",
+  "types": ["Végétarien"],
+  "portions": 4,
+  "temps_preparation": 15,
+  "temps_cuisson": 30,
+  "frequence": "normal",
+  "description": "Une phrase pour donner envie.",
+  "ingredients": [
+    {"quantite": 200, "unite": "g", "nom": "Farine"},
+    {"quantite": 2, "nom": "Œuf"},
+    {"quantite": 1, "unite": "c. à soupe", "nom": "Huile d'olive", "precision": "pour la poêle"},
+    "20 cl de crème fraîche",
+    "Sel, poivre"
+  ],
+  "etapes": [
+    "Première étape.",
+    "Deuxième étape."
+  ],
+  "notes": ""
+}

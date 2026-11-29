@@ -1,0 +1,32 @@
+{
+  "nom": "Tartiflette",
+  "categorie": "Plat principal",
+  "types": ["Gratin", "Réconfortant", "Viande"],
+  "portions": 4,
+  "temps_preparation": 25,
+  "temps_cuisson": 40,
+  "frequence": "rarement",
+  "description": "",
+  "ingredients": [
+    {"quantite": 1.5, "unite": "kg", "nom": "Pomme de terre"},
+    {"quantite": 250, "unite": "g", "nom": "Lardons", "precision": "fumés"},
+    {"quantite": 1, "nom": "Reblochon"},
+    {"quantite": 3.5, "nom": "Oignon"},
+    {"quantite": 10, "unite": "cl", "nom": "Vin blanc", "precision": "de Savoie (Apremont si possible)"},
+    {"quantite": 15, "unite": "cl", "nom": "Crème liquide", "precision": "fleurette"},
+    {"quantite": 1, "unite": "gousse", "nom": "Ail", "precision": "pour frotter le plat"},
+    {"nom": "Beurre"},
+    {"nom": "Persil", "precision": "haché, facultatif"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Faites cuire les pommes de terre 20 min à l'eau, puis épluchez-les et coupez-les en rondelles.",
+    "Émincez les oignons et faites-les revenir dans un peu de beurre. Ajoutez les lardons et laissez revenir une dizaine de minutes à feu assez doux, en remuant régulièrement.",
+    "Frottez généreusement le fond du plat (en terre cuite, idéalement) avec la gousse d'ail.",
+    "Montez trois couches : la moitié des pommes de terre, le mélange oignons-lardons, puis le reste des pommes de terre. Versez le vin blanc et la crème, poivrez assez copieusement et salez légèrement.",
+    "Préchauffez le four à 190 °C. Grattez le reblochon, coupez-le en deux dans l'épaisseur et posez-le, croûte en haut, sur les pommes de terre.",
+    "Enfournez environ 20 min (chaleur tournante et gril). Au moment de servir, parsemez éventuellement de persil haché."
+  ],
+  "notes": "Se déguste avec le vin utilisé pour la recette."
+}

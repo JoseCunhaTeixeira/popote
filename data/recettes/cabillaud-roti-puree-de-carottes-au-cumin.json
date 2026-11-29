@@ -1,0 +1,28 @@
+{
+  "nom": "Cabillaud rôti, purée de carottes au cumin",
+  "categorie": "Plat principal",
+  "types": ["Léger", "Poisson"],
+  "portions": 4,
+  "temps_preparation": 15,
+  "temps_cuisson": 25,
+  "frequence": "normal",
+  "description": "Un poisson blanc tout simple, la purée fait la couleur.",
+  "ingredients": [
+    {"quantite": 4, "nom": "Filet de cabillaud"},
+    {"quantite": 800, "unite": "g", "nom": "Carotte"},
+    {"quantite": 30, "unite": "g", "nom": "Beurre"},
+    {"quantite": 1, "unite": "c. à café", "nom": "Cumin"},
+    {"quantite": 1, "nom": "Citron"},
+    {"quantite": 2, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Cuire les carottes en rondelles 20 minutes à l'eau salée, puis les écraser avec le beurre et le cumin.",
+    "Préchauffer le four à 200 °C. Poser le cabillaud dans un plat, arroser d'huile d'olive et de jus de citron.",
+    "Saler, poivrer et enfourner 12 à 15 minutes selon l'épaisseur.",
+    "Servir le poisson sur la purée, avec un quartier de citron."
+  ],
+  "notes": "",
+  "exemple": true
+}

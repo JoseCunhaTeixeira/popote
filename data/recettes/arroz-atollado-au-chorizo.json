@@ -1,0 +1,34 @@
+{
+  "nom": "Arroz atollado au chorizo",
+  "categorie": "Plat principal",
+  "types": ["Viande", "Riz & céréales", "Cuisine du monde"],
+  "portions": 2,
+  "temps_preparation": 10,
+  "temps_cuisson": 30,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 200, "unite": "g", "nom": "Chair à saucisse", "rayon": "Boucherie"},
+    {"quantite": 50, "unite": "g", "nom": "Chorizo", "precision": "en dés", "rayon": "Charcuterie & traiteur"},
+    {"quantite": 1, "unite": "gousse", "nom": "Ail"},
+    {"quantite": 1, "nom": "Oignon", "precision": "jaune"},
+    {"quantite": 3, "unite": "g", "nom": "Coriandre"},
+    {"quantite": 130, "unite": "g", "nom": "Tomates concassées"},
+    {"quantite": 2, "unite": "c. à café", "nom": "Épices mexicaines", "rayon": "Épices & condiments"},
+    {"quantite": 150, "unite": "g", "nom": "Riz arborio"},
+    {"quantite": 1, "nom": "Avocat"},
+    {"quantite": 1, "nom": "Cube de bouillon", "precision": "de légumes, pour 700 ml"},
+    {"quantite": 1, "unite": "c. à café", "nom": "Cassonade", "rayon": "Épicerie sucrée"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Préparez 700 ml de bouillon avec de l'eau chaude. Faites chauffer une grande poêle à feu moyen-vif et faites-y revenir la chair à saucisse et les dés de chorizo 3 à 5 min, en émiettant avec une spatule. Réservez-les hors de la poêle sur de l'essuie-tout. Pendant ce temps, ciselez l'ail et l'oignon ; effeuillez et ciselez la coriandre.",
+    "Remettez la poêle à feu moyen-vif avec les sucs de cuisson. Ajoutez l'oignon, l'ail, la quantité indiquée de tomates concassées, le riz et, par personne, ½ c. à café de cassonade et 1 c. à café d'épices mexicaines (ça pique : dosez selon votre goût). Faites revenir 2 à 3 min à couvert en remuant souvent.",
+    "Ajoutez ⅓ du bouillon et laissez le riz s'en imbiber lentement en remuant souvent. Dès qu'il est absorbé, ajoutez-en à nouveau ⅓, puis le reste.",
+    "Faites cuire 15 à 20 min à feu doux en remuant régulièrement, en ajoutant un peu d'eau ou de bouillon si besoin. Quand il reste 5 à 6 min de cuisson, remettez la chair à saucisse et le chorizo dans la poêle et mélangez.",
+    "Pendant ce temps, coupez l'avocat en deux, retirez le noyau, prélevez la chair à la cuillère et coupez-la en fines lamelles.",
+    "Poivrez le riz, servez-le dans des assiettes creuses avec les lamelles d'avocat et parsemez de coriandre."
+  ],
+  "notes": "N'ajoutez pas toute la boîte de tomates concassées : le plat deviendrait trop acide."
+}

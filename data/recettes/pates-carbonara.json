@@ -1,0 +1,27 @@
+{
+  "nom": "Pâtes carbonara",
+  "categorie": "Plat principal",
+  "types": ["Pâtes", "Viande"],
+  "portions": 4,
+  "temps_preparation": 15,
+  "temps_cuisson": 15,
+  "frequence": "normal",
+  "description": "La vraie, sans crème ni lardons fumés : jaunes d'œufs, pecorino, parmesan et pancetta.",
+  "ingredients": [
+    {"quantite": 230, "unite": "g", "nom": "Pancetta", "precision": "en dés, non fumée", "rayon": "Charcuterie & traiteur"},
+    {"quantite": 2, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"quantite": 2, "unite": "c. à café", "nom": "Poivre", "precision": "noir, en grains concassés au mortier"},
+    {"quantite": 450, "unite": "g", "nom": "Spaghetti", "precision": "spaghettonis (gros spaghetti)"},
+    {"quantite": 8, "nom": "Œuf", "precision": "jaunes seulement"},
+    {"quantite": 150, "unite": "g", "nom": "Parmesan", "precision": "frais, râpé finement"},
+    {"quantite": 150, "unite": "g", "nom": "Pecorino romano", "precision": "râpé finement", "rayon": "Fromages"}
+  ],
+  "etapes": [
+    "Dans une grande poêle à feu moyen-vif, faites dorer la pancetta dans l'huile. Ajoutez le poivre et poursuivez la cuisson 1 minute. Réservez la pancetta dans une assiette en gardant le gras de cuisson dans la poêle.",
+    "Dans une casserole d'eau bouillante légèrement salée, faites cuire les spaghettonis 5 minutes, jusqu'à ce qu'ils soient souples mais encore fermes au centre. Prélevez 75 cl d'eau de cuisson, puis égouttez.",
+    "Dans un bol, mélangez les jaunes d'œufs, les fromages et 12 cl d'eau de cuisson. Réservez.",
+    "Dans la poêle de la pancetta, poursuivez la cuisson des pâtes encore croquantes avec 25 cl d'eau de cuisson, en remuant sans arrêt, jusqu'à ce qu'elles soient al dente et que le liquide soit évaporé. Ajoutez un peu d'eau de cuisson si elles ne sont pas assez cuites.",
+    "Hors du feu, ajoutez le mélange aux jaunes d'œufs et la pancetta. Remuez sans arrêt pour que les œufs ne coagulent pas, en ajoutant un peu d'eau de cuisson au besoin pour détendre la sauce. Servez aussitôt et poivrez généreusement."
+  ],
+  "notes": "Préférez une pancetta non fumée : elle apporte juste ce qu'il faut de sel. Le bacon ou les lardons fumés, avec les fromages, donneraient un goût trop fort. Gardez les blancs d'œufs pour une autre recette (meringues, omelette)."
+}

@@ -1,0 +1,19 @@
+# Popote sur le Raspberry Pi : docker compose up -d
+# Puis, depuis un téléphone ou un ordinateur du réseau (ou par le VPN) :
+#   http://<adresse-du-raspberry>:8080
+services:
+  popote:
+    build: .
+    image: popote:latest
+    container_name: popote
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      # Base SQLite (data/popote.db) et fichiers de recettes (data/recettes/).
+      - ./data:/data
+    environment:
+      TZ: Europe/Paris
+      # Votre utilisateur sur le Pi (commandes « id -u » et « id -g »).
+      PUID: "1000"
+      PGID: "1000"

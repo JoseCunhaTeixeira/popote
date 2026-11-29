@@ -1,0 +1,27 @@
+{
+  "nom": "Saumon en papillote aux poireaux",
+  "categorie": "Plat principal",
+  "types": ["Léger", "Poisson"],
+  "portions": 4,
+  "temps_preparation": 15,
+  "temps_cuisson": 20,
+  "frequence": "normal",
+  "description": "Tout cuit ensemble, presque rien à laver.",
+  "ingredients": [
+    {"quantite": 4, "nom": "Pavé de saumon"},
+    {"quantite": 2, "nom": "Poireau"},
+    {"quantite": 1, "nom": "Citron"},
+    {"quantite": 4, "unite": "c. à soupe", "nom": "Crème fraîche"},
+    {"quantite": 2, "unite": "brin", "nom": "Aneth"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Préchauffer le four à 200 °C. Émincer finement les poireaux et les faire fondre 10 minutes à la poêle.",
+    "Déposer chaque pavé sur une feuille de papier cuisson, sur un lit de poireaux.",
+    "Ajouter une cuillerée de crème, une rondelle de citron, l'aneth, du sel et du poivre.",
+    "Fermer les papillotes et cuire 15 minutes."
+  ],
+  "notes": "",
+  "exemple": true
+}

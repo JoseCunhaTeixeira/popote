@@ -1,0 +1,31 @@
+{
+  "nom": "Saumon mariné au miso, riz et concombre au wasabi",
+  "categorie": "Plat principal",
+  "types": ["Poisson", "Riz & céréales", "Cuisine du monde", "Léger"],
+  "portions": 4,
+  "temps_preparation": 10,
+  "temps_cuisson": 15,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 4, "nom": "Pavé de saumon"},
+    {"quantite": 320, "unite": "g", "nom": "Riz"},
+    {"quantite": 2, "nom": "Concombre"},
+    {"quantite": 12, "unite": "g", "nom": "Sésame au wasabi", "rayon": "Épicerie salée"},
+    {"quantite": 15, "unite": "g", "nom": "Gingembre frais"},
+    {"quantite": 50, "unite": "g", "nom": "Miso blanc", "precision": "pâte miso", "rayon": "Épicerie salée"},
+    {"quantite": 30, "unite": "g", "nom": "Miel"},
+    {"quantite": 40, "unite": "g", "nom": "Sauce soja", "rayon": "Épicerie salée"},
+    {"quantite": 2, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Préchauffez le four à 220 °C (chaleur traditionnelle). Faites bouillir une casserole d'eau salée pour le riz. Épluchez le concombre et coupez-le en biseaux. Épluchez et hachez le gingembre (une petite cuillère aide à l'éplucher dans les recoins).",
+    "Plongez le riz 11 min dans l'eau bouillante. Dans un bol, mélangez la sauce soja, le miel, la pâte miso et le gingembre.",
+    "Disposez le saumon dans un plat à four, versez la marinade par-dessus et enfournez 6 min.",
+    "Égouttez le riz. Dans un bol, mélangez le concombre avec le sésame au wasabi et un filet d'huile d'olive, salez et poivrez.",
+    "Servez le saumon avec le riz et le concombre au wasabi."
+  ],
+  "notes": ""
+}

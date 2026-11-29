@@ -1,0 +1,35 @@
+{
+  "nom": "Pizza à la courge butternut et au bleu d'Auvergne",
+  "categorie": "Plat principal",
+  "types": ["Végétarien"],
+  "portions": 4,
+  "temps_preparation": 20,
+  "temps_cuisson": 20,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 700, "unite": "g", "nom": "Courge butternut"},
+    {"quantite": 2, "unite": "gousse", "nom": "Ail"},
+    {"quantite": 120, "unite": "g", "nom": "Bleu d'Auvergne", "rayon": "Fromages"},
+    {"quantite": 2, "nom": "Oignon rouge"},
+    {"quantite": 100, "unite": "g", "nom": "Crème fraîche"},
+    {"quantite": 20, "unite": "g", "nom": "Graines de courge", "rayon": "Épicerie salée"},
+    {"quantite": 430, "unite": "g", "nom": "Pâte à pizza", "rayon": "Charcuterie & traiteur"},
+    {"quantite": 80, "unite": "g", "nom": "Roquette"},
+    {"quantite": 3, "unite": "c. à café", "nom": "Origan séché", "rayon": "Épices & condiments"},
+    {"quantite": 1, "unite": "pincée", "nom": "Muscade"},
+    {"quantite": 4, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"quantite": 2, "unite": "c. à soupe", "nom": "Vinaigre de vin", "precision": "blanc"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Préchauffez le four à 180 °C et portez une grande casserole d'eau salée à ébullition. Épluchez la courge, évidez-la, coupez-la en morceaux et faites-la cuire 5 à 7 min. Pressez ou émincez l'ail. Égouttez et écrasez la courge au presse-purée, ajoutez un filet d'huile d'olive, la crème, de la muscade râpée selon votre goût, l'ail et du poivre. Mélangez et réservez.",
+    "Étalez la pâte à pizza sur une plaque recouverte de papier sulfurisé et enfournez-la à blanc 5 à 6 min. Coupez le bleu en petits cubes et ciselez l'oignon en fines lamelles.",
+    "Faites griller les graines de courge à sec dans une petite poêle à feu vif, jusqu'à ce qu'elles commencent à sauter. Réservez-les.",
+    "Étalez la purée de butternut sur la pâte en laissant un bord d'environ 2 cm. Ajoutez le bleu, l'oignon et l'origan, arrosez d'un filet d'huile d'olive et enfournez 4 à 6 min, puis passez en mode gril 1 à 2 min pour une belle coloration.",
+    "Juste avant de servir, préparez la vinaigrette avec, par personne, ½ c. à soupe d'huile d'olive et ½ c. à soupe de vinaigre de vin blanc. Ajoutez la roquette, salez, poivrez et remuez.",
+    "Coupez la pizza en parts, saupoudrez de graines de courge et servez avec la roquette (vous pouvez aussi en mettre un peu sur la pizza)."
+  ],
+  "notes": ""
+}

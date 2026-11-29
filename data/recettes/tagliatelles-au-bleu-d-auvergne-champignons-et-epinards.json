@@ -1,0 +1,29 @@
+{
+  "nom": "Tagliatelles au bleu d'Auvergne, champignons et épinards",
+  "categorie": "Plat principal",
+  "types": ["Végétarien", "Pâtes", "Réconfortant"],
+  "portions": 2,
+  "temps_preparation": 10,
+  "temps_cuisson": 15,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 1, "nom": "Oignon", "precision": "jaune"},
+    {"quantite": 100, "unite": "g", "nom": "Épinard"},
+    {"quantite": 125, "unite": "g", "nom": "Champignon de Paris"},
+    {"quantite": 60, "unite": "g", "nom": "Bleu d'Auvergne", "precision": "AOP", "rayon": "Fromages"},
+    {"quantite": 250, "unite": "g", "nom": "Tagliatelles fraîches", "rayon": "Charcuterie & traiteur"},
+    {"quantite": 75, "unite": "g", "nom": "Crème fraîche"},
+    {"quantite": 20, "unite": "g", "nom": "Noix", "precision": "concassées", "rayon": "Épicerie sucrée"},
+    {"quantite": 1, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Portez une grande casserole d'eau salée à ébullition pour les pâtes. Ciselez l'oignon. Lavez bien les épinards et coupez-les en lanières. Nettoyez les champignons avec un essuie-tout humide et coupez-les en fines tranches. Coupez le bleu en morceaux : il fondra mieux dans la sauce.",
+    "Faites chauffer un filet d'huile d'olive dans une sauteuse à feu moyen-vif et faites-y revenir l'oignon et les champignons 4 à 5 min. Pendant ce temps, faites cuire les tagliatelles 3 à 4 min, en les déliant avec deux fourchettes pour qu'elles ne collent pas.",
+    "Réservez ¼ de louche d'eau de cuisson par personne, puis égouttez les pâtes. Ajoutez dans la sauteuse les épinards (petit à petit s'ils sont volumineux), le bleu, la crème et la moitié des noix, et mélangez 2 à 3 min à feu moyen, jusqu'à ce que le fromage soit bien fondu. Ajoutez délicatement les tagliatelles et l'eau de cuisson, salez, poivrez et remuez 1 à 2 min, jusqu'à ce que la sauce soit nappante.",
+    "Servez dans les assiettes et saupoudrez du reste de noix."
+  ],
+  "notes": ""
+}

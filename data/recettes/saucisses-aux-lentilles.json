@@ -1,0 +1,33 @@
+{
+  "nom": "Saucisses aux lentilles",
+  "categorie": "Plat principal",
+  "types": ["Viande", "Mijoté", "Réconfortant"],
+  "portions": 4,
+  "temps_preparation": 15,
+  "temps_cuisson": 50,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 2, "nom": "Oignon"},
+    {"quantite": 2, "nom": "Ail", "precision": "têtes"},
+    {"quantite": 1, "nom": "Carotte"},
+    {"quantite": 2, "unite": "paquet", "nom": "Lardons", "precision": "fumés"},
+    {"quantite": 240, "unite": "g", "nom": "Lentilles vertes"},
+    {"quantite": 1, "unite": "feuille", "nom": "Laurier"},
+    {"nom": "Thym séché", "rayon": "Épices & condiments"},
+    {"quantite": 4, "nom": "Saucisse de Toulouse", "rayon": "Boucherie"},
+    {"quantite": 1, "unite": "pot", "nom": "Crème fraîche", "precision": "épaisse"},
+    {"quantite": 4, "unite": "c. à café", "nom": "Beurre"},
+    {"quantite": 1, "nom": "Cube de bouillon", "precision": "de volaille"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Ciselez finement l'oignon et l'ail. Épluchez la carotte et coupez-la en fines demi-lunes (comptez-en ¼ par personne).",
+    "Dans une grande casserole ou une marmite, faites fondre 1 c. à café de beurre par personne à feu moyen et faites-y revenir l'oignon, les lardons et la carotte 3 à 5 min. Ajoutez l'ail et poursuivez 1 min.",
+    "Ajoutez les lentilles et le laurier, puis versez, par personne, 225 ml d'eau froide, ¼ de cube de bouillon émietté et ¼ de sachet de thym. Couvrez et laissez cuire 35 à 50 min à feu doux, jusqu'à ce que les lentilles soient cuites ; ajoutez de l'eau si besoin pour qu'elles n'accrochent pas.",
+    "Pendant ce temps, faites dorer les saucisses à sec 3 à 4 min dans une poêle à feu moyen-vif, puis piquez-les à la fourchette. Au bout de 20 min de cuisson des lentilles, ajoutez-les dans la marmite et retournez-les à mi-cuisson.",
+    "Quand les lentilles sont fondantes, retirez les saucisses et le laurier, et égouttez s'il reste de l'eau. Coupez les saucisses en tranches de 1 cm.",
+    "Ajoutez 1 c. à soupe de crème par personne et les saucisses, mélangez et servez, façon petit salé. Poivrez : les lardons et le bouillon sont déjà salés."
+  ],
+  "notes": ""
+}

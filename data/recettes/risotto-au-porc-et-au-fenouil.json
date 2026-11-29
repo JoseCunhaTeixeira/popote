@@ -1,0 +1,33 @@
+{
+  "nom": "Risotto au porc et au fenouil",
+  "categorie": "Plat principal",
+  "types": ["Viande", "Riz & céréales", "Réconfortant"],
+  "portions": 4,
+  "temps_preparation": 15,
+  "temps_cuisson": 30,
+  "frequence": "normal",
+  "description": "",
+  "ingredients": [
+    {"quantite": 2, "nom": "Oignon"},
+    {"quantite": 2, "unite": "gousse", "nom": "Ail"},
+    {"quantite": 2, "nom": "Fenouil"},
+    {"quantite": 1, "unite": "paquet", "nom": "Chair à saucisse", "rayon": "Boucherie"},
+    {"quantite": "2/3", "unite": "sachet", "nom": "Fenouil moulu", "rayon": "Épices & condiments"},
+    {"quantite": 300, "unite": "g", "nom": "Riz arborio"},
+    {"quantite": 1, "unite": "pot", "nom": "Mascarpone", "rayon": "Crèmerie & œufs"},
+    {"quantite": 1, "unite": "sachet", "nom": "Parmesan", "precision": "râpé (fromage à l'italienne)"},
+    {"quantite": 2, "nom": "Cube de bouillon", "precision": "de légumes"},
+    {"quantite": 5, "unite": "c. à soupe", "nom": "Huile d'olive"},
+    {"nom": "Sel"},
+    {"nom": "Poivre"}
+  ],
+  "etapes": [
+    "Coupez l'oignon en fines demi-lunes et ciselez l'ail. Comptez environ 100 g de fenouil par personne : coupez-le en quarts, ôtez le cœur dur et taillez le reste en lanières de 5 mm. Gardez éventuellement les fanes pour décorer.",
+    "Portez 350 ml d'eau par personne à ébullition dans une casserole et émiettez-y ½ cube de bouillon par personne.",
+    "Dans une sauteuse, faites revenir à feu moyen-vif, dans un petit filet d'huile d'olive, l'oignon, l'ail, la majeure partie du fenouil, la chair à saucisse et une pincée de fenouil moulu par personne. Émiettez bien la viande et faites cuire 3 à 5 min ; elle finira de cuire avec le riz.",
+    "Mélangez le reste de fenouil avec un filet d'huile d'olive dans un bol. Salez, poivrez.",
+    "Ajoutez le riz dans la sauteuse et faites-le cuire 2 min à feu doux en remuant. Versez ⅓ du bouillon et laissez-le absorber en remuant souvent, puis recommencez deux fois. Comptez 18 à 25 min de cuisson à feu doux, en ajoutant un peu d'eau si besoin.",
+    "Incorporez le mascarpone et ⅔ du fromage râpé, salez et poivrez. Servez parsemé du reste de fromage, avec la salade de fenouil et les fanes."
+  ],
+  "notes": "Pour un goût de fenouil plus doux, mettez moins de fenouil moulu, voire pas du tout. Un filet de vin blanc donne un risotto plus classique. Salez peu : la saucisse et le bouillon le sont déjà ; pour une version plus légère, réduisez le mascarpone. Le risotto est cuit quand les grains sont moelleux dehors et encore un peu croquants dedans."
+}
