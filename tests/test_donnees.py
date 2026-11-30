@@ -149,6 +149,17 @@ class TestPlanningEtCourses(Base):
         self.assertFalse(etat["jours"][5]["actif"])         # les jours sans repas aussi
         self.assertEqual(depot.historique(self.conn)["semaines"], [])
 
+    def test_frise(self):
+        rid = self.id_recette("Velouté de poireaux")
+        depot.modifier_reglages(self.conn, {"jours": [0, 1, 2, 3, 4]})  # 5 repas par semaine
+        depot.modifier_jour(self.conn, "2026-12-01", {"recette_id": rid})
+        depot.modifier_jour(self.conn, "2026-12-05", {"actif": True})  # un samedi en plus
+        depot.verrouiller_semaine(self.conn, dt.date(2026, 11, 30), True)
+        frise = depot.frise(self.conn, dt.date(2026, 11, 25), 3)  # depuis la semaine du 23 novembre
+        self.assertEqual([s["semaine"] for s in frise], ["2026-11-23", "2026-11-30", "2026-12-07"])
+        self.assertEqual((frise[1]["repas"], frise[1]["choisis"], frise[1]["verrouillee"]), (6, 1, True))
+        self.assertEqual((frise[2]["repas"], frise[2]["choisis"], frise[2]["verrouillee"]), (5, 0, False))
+
     def test_jamais_deux_semaines_de_suite(self):
         # Même sans délai pour les plats récents : seul le lundi est prévu, et le velouté
         # était au menu le dimanche d'avant.
@@ -237,6 +248,8 @@ class TestServeur(Base):
         self.assertTrue(all(j["recette"] is None for j in videe["jours"]))
         statut, _ = self.appel("POST", "/api/planning/vider", {})
         self.assertEqual(statut, 400)
+        statut, frise = self.appel("GET", "/api/planning/frise?debut=2026-11-30&semaines=2")
+        self.assertEqual((statut, [s["semaine"] for s in frise]), (200, ["2026-11-30", "2026-12-07"]))
 
     def test_protections(self):
         statut, _ = self.appel("POST", "/api/types", {"nom": "Test"}, {"Sec-Fetch-Site": "cross-site"})

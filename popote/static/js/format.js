@@ -78,13 +78,25 @@ export function periodeCourte(debut, fin) {
   return `${numeroJour(debut)} ${MOIS_COURTS[debut.getMonth()]} – ${numeroJour(fin)} ${MOIS_COURTS[fin.getMonth()]}${annee}`;
 }
 
-/** Position d'une semaine par rapport à celle en cours : « Cette semaine », « Semaine prochaine », « Il y a 3 semaines »… */
-export function semaineRelative(debut, enCours) {
-  const ecart = Math.round((debut - enCours) / (7 * 86400000));
+/** Nombre de semaines entre deux débuts de semaine (négatif si `debut` est avant `reference`). */
+export const ecartSemaines = (debut, reference) => Math.round((debut - reference) / (7 * 86400000));
+
+/** Position d'une semaine par rapport à celle en cours : « Cette semaine », « Semaine prochaine »,
+ *  « Il y a 3 semaines »… ; en court : « Prochaine », « Dans 3 sem. »… */
+export function semaineRelative(debut, enCours, { court = false } = {}) {
+  const ecart = ecartSemaines(debut, enCours);
   if (ecart === 0) return 'Cette semaine';
-  if (ecart === 1) return 'Semaine prochaine';
-  if (ecart === -1) return 'Semaine dernière';
-  return ecart > 0 ? `Dans ${ecart} semaines` : `Il y a ${-ecart} semaines`;
+  if (ecart === 1) return court ? 'Prochaine' : 'Semaine prochaine';
+  if (ecart === -1) return court ? 'Dernière' : 'Semaine dernière';
+  const n = Math.abs(ecart);
+  const duree = court ? `${n} sem.` : `${n} semaines`;
+  return ecart > 0 ? `Dans ${duree}` : `Il y a ${duree}`;
+}
+
+/** Dates d'une semaine en très court, pour la frise : « 7–13 déc. », « 30 nov. – 6 déc. ». */
+export function periodeMini(debut, fin) {
+  if (debut.getMonth() === fin.getMonth()) return `${numeroJour(debut)}–${numeroJour(fin)} ${MOIS_COURTS[fin.getMonth()]}`;
+  return `${numeroJour(debut)} ${MOIS_COURTS[debut.getMonth()]} – ${numeroJour(fin)} ${MOIS_COURTS[fin.getMonth()]}`;
 }
 
 export function duree(minutes) {

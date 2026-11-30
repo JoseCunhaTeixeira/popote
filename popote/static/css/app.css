@@ -503,19 +503,88 @@ textarea.saisie { min-height: 120px; line-height: 1.6; resize: vertical; }
 .semaine-nav { display: flex; align-items: center; gap: 6px; }
 .semaine-nav .btn-icone { background: var(--surface); border: 1px solid var(--bord); box-shadow: var(--ombre-1); }
 .semaine-nav .btn-petit { min-height: 40px; }
-.semaine-nav .btn:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
-.semaine-nav .btn:disabled:hover { background: var(--surface); }
 
-/* « Semaine prochaine » au-dessus de « 7 – 13 décembre », toujours sur une ligne. */
-.titre-semaine { display: grid; gap: 4px; }
-.surtitre { font-size: var(--t-s); font-weight: 700; letter-spacing: 0; color: var(--texte-2); }
-.surtitre-actuel { color: var(--accent-fort); }
-.titre-dates { white-space: nowrap; }
-
-@media (max-width: 560px) {
-  .page-tete > .semaine-nav { flex: 1 1 100%; }
-  .semaine-nav .lien-historique { margin-left: auto; }
+/* Frise des semaines : on la fait glisser, on touche une semaine, ou on avance
+   d'une semaine avec les flèches. Bord à bord sur téléphone. */
+.frise { position: relative; margin: -6px -16px 10px; }
+.frise-piste {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  padding: 6px 52px 10px;
+  contain: inline-size; /* la rangée de semaines n'élargit pas la page */
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
 }
+.frise-piste::-webkit-scrollbar { display: none; }
+.frise-semaine {
+  flex: none;
+  display: grid;
+  gap: 2px;
+  width: 128px;
+  padding: 9px 12px 11px;
+  color: var(--texte);
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--bord-fin);
+  border-radius: 14px;
+  box-shadow: var(--ombre-1);
+  scroll-snap-align: center;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.frise-semaine:hover { color: var(--texte); border-color: var(--bord); }
+.frise-quand { display: flex; align-items: center; gap: 4px; font-size: var(--t-xs); font-weight: 700; color: var(--texte-2); white-space: nowrap; }
+.frise-quand .icone { display: none; width: 13px; height: 13px; margin-left: auto; stroke-width: 2.2; }
+.frise-verrouillee .frise-quand .icone { display: inline-block; }
+.frise-dates { font-size: var(--t-s); font-weight: 750; white-space: nowrap; }
+.frise-barre { height: 4px; margin-top: 6px; overflow: hidden; background: var(--surface-3); border-radius: 2px; }
+.frise-barre > span { display: block; width: 0; height: 100%; background: var(--accent); border-radius: 2px; transition: width 0.3s; }
+.frise-actuelle .frise-quand { color: var(--accent-fort); }
+.frise-semaine[aria-current="page"] {
+  color: var(--accent-texte);
+  background: var(--accent);
+  border-color: transparent;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.frise-semaine[aria-current="page"] .frise-quand { color: inherit; opacity: 0.9; }
+.frise-semaine[aria-current="page"] .frise-barre { background: color-mix(in srgb, var(--accent-texte) 30%, transparent); }
+.frise-semaine[aria-current="page"] .frise-barre > span { background: var(--accent-texte); }
+.frise-fleche {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 4px;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  color: var(--texte-2);
+  text-decoration: none;
+}
+.frise-avant { left: 0; background: linear-gradient(to right, var(--fond) 60%, transparent); }
+.frise-apres { right: 0; background: linear-gradient(to left, var(--fond) 60%, transparent); }
+.frise-fleche .icone {
+  box-sizing: content-box;
+  width: 20px;
+  height: 20px;
+  padding: 7px;
+  background: var(--surface);
+  border: 1px solid var(--bord);
+  border-radius: 50%;
+  box-shadow: var(--ombre-1);
+}
+.frise-fleche:hover { color: var(--texte); }
+.frise-fleche:hover .icone { background: var(--surface-2); }
+@media (min-width: 900px) {
+  .frise { margin: -10px 0 12px; }
+  .frise-semaine { width: 140px; }
+}
+
+.semaine-info { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-bottom: 14px; }
+.semaine-resume { font-size: var(--t-s); color: var(--texte-2); }
+.semaine-info .btn-discret { margin-right: -8px; }
+@media (max-width: 359px) { .semaine-info .historique-texte { display: none; } }
 
 .planificateur { display: grid; gap: 24px; }
 @media (min-width: 1100px) {

@@ -8,6 +8,9 @@ Recettes, menu de la semaine et liste de courses, pour la maison.
   semaine, la viande avec modération…). Un plat choisi à la main est épinglé :
   le tirage complète le reste. Les courses faites, **Verrouiller** fige la
   semaine (plus de tirage ni de changement) ; **Vider la semaine** repart de zéro.
+  En haut, la frise des semaines : touchez une semaine pour l'ouvrir, faites-la
+  glisser, ou avancez et reculez d'une semaine avec les flèches ; la barre de
+  chaque semaine montre les repas déjà choisis, et un cadenas les semaines verrouillées.
 - **Saisons** : les fruits et légumes du mois ; ceux que vous choisissez seront
   utilisés dans la semaine.
 - **Recettes** : recherche, ajout, modification, fréquence dans le tirage

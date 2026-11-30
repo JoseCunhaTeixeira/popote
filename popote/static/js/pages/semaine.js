@@ -17,13 +17,21 @@ const ANIMER = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** Libellé complet sur grand écran, court sur téléphone. */
 const libelle = (long, court) => [h('span', { class: 'libelle-long' }, long), h('span', { class: 'libelle-court' }, court)];
 
+// Semaine affichée juste avant : la frise glisse d'elle à la nouvelle.
+let semainePrecedente = null;
+
 export async function afficher(racine, params) {
   const debut = semaineDepuisParams(params);
+  const enCours = f.debutSemaine(f.aujourdhui(), getMeta().reglages.premier_jour);
+  // La frise montre la semaine affichée et celle en cours, avec 4 semaines avant et 6 après.
+  const premiere = f.ajouterJours(debut < enCours ? debut : enCours, -7 * 4);
+  const nbSemaines = Math.abs(f.ecartSemaines(debut, enCours)) + 11;
   const milieu = f.ajouterJours(debut, 3);
-  const [initiale, saison, recettes] = await Promise.all([
+  const [initiale, saison, recettes, semaines] = await Promise.all([
     api.get(`/planning?semaine=${f.dateIso(debut)}`),
     api.get(`/saison?mois=${milieu.getMonth() + 1}`),
     api.get('/recettes'),
+    api.get(`/planning/frise?debut=${f.dateIso(premiere)}&semaines=${nbSemaines}`),
   ]);
 
   let donnees = initiale;
@@ -33,11 +41,9 @@ export async function afficher(racine, params) {
   const nomsRecettes = recettes.map((r) => r.nom);
 
   const fin = f.lireIso(donnees.fin);
-  const enCours = f.debutSemaine(f.aujourdhui(), getMeta().reglages.premier_jour);
-  const estEnCours = f.dateIso(debut) === f.dateIso(enCours);
   const lien = (d) => `#/semaine?s=${f.dateIso(d)}`;
 
-  const nbRepas = h('p', {});
+  const resumeSemaine = h('p', { class: 'semaine-resume' });
   const outils = h('div', { class: 'semaine-outils' });
   const listeJours = h('ol', { class: 'jours', 'aria-label': 'Repas de la semaine' });
   const zoneAvertissements = h('div', { class: 'avertissements', 'aria-live': 'polite' });
@@ -283,15 +289,74 @@ export async function afficher(racine, params) {
         if (cible) melanger(cible, 420 + i * 110);
       });
     }
-    majNbRepas();
+    majResumeSemaine();
     if (boutonVider) boutonVider.disabled = !donnees.jours.some((j) => j.actif && j.recette);
     aideJours.hidden = donnees.verrouillee;
   }
 
-  function majNbRepas() {
-    const n = donnees.jours.filter((j) => j.actif).length;
-    nbRepas.textContent = `${f.pluriel(n, 'repas prévu', 'repas prévus')} sur 7`;
+  function majResumeSemaine() {
+    const actifs = donnees.jours.filter((j) => j.actif);
+    const choisis = actifs.filter((j) => j.recette).length;
+    resumeSemaine.textContent = actifs.length
+      ? `${f.pluriel(choisis, 'recette choisie', 'recettes choisies')} sur ${f.pluriel(actifs.length, 'repas', 'repas')}`
+      : 'Aucun repas prévu cette semaine';
+    const puce = piste.querySelector('[aria-current="page"]');
+    if (puce) {
+      majPuce(puce, {
+        semaine: donnees.semaine, fin: donnees.fin, repas: actifs.length, choisis, verrouillee: donnees.verrouillee,
+      });
+    }
   }
+
+  // --- Frise des semaines --------------------------------------------------------
+  // On la fait glisser, on touche une semaine pour l'ouvrir, ou on avance et recule
+  // d'une semaine avec les flèches. La barre de chaque semaine montre les repas choisis.
+
+  function puceSemaine(s) {
+    const d = f.lireIso(s.semaine);
+    const el = h('a', {
+      class: ['frise-semaine', s.semaine === f.dateIso(enCours) && 'frise-actuelle'],
+      href: lien(d), dataset: { semaine: s.semaine },
+      'aria-current': s.semaine === f.dateIso(debut) ? 'page' : null,
+    },
+      h('span', { class: 'frise-quand' }, f.semaineRelative(d, enCours, { court: true }), icone('cadenas')),
+      h('span', { class: 'frise-dates' }, f.periodeMini(d, f.lireIso(s.fin))),
+      h('span', { class: 'frise-barre' }, h('span', {})));
+    majPuce(el, s);
+    return el;
+  }
+
+  function majPuce(el, s) {
+    const d = f.lireIso(s.semaine);
+    // Largeur posée par le CSSOM : la politique de sécurité refuse les attributs style.
+    el.querySelector('.frise-barre > span').style.width = `${s.repas ? Math.round((100 * s.choisis) / s.repas) : 0}%`;
+    el.classList.toggle('frise-verrouillee', s.verrouillee);
+    el.setAttribute('aria-label', `${f.semaineRelative(d, enCours)}, ${f.periode(d, f.lireIso(s.fin))} : `
+      + `${s.choisis} sur ${f.pluriel(s.repas, 'repas', 'repas')}${s.verrouillee ? ', verrouillée' : ''}`);
+  }
+
+  function centrerFrise() {
+    const cible = piste.querySelector('[aria-current="page"]');
+    if (!cible) return;
+    const position = (el) => el.offsetLeft - (piste.clientWidth - el.offsetWidth) / 2;
+    const depart = semainePrecedente && semainePrecedente !== donnees.semaine
+      ? piste.querySelector(`[data-semaine="${semainePrecedente}"]`) : null;
+    semainePrecedente = donnees.semaine;
+    if (ANIMER && depart) {
+      piste.scrollLeft = position(depart);
+      requestAnimationFrame(() => piste.scrollTo({ left: position(cible), behavior: 'smooth' }));
+    } else {
+      piste.scrollLeft = position(cible);
+    }
+  }
+
+  const piste = h('div', { class: 'frise-piste' }, semaines.map(puceSemaine));
+  const frise = h('nav', { class: 'frise', 'aria-label': 'Semaines' },
+    h('a', { class: 'frise-fleche frise-avant', href: lien(f.ajouterJours(debut, -7)), 'aria-label': 'Semaine précédente', title: 'Semaine précédente' },
+      icone('gauche')),
+    piste,
+    h('a', { class: 'frise-fleche frise-apres', href: lien(f.ajouterJours(debut, 7)), 'aria-label': 'Semaine suivante', title: 'Semaine suivante' },
+      icone('droite')));
 
   // Le seul moment animé : les noms défilent comme un tirage, puis se posent.
   function melanger(el, duree) {
@@ -396,26 +461,20 @@ export async function afficher(racine, params) {
 
   // --- Mise en page ----------------------------------------------------------------
 
-  // En haut, la semaine affichée (« Semaine prochaine », « 7 – 13 décembre ») ;
-  // « Aujourd’hui » ramène à la semaine en cours et garde sa place pour que
-  // les flèches ne bougent pas d’une semaine à l’autre.
-  const entete = h('header', { class: 'page-tete' },
-    h('div', {},
-      h('h1', { class: 'titre-semaine' },
-        h('span', { class: ['surtitre', estEnCours && 'surtitre-actuel'] }, f.semaineRelative(debut, enCours)),
-        h('span', { class: 'titre-dates' }, f.periodeCourte(debut, fin))),
-      nbRepas),
-    h('nav', { class: 'semaine-nav', 'aria-label': 'Changer de semaine' },
-      h('a', { class: 'btn-icone', href: lien(f.ajouterJours(debut, -7)), 'aria-label': 'Semaine précédente', title: 'Semaine précédente' }, icone('gauche')),
-      estEnCours
-        ? h('button', { type: 'button', class: 'btn btn-petit', disabled: true, title: 'Vous êtes sur la semaine en cours' }, 'Aujourd’hui')
-        : h('a', { class: 'btn btn-petit', href: lien(enCours), title: 'Revenir à la semaine en cours' }, 'Aujourd’hui'),
-      h('a', { class: 'btn-icone', href: lien(f.ajouterJours(debut, 7)), 'aria-label': 'Semaine suivante', title: 'Semaine suivante' }, icone('droite')),
-      h('a', { class: 'btn btn-discret btn-petit lien-historique', href: '#/historique' }, icone('historique'), 'Historique')));
-  majNbRepas();
+  // En haut, la frise ; dessous, où en est la semaine affichée.
+  const entete = [
+    h('h1', { class: 'visuellement-cache' }, `${f.semaineRelative(debut, enCours)} : semaine ${f.periode(debut, fin)}`),
+    frise,
+    h('div', { class: 'semaine-info' },
+      resumeSemaine,
+      h('a', { class: 'btn btn-discret btn-petit', href: '#/historique', 'aria-label': 'Historique', title: 'Historique' },
+        icone('historique'), h('span', { class: 'historique-texte' }, 'Historique'))),
+  ];
+  majResumeSemaine();
+  requestAnimationFrame(centrerFrise);
 
   if (!recettes.length) {
-    racine.append(entete,
+    racine.append(...entete,
       vide('Aucune recette pour l’instant',
         'Ajoutez des recettes dans l’application, ou des fichiers dans le dossier data/recettes, puis tirez la semaine au sort.',
         h('a', { class: 'btn btn-primaire', href: '#/recette/nouvelle' }, icone('plus'), 'Ajouter une recette')));
@@ -423,7 +482,7 @@ export async function afficher(racine, params) {
   }
 
   panneauEl = panneau();
-  racine.append(entete, h('div', { class: 'planificateur' },
+  racine.append(...entete, h('div', { class: 'planificateur' },
     h('section', { 'aria-label': 'Jours de la semaine' },
       outils,
       zoneAvertissements,

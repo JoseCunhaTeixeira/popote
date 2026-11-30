@@ -870,6 +870,41 @@ def semaine(conn, jour, reg=None):
     return jours
 
 
+def frise(conn, jour, nb_semaines):
+    """Résumé de semaines consécutives (à partir de celle de `jour`) pour la frise du planning :
+    repas prévus, repas avec une recette, semaine verrouillée."""
+    reg = reglages(conn)
+    debut = debut_semaine(jour, reg["premier_jour"])
+    fin = debut + dt.timedelta(weeks=nb_semaines)
+    lignes = {l["jour"]: l for l in conn.execute(
+        "SELECT jour, recette_id, actif FROM planning WHERE jour >= ? AND jour < ?",
+        (debut.isoformat(), fin.isoformat()),
+    )}
+    verrous = {l[0] for l in conn.execute(
+        "SELECT semaine FROM semaines_verrouillees WHERE semaine >= ? AND semaine < ?",
+        (debut.isoformat(), fin.isoformat()),
+    )}
+    resultat = []
+    for n in range(nb_semaines):
+        premier = debut + dt.timedelta(weeks=n)
+        repas = choisis = 0
+        for i in range(7):
+            d = premier + dt.timedelta(days=i)
+            ligne = lignes.get(d.isoformat())
+            actif = bool(ligne["actif"]) if ligne else d.weekday() in reg["jours"]
+            if actif:
+                repas += 1
+                choisis += bool(ligne and ligne["recette_id"])
+        resultat.append({
+            "semaine": premier.isoformat(),
+            "fin": (premier + dt.timedelta(days=6)).isoformat(),
+            "repas": repas,
+            "choisis": choisis,
+            "verrouillee": premier.isoformat() in verrous,
+        })
+    return resultat
+
+
 def semaine_json(conn, jours, reg):
     recettes_semaine = [j["recette"] for j in jours if j["actif"] and j["recette"]]
     return {

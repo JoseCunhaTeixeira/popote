@@ -182,6 +182,12 @@ def lire_planning(req, conn):
     return depot.semaine_json(conn, depot.semaine(conn, _jour(req.arg("semaine")), reg), reg)
 
 
+@route("GET", "/api/planning/frise")
+def frise(req, conn):
+    nb = req.arg_entier("semaines", 13)
+    return depot.frise(conn, _jour(req.arg("debut")), max(1, min(nb, 260)))
+
+
 @route("PUT", "/api/planning/{jour}")
 def modifier_jour(req, conn, jour):
     depot.modifier_jour(conn, jour, req.objet())
