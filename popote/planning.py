@@ -11,18 +11,25 @@ Filtres stricts
 
 Préférences (appliquées seulement s'il reste au moins une recette)
     1. pas deux fois la même recette dans la semaine ;
-    2. fruits et légumes « à cuisiner » : chaque produit choisi doit
+    2. jamais deux semaines de suite : une recette prévue la semaine d'avant
+       ou la semaine d'après est écartée ;
+    3. fruits et légumes « à cuisiner » : chaque produit choisi doit
        apparaître au moins une fois dans la semaine ;
-    3. saison « de préférence » : les recettes de saison passent d'abord ;
     4. équilibre « au plus » : un type qui a atteint son maximum est évité ;
     5. équilibre « au moins » : quand il ne reste plus assez de jours pour
        l'atteindre, seules les recettes du type manquant restent.
 
 Tirage pondéré
-    fréquence (souvent ×3, rarement ×0,3) × récence (un plat servi il y a
-    peu devient très improbable, puis redevient normal au bout du délai) ×
-    variété (chaque type déjà présent dans la semaine divise les chances) ×
-    bonus pour les types qui manquent encore à l'équilibre.
+    fréquence (souvent ×3, rarement ×0,3) × saison « de préférence » (une
+    recette hors saison a quatre fois moins de chances) × récence (un plat
+    servi il y a peu devient improbable, puis redevient normal au bout du
+    délai) × variété (plus un plat ressemble à ceux déjà prévus dans la
+    semaine, moins il a de chances) × bonus pour les types qui manquent
+    encore à l'équilibre.
+
+La variété compare les plats deux à deux, par la part de types qu'ils ont en
+commun (indice de Jaccard) : une recette n'est ni désavantagée parce qu'elle a
+beaucoup de types, ni favorisée parce qu'elle en a peu.
 """
 
 import random
@@ -30,9 +37,11 @@ from collections import Counter
 
 from .referentiel import FREQUENCES, MODES_SAISON
 
-PENALITE_TYPE = 0.35
+PENALITE_TYPE = 0.35        # chances d'un plat de mêmes types qu'un plat déjà prévu dans la semaine
 BONUS_OBJECTIF = 1.5
 RECENCE_MIN = 0.03
+FACTEUR_HORS_SAISON = 0.25  # saison « de préférence »
+JOURS_VOISINS = 7           # un repas à 7 jours ou moins de la semaine est dans celle d'avant ou d'après
 
 
 def temps_total(recette):
@@ -68,6 +77,12 @@ def ids_types(recette):
 
 def ids_ingredients(recette):
     return {ing["ingredient_id"] for ing in recette["ingredients"]}
+
+
+def ressemblance(types_a, types_b):
+    """Part des types en commun (indice de Jaccard) : 1 pour deux plats de mêmes types, 0 sans type commun."""
+    tous = types_a | types_b
+    return len(types_a & types_b) / len(tous) if tous else 0.0
 
 
 def facteur_recence(ecart, delai_jours):
@@ -121,11 +136,12 @@ def _manques(objectifs, comptes):
 
 
 def choisir(possibles, deja, jour=None, produits=frozenset(), recences=None, delai_jours=0,
-            objectifs=(), restants=1, saison="prefere", varier=True, rng=random):
+            objectifs=(), restants=1, saison="prefere", varier=True, voisines=frozenset(), rng=random):
     """Choisit une recette parmi `possibles` pour `jour`.
 
     `deja` : recettes déjà prévues dans la semaine.
     `recences` : {recette_id: jours d'écart avec le repas le plus proche hors de la semaine}.
+    `voisines` : recettes prévues la semaine d'avant ou d'après, écartées s'il en reste d'autres.
     `restants` : nombre de jours encore à remplir, celui-ci compris.
     Renvoie (recette, repetee) ; recette vaut None s'il n'y a aucun candidat.
     """
@@ -137,6 +153,8 @@ def choisir(possibles, deja, jour=None, produits=frozenset(), recences=None, del
     repetee = not pool
     if repetee:
         pool = list(possibles)
+    if voisines:
+        pool = _preferer(pool, lambda r: r["id"] not in voisines)
 
     if produits:
         couverts = set()
@@ -148,9 +166,6 @@ def choisir(possibles, deja, jour=None, produits=frozenset(), recences=None, del
             meilleur = max(scores.values())
             if meilleur:
                 pool = [r for r in pool if scores[r["id"]] == meilleur]
-
-    if saison == "prefere" and jour is not None:
-        pool = _preferer(pool, lambda r: est_de_saison(r, jour.month))
 
     comptes = Counter(t for r in deja for t in ids_types(r))
     plafonds = {
@@ -165,14 +180,19 @@ def choisir(possibles, deja, jour=None, produits=frozenset(), recences=None, del
         pool = _preferer(pool, lambda r: bool(ids_types(r) & set(manques)))
 
     recences = recences or {}
+    # Les types qui manquent encore à l'équilibre ne rendent pas deux plats « semblables ».
+    a_atteindre = set(manques)
+    types_deja = [ids_types(r) - a_atteindre for r in deja]
     poids = []
     for r in pool:
         types_r = ids_types(r)
         p = FREQUENCES.get(r["frequence"], 1.0)
+        if saison == "prefere" and jour is not None and not est_de_saison(r, jour.month):
+            p *= FACTEUR_HORS_SAISON
         p *= facteur_recence(recences.get(r["id"]), delai_jours)
         if varier:
-            p *= PENALITE_TYPE ** sum(comptes[t] for t in types_r - set(manques))
-        p *= 1 + BONUS_OBJECTIF * len(types_r & set(manques))
+            p *= PENALITE_TYPE ** sum(ressemblance(types_r - a_atteindre, t) for t in types_deja)
+        p *= 1 + BONUS_OBJECTIF * len(types_r & a_atteindre)
         poids.append(p)
     return rng.choices(pool, weights=poids, k=1)[0], repetee
 
@@ -222,10 +242,12 @@ def tirer(jours, recettes, filtres, reglages, recences=None, mode="completer",
     objectifs = reglages.get("objectifs") or []
     delai_jours = 7 * (reglages.get("delai_repetition") or 0)
     varier = reglages.get("varier_types", True)
+    recences = recences or {}
+    voisines = {rid for rid, ecart in recences.items() if ecart <= JOURS_VOISINS}
 
     ordre = sorted(cibles, key=lambda j: j["date"])
     rng.shuffle(ordre)
-    choix, vides, repetees = {}, [], []
+    choix, vides, repetees, consecutives = {}, [], [], []
     for rang, jour in enumerate(ordre):
         possibles = candidats(recettes, jour["date"], filtres, reglages)
         if mode == "jour" and jour["recette"] is not None:
@@ -234,7 +256,7 @@ def tirer(jours, recettes, filtres, reglages, recences=None, mode="completer",
             possibles, deja, jour=jour["date"], produits=produits, recences=recences,
             delai_jours=delai_jours, objectifs=objectifs,
             restants=99 if mode == "jour" else len(ordre) - rang,
-            saison=saison, varier=varier, rng=rng,
+            saison=saison, varier=varier, voisines=voisines, rng=rng,
         )
         choix[jour["date"]] = recette
         if recette is None:
@@ -243,6 +265,8 @@ def tirer(jours, recettes, filtres, reglages, recences=None, mode="completer",
         deja.append(recette)
         if repetee and recette["nom"] not in repetees:
             repetees.append(recette["nom"])
+        if recette["id"] in voisines and recette["nom"] not in consecutives:
+            consecutives.append(recette["nom"])
 
     avertissements = []
     if vides:
@@ -259,15 +283,13 @@ def tirer(jours, recettes, filtres, reglages, recences=None, mode="completer",
             + (" revient" if len(repetees) == 1 else " reviennent")
             + " plusieurs fois dans la semaine."
         )
-    if saison == "prefere":
-        hors = sorted({
-            choix[d]["nom"] for d in choix
-            if choix[d] is not None and not est_de_saison(choix[d], d.month)
-        })
-        if hors:
-            avertissements.append(
-                "Faute de recette de saison, ces plats ne sont pas de saison : " + ", ".join(hors) + "."
-            )
+    if consecutives:
+        avertissements.append(
+            "Pas assez d'autres recettes qui conviennent : "
+            + ", ".join(f"« {nom} »" for nom in consecutives)
+            + (" revient" if len(consecutives) == 1 else " reviennent")
+            + " deux semaines de suite."
+        )
     if produits:
         utilises = set()
         for r in deja:

@@ -3,9 +3,11 @@
 Recettes, menu de la semaine et liste de courses, pour la maison.
 
 - **Semaine** : un plat par jour, choisi à la main ou tiré au sort. Le tirage
-  privilégie les plats de saison, évite ceux servis récemment, varie les types
-  et respecte l'équilibre voulu (du poisson une fois par semaine, la viande avec
-  modération…). Un plat choisi à la main est épinglé : le tirage complète le reste.
+  privilégie les plats de saison, ne reprend jamais un plat deux semaines de
+  suite, varie les types et respecte l'équilibre voulu (du poisson une fois par
+  semaine, la viande avec modération…). Un plat choisi à la main est épinglé :
+  le tirage complète le reste. Les courses faites, **Verrouiller** fige la
+  semaine (plus de tirage ni de changement) ; **Vider la semaine** repart de zéro.
 - **Saisons** : les fruits et légumes du mois ; ceux que vous choisissez seront
   utilisés dans la semaine.
 - **Recettes** : recherche, ajout, modification, fréquence dans le tirage
@@ -62,8 +64,9 @@ Variables équivalentes : `POPOTE_PORT`, `POPOTE_HOTE`, `POPOTE_DB`, `POPOTE_REC
 
 ## Les recettes
 
-44 recettes viennent de vos fiches (HelloFresh, Les Commis, Marmiton…).
-14 recettes d'exemple les complètent : **Réglages → Supprimer les recettes d'exemple** les retire.
+Les recettes de départ viennent de vos fiches (HelloFresh, Les Commis,
+Marmiton…), complétées de quelques classiques (quiche lorraine, ratatouille,
+gratin dauphinois…) : ce sont des recettes comme les autres.
 
 Pour en ajouter : dans l'application (bouton « Nouvelle recette » ; « Coller une
 liste » lit des lignes comme `200 g de farine`), ou en déposant un fichier dans
@@ -82,18 +85,24 @@ Pour chaque jour à remplir, dans un ordre aléatoire :
   recettes « jamais » sont exclues, et les temps maximums (semaine, week-end)
   sont respectés ;
 - pas deux fois la même recette dans la semaine ;
+- jamais deux semaines de suite : une recette prévue la semaine d'avant ou celle
+  d'après n'est pas tirée (sauf s'il ne reste vraiment rien d'autre, avec un
+  avertissement) ;
 - les fruits et légumes « à cuisiner » sont placés au moins une fois ;
-- saison : « de préférence » (défaut) prend d'abord les recettes de saison,
-  « uniquement » exclut les autres ; une recette est de saison quand tous ses
-  fruits et légumes le sont ;
+- saison : « de préférence » (défaut) rend une recette hors saison quatre fois
+  moins probable, « uniquement » l'exclut ; une recette est de saison quand tous
+  ses fruits et légumes le sont ;
 - équilibre : chaque type a un minimum et/ou un maximum par semaine (Réglages) ;
-- un plat servi récemment devient très peu probable, puis ses chances remontent
-  jusqu'à la fin du délai choisi (3 semaines par défaut) ;
-- « souvent » triple les chances, « rarement » les divise par trois, et un type
-  déjà présent dans la semaine rend une recette moins probable.
+- au-delà de la semaine d'avant, un plat servi récemment reste moins probable,
+  et ses chances remontent jusqu'à la fin du délai choisi (3 semaines par défaut) ;
+- « souvent » triple les chances, « rarement » les divise par trois, et un plat
+  qui ressemble à un plat déjà prévu devient moins probable. Deux plats se
+  ressemblent selon la part de types qu'ils ont en commun : une recette n'est
+  ni favorisée ni désavantagée par son nombre de types.
 
 Le dé d'un jour ne change que ce jour-là ; « Tout relancer » garde les plats
-épinglés. Le calendrier des saisons est celui de l'ADEME
+épinglés. Une semaine verrouillée n'est plus ni tirée ni modifiée, et garde le
+nombre de personnes par défaut du moment où elle a été verrouillée. Le calendrier des saisons est celui de l'ADEME
 ([Impact CO2](https://impactco2.fr/outils/fruitsetlegumes)) ; ail, oignon,
 échalote, carotte et pomme de terre, qui se conservent, comptent toute l'année.
 Les mois se modifient dans **Réglages → Ingrédients**.

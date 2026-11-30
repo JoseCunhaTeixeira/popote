@@ -31,9 +31,7 @@ def sante(req, conn):
 @route("GET", "/api/meta")
 def meta(req, conn):
     reg = depot.reglages(conn)
-    total, nb_exemples = conn.execute(
-        "SELECT COUNT(*), COALESCE(SUM(exemple), 0) FROM recettes"
-    ).fetchone()
+    (total,) = conn.execute("SELECT COUNT(*) FROM recettes").fetchone()
     return {
         "version": __version__,
         "rayons": reg["ordre_rayons"],
@@ -44,7 +42,6 @@ def meta(req, conn):
         "types": depot.lister_types(conn),
         "reglages": reg,
         "nb_recettes": total,
-        "nb_exemples": nb_exemples,
     }
 
 
@@ -210,6 +207,17 @@ def copier_semaine(req, conn):
     return depot.copier_semaine(conn, corps.get("source"), corps.get("cible"))
 
 
+@route("POST", "/api/planning/vider")
+def vider_semaine(req, conn):
+    return depot.vider_semaine(conn, depot.lire_date(req.objet().get("semaine")))
+
+
+@route("POST", "/api/planning/verrou")
+def verrouiller_semaine(req, conn):
+    corps = req.objet()
+    return depot.verrouiller_semaine(conn, depot.lire_date(corps.get("semaine")), corps.get("verrouillee"))
+
+
 @route("GET", "/api/historique")
 def historique(req, conn):
     limite = req.arg_entier("limite", 52)
@@ -279,11 +287,6 @@ def sauvegarde(req, conn):
 def importer(req, conn):
     corps = req.objet()
     return depot.importer(conn, corps.get("donnees"), corps.get("mode", "ajouter"))
-
-
-@route("POST", "/api/exemples/supprimer")
-def supprimer_exemples(req, conn):
-    return {"supprimees": depot.supprimer_exemples(conn)}
 
 
 @route("GET", "/api/fichiers")

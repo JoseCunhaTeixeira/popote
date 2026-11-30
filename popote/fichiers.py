@@ -1,7 +1,7 @@
 """Recettes en fichiers : data/recettes/*.json.
 
 Chaque recette existe aussi sous forme d'un fichier JSON lisible, qu'on peut
-écrire à la main en copiant un exemple. Popote lit ces fichiers au démarrage
+écrire à la main en copiant une recette existante. Popote lit ces fichiers au démarrage
 (et sur demande depuis Réglages) : un nouveau fichier ajoute une recette, un
 fichier modifié met la sienne à jour. Dans l'autre sens, une recette ajoutée
 ou modifiée dans l'application est réécrite dans son fichier, et une recette
@@ -102,8 +102,6 @@ def vers_fichier(recette):
     }
     if recette.get("source"):
         donnees["source"] = recette["source"]
-    if recette.get("exemple"):
-        donnees["exemple"] = True
     return donnees
 
 

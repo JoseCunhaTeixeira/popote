@@ -467,7 +467,6 @@ def charger_recettes(conn, ids=None):
     recettes = {}
     for ligne in conn.execute("SELECT * FROM recettes" + filtre_r, params):
         recette = dict(ligne)
-        recette["exemple"] = bool(recette["exemple"])
         recette["types"] = []
         recette["ingredients"] = []
         recettes[recette["id"]] = recette
@@ -529,7 +528,6 @@ def resume(recette_, mois=None):
         "temps_total": recette_["temps_total"],
         "portions": recette_["portions"],
         "frequence": recette_["frequence"],
-        "exemple": recette_["exemple"],
         "hors_saison": planning.hors_saison(recette_, mois) if mois else [],
     }
 
@@ -658,16 +656,16 @@ _CHAMPS_RECETTE = (
 )
 
 
-def enregistrer_recette(conn, donnees, recette_id=None, exemple=False, souple=False, ecrire=True):
+def enregistrer_recette(conn, donnees, recette_id=None, souple=False, ecrire=True):
     """Crée (recette_id=None) ou remplace une recette. Les ingrédients inconnus
     sont créés. Le fichier de la recette est (ré)écrit sauf si `ecrire` est faux."""
     v = _valider_recette(donnees, souple)
     valeurs = [v[c] for c in _CHAMPS_RECETTE]
     if recette_id is None:
         curseur = conn.execute(
-            f"INSERT INTO recettes ({', '.join(_CHAMPS_RECETTE)}, exemple) "
-            f"VALUES ({', '.join('?' * len(_CHAMPS_RECETTE))}, ?)",
-            valeurs + [int(exemple)],
+            f"INSERT INTO recettes ({', '.join(_CHAMPS_RECETTE)}) "
+            f"VALUES ({', '.join('?' * len(_CHAMPS_RECETTE))})",
+            valeurs,
         )
         recette_id = curseur.lastrowid
     else:
@@ -742,13 +740,6 @@ def analyser_ingredients(conn, texte):
     return lignes
 
 
-def supprimer_exemples(conn):
-    ids = [l[0] for l in conn.execute("SELECT id FROM recettes WHERE exemple = 1")]
-    for rid in ids:
-        supprimer_recette(conn, rid)
-    return len(ids)
-
-
 # ---------------------------------------------------------------------------
 # Fichiers de recettes (data/recettes/*.json)
 # ---------------------------------------------------------------------------
@@ -812,9 +803,7 @@ def synchroniser_fichiers(conn):
                         f"la recette « {homonyme['nom']} » existe déjà dans {homonyme['fichier']}."
                     )
                 rid = homonyme["id"] if homonyme else None
-            rid_final = enregistrer_recette(
-                conn, donnees, recette_id=rid, exemple=bool(donnees.get("exemple")), ecrire=False,
-            )
+            rid_final = enregistrer_recette(conn, donnees, recette_id=rid, ecrire=False)
             conn.execute("UPDATE recettes SET fichier = ?, empreinte = ? WHERE id = ?",
                          (nom_fichier, empreinte, rid_final))
             bilan["modifiees" if rid else "ajoutees"].append(nom_fichier)
@@ -837,10 +826,26 @@ def _noms_types(conn):
     return {l["id"]: l["nom"] for l in conn.execute("SELECT id, nom FROM types")}
 
 
+def _verrou(conn, debut):
+    """Personnes par défaut figées au verrouillage de la semaine, ou None si elle est ouverte."""
+    ligne = conn.execute(
+        "SELECT personnes FROM semaines_verrouillees WHERE semaine = ?", (debut.isoformat(),)
+    ).fetchone()
+    return ligne["personnes"] if ligne else None
+
+
+def _verifier_ouverte(conn, jour, reg):
+    if _verrou(conn, debut_semaine(jour, reg["premier_jour"])) is not None:
+        raise ErreurDonnees("Cette semaine est verrouillée : déverrouillez-la pour la modifier.", 409)
+
+
 def semaine(conn, jour, reg=None):
     """Les 7 jours de la semaine contenant `jour`, avec leurs recettes complètes."""
     reg = reg or reglages(conn)
     debut = debut_semaine(jour, reg["premier_jour"])
+    # Verrouillée, la semaine garde le nombre de personnes par défaut de ce moment-là :
+    # changer le réglage ensuite ne touche pas à des courses déjà faites.
+    defaut = _verrou(conn, debut) or reg["personnes"]
     dates = [debut + dt.timedelta(days=i) for i in range(7)]
     lignes = {
         l["jour"]: l for l in conn.execute(
@@ -859,7 +864,7 @@ def semaine(conn, jour, reg=None):
             "actif": bool(ligne["actif"]) if ligne else d.weekday() in reg["jours"],
             "fixe": bool(ligne["fixe"]) if ligne and recette_ else False,
             "personnes": personnes,
-            "personnes_effectives": personnes or reg["personnes"],
+            "personnes_effectives": personnes or defaut,
             "recette": recette_,
         })
     return jours
@@ -871,6 +876,7 @@ def semaine_json(conn, jours, reg):
         "semaine": jours[0]["date"].isoformat(),
         "fin": jours[-1]["date"].isoformat(),
         "personnes_defaut": reg["personnes"],
+        "verrouillee": _verrou(conn, jours[0]["date"]) is not None,
         "jours": [
             {
                 "date": j["date"].isoformat(),
@@ -892,6 +898,7 @@ def modifier_jour(conn, jour, modifs, reg=None):
     if not isinstance(modifs, dict):
         raise ErreurDonnees("Modification invalide.")
     reg = reg or reglages(conn)
+    _verifier_ouverte(conn, jour, reg)
     ligne = conn.execute("SELECT * FROM planning WHERE jour = ?", (jour.isoformat(),)).fetchone()
     valeurs = {
         "recette_id": ligne["recette_id"] if ligne else None,
@@ -969,6 +976,7 @@ def tirer_semaine(conn, jour, filtres=None, mode="completer", jour_cible=None, r
         raise ErreurDonnees(f"Mode de tirage inconnu : « {mode} ».")
     reg = reglages(conn)
     debut = debut_semaine(jour, reg["premier_jour"])
+    _verifier_ouverte(conn, debut, reg)
     jours = semaine(conn, debut, reg)
     if mode == "jour":
         jour_cible = lire_date(jour_cible)
@@ -980,7 +988,8 @@ def tirer_semaine(conn, jour, filtres=None, mode="completer", jour_cible=None, r
     noms_ingredients = {l["id"]: l["nom"] for l in conn.execute("SELECT id, nom FROM ingredients")}
     choix, avertissements = planning.tirer(
         jours, charger_recettes(conn), _valider_filtres(filtres), reg,
-        recences=ecarts_recents(conn, debut, reg["delai_repetition"]),
+        # Au moins une semaine : une recette n'est jamais tirée deux semaines de suite.
+        recences=ecarts_recents(conn, debut, max(1, reg["delai_repetition"])),
         mode=mode, jour_cible=jour_cible, noms_ingredients=noms_ingredients,
         noms_types=_noms_types(conn), rng=rng or random,
     )
@@ -994,6 +1003,37 @@ def tirer_semaine(conn, jour, filtres=None, mode="completer", jour_cible=None, r
     return resultat
 
 
+def vider_semaine(conn, jour):
+    """Retire toutes les recettes de la semaine ; les jours sans repas et les personnes ne changent pas."""
+    reg = reglages(conn)
+    debut = debut_semaine(jour, reg["premier_jour"])
+    _verifier_ouverte(conn, debut, reg)
+    lignes = conn.execute(
+        "SELECT jour FROM planning WHERE jour BETWEEN ? AND ? AND (recette_id IS NOT NULL OR nom_recette != '')",
+        (debut.isoformat(), (debut + dt.timedelta(days=6)).isoformat()),
+    ).fetchall()
+    for ligne in lignes:
+        modifier_jour(conn, ligne["jour"], {"recette_id": None}, reg)
+    resultat = semaine_json(conn, semaine(conn, debut, reg), reg)
+    resultat["vides"] = len(lignes)
+    return resultat
+
+
+def verrouiller_semaine(conn, jour, verrouillee):
+    """Verrouille la semaine (courses faites : plus de tirage ni de modification) ou la rouvre."""
+    verrouillee = _booleen(verrouillee, "Verrouillée")
+    reg = reglages(conn)
+    debut = debut_semaine(jour, reg["premier_jour"])
+    if verrouillee:
+        conn.execute(
+            "INSERT INTO semaines_verrouillees (semaine, personnes) VALUES (?, ?) ON CONFLICT(semaine) DO NOTHING",
+            (debut.isoformat(), reg["personnes"]),
+        )
+    else:
+        conn.execute("DELETE FROM semaines_verrouillees WHERE semaine = ?", (debut.isoformat(),))
+    return semaine_json(conn, semaine(conn, debut, reg), reg)
+
+
 def copier_semaine(conn, source, cible):
     """Reprend les recettes d'une semaine passée dans une autre semaine (épinglées)."""
     reg = reglages(conn)
@@ -1001,6 +1041,7 @@ def copier_semaine(conn, source, cible):
     debut_cible = debut_semaine(lire_date(cible), reg["premier_jour"])
     if debut_source == debut_cible:
         raise ErreurDonnees("Choisissez une autre semaine que celle à reprendre.")
+    _verifier_ouverte(conn, debut_cible, reg)
     lignes = {
         l["jour"]: l for l in conn.execute(
             "SELECT * FROM planning WHERE jour BETWEEN ? AND ?",
@@ -1027,19 +1068,20 @@ def copier_semaine(conn, source, cible):
 def historique(conn, limite=52):
     """Les semaines passées (et à venir) avec leurs repas, et les plats les plus servis."""
     reg = reglages(conn)
+    verrous = dict(conn.execute("SELECT semaine, personnes FROM semaines_verrouillees").fetchall())
     semaines = defaultdict(list)
     for l in conn.execute(
         "SELECT p.jour, p.personnes, p.recette_id, p.nom_recette, r.nom AS nom_actuel "
         "FROM planning p LEFT JOIN recettes r ON r.id = p.recette_id "
         "WHERE p.actif = 1 AND (p.recette_id IS NOT NULL OR p.nom_recette != '') ORDER BY p.jour"
     ):
-        jour = dt.date.fromisoformat(l["jour"])
-        semaines[debut_semaine(jour, reg["premier_jour"])].append({
+        debut = debut_semaine(dt.date.fromisoformat(l["jour"]), reg["premier_jour"])
+        semaines[debut].append({
             "date": l["jour"],
             "recette_id": l["recette_id"],
             "nom": l["nom_actuel"] or l["nom_recette"],
             "supprimee": l["recette_id"] is None,
-            "personnes": l["personnes"] or reg["personnes"],
+            "personnes": l["personnes"] or verrous.get(debut.isoformat()) or reg["personnes"],
         })
     debuts = sorted(semaines, reverse=True)
     aujourdhui = dt.date.today().isoformat()
@@ -1231,7 +1273,6 @@ def exporter(conn):
     recettes = [
         {
             **{c: r[c] for c in _CHAMPS_RECETTE},
-            "exemple": r["exemple"],
             "types": [t["nom"] for t in r["types"]],
             "ingredients": [
                 {"nom": i["nom"], "quantite": i["quantite"], "unite": i["unite"], "precision": i["precision"]}
@@ -1279,8 +1320,8 @@ def importer(conn, donnees, mode="ajouter"):
     if mode == "remplacer":
         for (rid,) in conn.execute("SELECT id FROM recettes").fetchall():
             _jeter_fichier(conn, rid)
-        for table in ("courses_etats", "courses_extras", "planning", "recette_ingredients",
-                      "recette_types", "recettes", "types", "ingredients"):
+        for table in ("courses_etats", "courses_extras", "semaines_verrouillees", "planning",
+                      "recette_ingredients", "recette_types", "recettes", "types", "ingredients"):
             conn.execute(f"DELETE FROM {table}")
         if not donnees.get("ingredients"):
             inserer_referentiel(conn)
@@ -1321,7 +1362,7 @@ def importer(conn, donnees, mode="ajouter"):
             bilan["recettes_ignorees"] += 1
             continue
         try:
-            enregistrer_recette(conn, r, exemple=bool(r.get("exemple")), souple=True)
+            enregistrer_recette(conn, r, souple=True)
         except ErreurDonnees as erreur:
             raise ErreurDonnees(f"Recette n° {n} (« {r.get('nom')} ») : {erreur.message}") from None
         existantes.add(cle)

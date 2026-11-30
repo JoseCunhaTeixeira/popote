@@ -1,7 +1,7 @@
 # Les fichiers de recettes
 
 Chaque recette de Popote est un fichier `.json` de ce dossier. Pour ajouter
-une recette, copiez un exemple (ou `_modele.json`), renommez-le et modifiez-le.
+une recette, copiez une recette existante (ou `_modele.json`), renommez-la et modifiez-la.
 
 - Popote lit ce dossier **au démarrage** et quand vous cliquez sur
   **Réglages → Relire les fichiers de recettes**. Un nouveau fichier ajoute
@@ -54,7 +54,6 @@ Seul `nom` est obligatoire. Les autres champs :
 | `ingredients` | Voir ci-dessous. |
 | `etapes` | Liste de textes, une étape par élément. |
 | `notes`, `description` | Textes libres. |
-| `exemple` | `true` pour les recettes d'exemple : Réglages → « Supprimer les recettes d'exemple » les retire toutes d'un coup. |
 
 ## Les ingrédients
 

@@ -289,8 +289,9 @@ code { font-size: 0.92em; padding: 1px 5px; border-radius: 6px; background: var(
 .btn-primaire:hover { color: var(--accent-texte); background: var(--accent-fort); }
 .btn-discret { background: transparent; border-color: transparent; box-shadow: none; color: var(--accent); }
 .btn-discret:hover { background: var(--accent-doux); color: var(--accent-fort); }
-.btn-danger { color: var(--rouge); }
+.btn-danger { color: var(--rouge); border-color: color-mix(in srgb, var(--rouge) 30%, var(--bord)); }
 .btn-danger:hover { color: var(--rouge); background: var(--rouge-doux); }
+.btn-danger:disabled:hover { background: var(--surface); }
 .btn-danger-plein { color: #fff; background: var(--rouge); border-color: transparent; }
 .btn-danger-plein:hover { color: #fff; filter: brightness(0.94); background: var(--rouge); }
 :root[data-theme="sombre"] .btn-danger-plein, :root[data-theme="sombre"] .btn-danger-plein:hover { color: #2a0c09; }
@@ -501,6 +502,20 @@ textarea.saisie { min-height: 120px; line-height: 1.6; resize: vertical; }
 
 .semaine-nav { display: flex; align-items: center; gap: 6px; }
 .semaine-nav .btn-icone { background: var(--surface); border: 1px solid var(--bord); box-shadow: var(--ombre-1); }
+.semaine-nav .btn-petit { min-height: 40px; }
+.semaine-nav .btn:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
+.semaine-nav .btn:disabled:hover { background: var(--surface); }
+
+/* « Semaine prochaine » au-dessus de « 7 – 13 décembre », toujours sur une ligne. */
+.titre-semaine { display: grid; gap: 4px; }
+.surtitre { font-size: var(--t-s); font-weight: 700; letter-spacing: 0; color: var(--texte-2); }
+.surtitre-actuel { color: var(--accent-fort); }
+.titre-dates { white-space: nowrap; }
+
+@media (max-width: 560px) {
+  .page-tete > .semaine-nav { flex: 1 1 100%; }
+  .semaine-nav .lien-historique { margin-left: auto; }
+}
 
 .planificateur { display: grid; gap: 24px; }
 @media (min-width: 1100px) {
@@ -516,7 +531,40 @@ textarea.saisie { min-height: 120px; line-height: 1.6; resize: vertical; }
   gap: 12px;
   margin-bottom: 16px;
 }
+/* Quatre boutons de même largeur, deux par ligne : tirage en haut, semaine en dessous. */
+.actions-semaine {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: min(100%, 560px);
+}
+.actions-semaine .btn { padding: 0 12px; }
 .personnes-defaut { display: flex; align-items: center; gap: 10px; font-size: var(--t-s); color: var(--texte-2); }
+@media (max-width: 560px) {
+  .actions-semaine .btn { padding: 0 10px; }
+  .personnes-defaut { width: 100%; justify-content: space-between; padding: 0 2px; }
+}
+
+/* Semaine verrouillée : cadenas, explication, et « Déverrouiller » à droite (dessous sur téléphone). */
+.verrou {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 12px;
+  width: 100%;
+  padding: 12px 12px 12px 14px;
+  color: var(--bleu);
+  background: var(--bleu-doux);
+  border-radius: 14px;
+}
+.verrou > .icone { width: 22px; height: 22px; align-self: start; margin-top: 1px; }
+.verrou-texte { display: grid; gap: 2px; }
+.verrou-texte strong { color: var(--texte); }
+.verrou-texte span { font-size: var(--t-s); color: var(--texte-2); }
+@media (max-width: 560px) {
+  .verrou { grid-template-columns: auto minmax(0, 1fr); }
+  .verrou .btn { grid-column: 2; justify-self: start; }
+}
 
 .avertissements { display: grid; gap: 8px; margin-bottom: 16px; }
 
@@ -531,9 +579,24 @@ textarea.saisie { min-height: 120px; line-height: 1.6; resize: vertical; }
   box-shadow: var(--ombre-1);
 }
 .jour-marge { display: flex; align-items: center; gap: 8px; min-height: 34px; }
+/* Le jour et sa date ; la date passe dessous, entière, si la place manque. */
+.jour-quand { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-width: 0; }
 .jour-nom { font-weight: 750; text-transform: capitalize; }
-.jour-date { font-size: var(--t-s); color: var(--texte-2); }
-.jour-marge .compteur { margin-left: auto; }
+.jour-date { font-size: var(--t-s); color: var(--texte-2); white-space: nowrap; }
+.jour-marge > .compteur { flex: none; }
+.jour-marge .compteur, .jour-marge .personnes-lecture { margin-left: auto; }
+.personnes-lecture {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+  padding: 0 12px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  background: var(--surface-2);
+  border-radius: var(--r-controle);
+}
+.personnes-lecture .icone { width: 15px; height: 15px; color: var(--texte-2); }
 .jour.aujourdhui { border-color: color-mix(in srgb, var(--accent) 60%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent), var(--ombre-1); }
 .jour.aujourdhui .jour-nom::after {
   content: "Aujourd’hui";
@@ -550,7 +613,7 @@ textarea.saisie { min-height: 120px; line-height: 1.6; resize: vertical; }
 .jour-recette { font-size: var(--t-l); font-weight: 750; line-height: 1.3; color: var(--texte); text-decoration: none; }
 .jour-recette:hover { color: var(--accent); }
 .jour-statut { color: var(--texte-3); }
-.jour.vide .jour-statut { font-style: italic; }
+.jour.libre .jour-statut { font-style: italic; }
 .jour.inactif { background: transparent; border-style: dashed; border-color: var(--bord); box-shadow: none; }
 .jour.inactif .jour-nom, .jour.inactif .jour-date { color: var(--texte-3); }
 .jour-infos { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: var(--t-s); color: var(--texte-2); }
@@ -635,6 +698,9 @@ details.panneau-repli[open] > summary .icone { transform: rotate(90deg); }
 }
 button.ligne-recette { width: 100%; font: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
 .ligne-recette:hover { background: var(--surface-2); color: var(--texte); }
+button.ligne-recette:disabled { cursor: not-allowed; opacity: 0.5; }
+button.ligne-recette:disabled:hover { background: none; }
+.titre-badge { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .ligne-nom { font-weight: 700; display: flex; align-items: center; gap: 6px; }
 .ligne-meta { grid-column: 1; font-size: var(--t-s); color: var(--texte-2); }
 .ligne-badges { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; justify-content: flex-end; }
@@ -771,6 +837,11 @@ button.ligne-recette { width: 100%; font: inherit; text-align: left; background:
 
 .courses-resume { display: grid; gap: 12px; margin-bottom: 14px; }
 .courses-actions { margin-bottom: 16px; }
+/* Sur téléphone : Auchan sur toute la largeur, puis Copier, Imprimer et « ⋯ » sur une ligne. */
+@media (max-width: 560px) {
+  .courses-actions > .btn-primaire { flex-basis: 100%; }
+  .courses-actions > .btn:not(.btn-primaire) { flex: 1 1 0; padding: 0 12px; }
+}
 
 .ajout-article { display: flex; gap: 8px; margin-bottom: 14px; }
 .ajout-article .saisie { flex: 1; }
@@ -982,12 +1053,15 @@ button.ligne-recette { width: 100%; font: inherit; text-align: left; background:
 .dialogue .liste-recettes { max-height: 55vh; overflow-y: auto; box-shadow: none; }
 
 .menu { position: relative; }
+/* Position horizontale calculée à l'ouverture (ui.js) pour rester dans l'écran. */
 .menu-liste {
   position: absolute;
   z-index: 25;
-  right: 0;
+  left: 0;
   top: calc(100% + 4px);
-  min-width: 250px;
+  width: max-content;
+  min-width: 220px;
+  max-width: calc(100vw - 16px);
   padding: 6px;
   background: var(--surface);
   border: 1px solid var(--bord-fin);

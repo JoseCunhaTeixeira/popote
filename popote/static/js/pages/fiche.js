@@ -12,7 +12,9 @@ export async function afficher(racine, params, id) {
   const meta = getMeta();
   const moisCourant = new Date().getMonth() + 1;
   const unites = new Map(meta.unites.map((u) => [u.code, u]));
-  let personnes = Number(params.get('personnes')) || r.portions;
+  // Depuis un repas prévu, le lien donne son nombre de personnes ; sinon, celui des réglages.
+  const demandees = Number(params.get('personnes'));
+  let personnes = Number.isInteger(demandees) && demandees >= 1 && demandees <= 50 ? demandees : meta.reglages.personnes;
   document.title = `${r.nom} – Popote`;
 
   const corpsIngredients = h('tbody', {});
@@ -92,11 +94,12 @@ export async function afficher(racine, params, id) {
       titre: `Prévoir « ${r.nom} »`,
       large: true,
       contenu: [cette, suivante].map((semaine, i) => h('section', {},
-        h('h3', {}, i === 0 ? 'Cette semaine' : 'La semaine prochaine'),
+        h('h3', { class: 'titre-badge' }, i === 0 ? 'Cette semaine' : 'La semaine prochaine',
+          semaine.verrouillee ? h('span', { class: 'badge badge-bleu' }, icone('cadenas'), 'Verrouillée') : null),
         h('ul', { class: 'liste-recettes' }, semaine.jours.map((jour) => {
           const d = f.lireIso(jour.date);
           return h('li', {}, h('button', {
-            type: 'button', class: 'ligne-recette',
+            type: 'button', class: 'ligne-recette', disabled: semaine.verrouillee,
             onclick: async () => {
               fenetre.fermer();
               try {
@@ -130,7 +133,7 @@ export async function afficher(racine, params, id) {
           r.temps_preparation ? h('span', {}, icone('horloge'), 'Préparation ', h('strong', {}, f.duree(r.temps_preparation))) : null,
           r.temps_cuisson ? h('span', {}, 'Cuisson ', h('strong', {}, f.duree(r.temps_cuisson))) : null,
           r.types.length ? h('span', {}, r.types.map((t) => t.nom).join(', ')) : null,
-          badgesRecette({ ...r, hors_saison: horsSaison }, { exemple: true })),
+          badgesRecette({ ...r, hors_saison: horsSaison })),
         h('div', { class: 'fiche-actions' },
           h('button', { type: 'button', class: 'btn btn-primaire', onclick: () => planifier().catch(erreur) }, icone('calendrier'), 'Prévoir un jour'),
           h('a', { class: 'btn', href: `#/recette/${r.id}/modifier` }, icone('crayon'), 'Modifier'),

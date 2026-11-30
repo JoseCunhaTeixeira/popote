@@ -2,7 +2,7 @@
 // et l'envoi vers le panier Auchan.
 
 import { api } from '../api.js';
-import { semaineDepuisParams, stock } from '../etat.js';
+import { premierJour, semaineDepuisParams, stock } from '../etat.js';
 import * as f from '../format.js';
 import { majParams } from '../nav.js';
 import { copier, dialogue, erreur, h, icone, interrupteur, menu, note, remplir, toast, vide } from '../ui.js';
@@ -239,18 +239,19 @@ export async function afficher(racine, params) {
           h('ul', { class: 'repas-semaine' }, liste.repas.map((r) =>
             h('li', {},
               h('span', { class: 'quand' }, f.majuscule(f.JOURS_COURTS[f.indiceJour(f.lireIso(r.date))]), ' ', f.jourMoisCourt(f.lireIso(r.date))),
-              h('span', {}, h('a', { href: `#/recette/${r.recette_id}` }, r.nom), ` pour ${r.personnes}`))))));
+              h('span', {}, h('a', { href: `#/recette/${r.recette_id}?personnes=${r.personnes}` }, r.nom), ` pour ${r.personnes}`))))));
       }
     }
     zone.replaceChildren(...contenu);
   }
 
   const lien = (d) => `#/courses?s=${f.dateIso(d)}`;
+  const enCours = f.debutSemaine(f.aujourdhui(), premierJour());
   racine.append(
     h('header', { class: 'page-tete' },
       h('div', {},
         h('h1', {}, 'Liste de courses'),
-        h('p', {}, `Semaine ${f.periode(debut, fin)}`)),
+        h('p', {}, `${f.semaineRelative(debut, enCours)} · ${f.periodeCourte(debut, fin)}`)),
       h('nav', { class: 'semaine-nav', 'aria-label': 'Changer de semaine' },
         h('a', { class: 'btn-icone', href: lien(f.ajouterJours(debut, -7)), 'aria-label': 'Semaine précédente' }, icone('gauche')),
         h('a', { class: 'btn btn-petit', href: `#/semaine?s=${semaine}` }, icone('calendrier'), 'Voir la semaine'),

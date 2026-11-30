@@ -3,6 +3,7 @@
 import datetime as dt
 import random
 import unittest
+from collections import Counter
 
 from popote import courses, planning
 from popote.texte import analyser_ligne, cle_ingredient, cle_souple, lire_quantite, nombre_fr
@@ -134,11 +135,15 @@ class TestTirage(unittest.TestCase):
         choix, _ = planning.tirer(semaine(), recettes, {}, REGLAGES, rng=random.Random(1))
         self.assertEqual({r["id"] for r in choix.values()}, {3})
 
-    def test_saison_prefere_et_strict(self):
+    def test_saison_de_preference_et_stricte(self):
         hiver, ete = recette(1, mois=[11, 12, 1]), recette(2, mois=[6, 7, 8])
-        autres = [recette(i, mois=[6, 7]) for i in range(3, 10)]
-        choix, _ = planning.tirer(semaine(), [hiver, ete] + autres, {}, REGLAGES, rng=random.Random(3))
-        self.assertIn(hiver["id"], [r["id"] for r in choix.values()])
+        # « De préférence » : une recette hors saison reste possible, quatre fois moins probable.
+        compte = Counter(
+            planning.choisir([hiver, ete], [], jour=dt.date(2026, 12, 1), rng=random.Random(g))[0]["id"]
+            for g in range(1000)
+        )
+        self.assertGreater(compte[ete["id"]], 100)  # ≈ 200 attendues (0,25 / 1,25)
+        self.assertGreater(compte[hiver["id"]], 3 * compte[ete["id"]])
         strict = dict(REGLAGES, saison="strict")
         choix, avertissements = planning.tirer(semaine(), [hiver, ete], {}, strict, rng=random.Random(3))
         self.assertTrue(all(r is None or r["id"] == hiver["id"] for r in choix.values()))
@@ -176,6 +181,55 @@ class TestTirage(unittest.TestCase):
         for graine in range(20):
             choix, _ = planning.tirer(semaine(), recettes, {"produits": [7]}, REGLAGES, rng=random.Random(graine))
             self.assertIn(50, [r["id"] for r in choix.values()])
+
+    def test_jamais_deux_semaines_de_suite(self):
+        recettes = [recette(i) for i in range(1, 11)]
+        # 1 : servie la veille de la semaine ; 2 : prévue le dernier jour de la suivante ;
+        # 3 : servie il y a 8 jours, donc deux semaines avant.
+        recences = {1: 1, 2: 7, 3: 8}
+        tirees = set()
+        for graine in range(100):
+            choix, avertissements = planning.tirer(semaine(), recettes, {}, REGLAGES, recences=recences,
+                                                   rng=random.Random(graine))
+            tirees |= {r["id"] for r in choix.values()}
+            self.assertFalse(any("deux semaines de suite" in a for a in avertissements))
+        self.assertNotIn(1, tirees)
+        self.assertNotIn(2, tirees)
+        self.assertIn(3, tirees)
+
+    def test_deux_semaines_de_suite_faute_d_autre_recette(self):
+        jours = semaine()
+        for jour in jours[1:]:
+            jour["actif"] = False
+        choix, avertissements = planning.tirer(jours, [recette(1)], {}, REGLAGES, recences={1: 3},
+                                               rng=random.Random(1))
+        self.assertEqual(choix[jours[0]["date"]]["id"], 1)
+        self.assertTrue(any("deux semaines de suite" in a for a in avertissements))
+
+    def test_ressemblance(self):
+        self.assertEqual(planning.ressemblance({1, 2}, {1, 2}), 1.0)
+        self.assertAlmostEqual(planning.ressemblance({1, 2}, {2, 3}), 1 / 3)
+        self.assertEqual(planning.ressemblance({1}, {2}), 0.0)
+        self.assertEqual(planning.ressemblance(set(), set()), 0.0)
+
+    def test_variete_evite_les_plats_semblables(self):
+        gratin, autre_gratin, soupe = recette(1, types=[5]), recette(2, types=[5]), recette(3, types=[6])
+        compte = sum(
+            planning.choisir([autre_gratin, soupe], [gratin], rng=random.Random(g))[0]["id"] == 2
+            for g in range(400)
+        )
+        self.assertLess(compte, 140)  # ≈ 26 % : 0,35 / 1,35
+
+    def test_variete_n_ecrase_pas_les_recettes_a_plusieurs_types(self):
+        # La semaine a déjà trois plats aux types très courants (comme « Viande » ou « Réconfortant »).
+        deja = [recette(10, types=[1, 2, 3]), recette(11, types=[2, 3, 4]), recette(12, types=[1, 2, 5])]
+        peu = recette(1, types=[1, 9])             # deux types, dont un que personne n'a (comme la quiche)
+        beaucoup = recette(2, types=[1, 2, 3, 6])  # quatre types, dont trois courants
+        compte = Counter(planning.choisir([peu, beaucoup], deja, rng=random.Random(g))[0]["id"] for g in range(1000))
+        # Moins probable, car elle ressemble davantage aux plats prévus (≈ 25 %), mais chaque
+        # type courant en commun ne divise pas ses chances : elle n'est pas écrasée.
+        self.assertGreater(compte[beaucoup["id"]], 120)
+        self.assertGreater(compte[peu["id"]], compte[beaucoup["id"]])
 
     def test_recence(self):
         self.assertEqual(planning.facteur_recence(None, 21), 1.0)

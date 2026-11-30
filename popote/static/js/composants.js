@@ -21,15 +21,14 @@ export function urlAuchan(terme) {
   return `https://www.auchan.fr/recherche?text=${encodeURIComponent(terme)}`;
 }
 
-/** Badges d'une recette : favorite, bloquée, hors saison, exemple. */
-export function badgesRecette(r, { exemple = false } = {}) {
+/** Badges d'une recette : bloquée, rarement tirée, hors saison. */
+export function badgesRecette(r) {
   const badges = [];
   if (r.frequence === 'jamais') badges.push(h('span', { class: 'badge badge-rouge' }, icone('interdit'), 'Bloquée'));
   if (r.frequence === 'rarement') badges.push(h('span', { class: 'badge' }, 'Rarement'));
   if (r.hors_saison?.length) {
     badges.push(h('span', { class: 'badge badge-ambre', title: `Hors saison : ${r.hors_saison.join(', ')}` }, 'Hors saison'));
   }
-  if (exemple && r.exemple) badges.push(h('span', { class: 'badge' }, 'Exemple'));
   return badges;
 }
 
@@ -45,7 +44,7 @@ export function ligneRecette(r, { href, onclick, mois, avecDerniere = false } = 
     h('span', { class: 'ligne-nom' }, r.nom, r.frequence === 'souvent' ? icone('etoile', 'icone-favori') : null),
     h('span', { class: 'ligne-meta' }, metaRecette(r),
       avecDerniere && r.derniere ? `, servie ${f.depuis(r.derniere)}` : ''),
-    h('span', { class: 'ligne-badges' }, badgesRecette(r, { exemple: !onclick })),
+    h('span', { class: 'ligne-badges' }, badgesRecette(r)),
   ];
   if (onclick) return h('button', { type: 'button', class: 'ligne-recette', onclick }, contenu);
   return h('a', { class: 'ligne-recette', href }, contenu);

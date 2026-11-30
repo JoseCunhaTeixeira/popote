@@ -8,7 +8,7 @@ import sys
 from . import fichiers, referentiel
 from .texte import cle_ingredient
 
-VERSION_SCHEMA = 1
+VERSION_SCHEMA = 2
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta (
@@ -43,7 +43,6 @@ CREATE TABLE IF NOT EXISTS recettes (
     notes             TEXT NOT NULL DEFAULT '',
     source            TEXT NOT NULL DEFAULT '',
     frequence         TEXT NOT NULL DEFAULT 'normal',
-    exemple           INTEGER NOT NULL DEFAULT 0,
     fichier           TEXT UNIQUE,                 -- nom du fichier dans data/recettes/
     empreinte         TEXT NOT NULL DEFAULT '',    -- empreinte du fichier à la dernière synchronisation
     cree_le           TEXT NOT NULL DEFAULT (datetime('now')),
@@ -77,6 +76,12 @@ CREATE TABLE IF NOT EXISTS planning (
     fixe        INTEGER NOT NULL DEFAULT 0   -- 1 = choisi à la main, gardé par « Tout relancer »
 );
 CREATE INDEX IF NOT EXISTS idx_planning_recette ON planning(recette_id);
+
+-- Semaines verrouillées (courses faites) : ni tirage ni modification.
+CREATE TABLE IF NOT EXISTS semaines_verrouillees (
+    semaine   TEXT PRIMARY KEY,              -- premier jour de la semaine, AAAA-MM-JJ
+    personnes INTEGER NOT NULL               -- personnes par défaut au moment du verrouillage
+);
 
 CREATE TABLE IF NOT EXISTS courses_extras (
     id      INTEGER PRIMARY KEY,
@@ -184,13 +189,19 @@ def initialiser(chemin, dossier_recettes=None):
             reglages = dict(lire_meta(conn, "reglages", {}) or {})
             reglages["objectifs"] = objectifs_initiaux(conn)
             ecrire_meta(conn, "reglages", reglages)
-            ecrire_meta(conn, "version_schema", VERSION_SCHEMA)
         elif version > VERSION_SCHEMA:
             raise RuntimeError(
                 f"La base {chemin} vient d'une version plus récente de Popote "
                 f"(schéma {version}). Mettez l'application à jour."
             )
-        # Migrations futures : if version < 2: …
+        elif version < 2:
+            # Schéma 2 : plus de recettes « d'exemple » (la table des semaines
+            # verrouillées est créée par SCHEMA).
+            try:
+                conn.execute("ALTER TABLE recettes DROP COLUMN exemple")
+            except sqlite3.OperationalError:
+                pass  # SQLite antérieur à 3.35 : la colonne reste, inutilisée.
+        ecrire_meta(conn, "version_schema", VERSION_SCHEMA)
         conn.valider()
         from .depot import synchroniser_fichiers  # import tardif : depot dépend de db
         bilan = synchroniser_fichiers(conn)

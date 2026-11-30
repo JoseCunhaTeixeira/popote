@@ -56,7 +56,7 @@ export async function afficher(racine) {
           h('span', { class: 'quand' }, f.majuscule(f.JOURS_COURTS[f.indiceJour(d)]), ' ', f.jourMoisCourt(d)),
           h('span', {}, repas.supprimee
             ? h('span', {}, repas.nom, ' ', h('span', { class: 'badge' }, 'Supprimée'))
-            : h('a', { href: `#/recette/${repas.recette_id}` }, repas.nom)));
+            : h('a', { href: `#/recette/${repas.recette_id}?personnes=${repas.personnes}` }, repas.nom)));
       })));
   }
 

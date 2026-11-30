@@ -43,16 +43,16 @@ export function debutSemaine(d, premierJour = 0) {
 
 export const majuscule = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 export const nomJour = (d) => JOURS[indiceJour(d)];
+const numeroJour = (d) => (d.getDate() === 1 ? '1er' : String(d.getDate()));
 
 /** « 30 novembre », « 1er décembre » (avec l'année si elle diffère de l'année en cours). */
 export function jourMois(d, { annee = 'auto' } = {}) {
-  const jour = d.getDate() === 1 ? '1er' : String(d.getDate());
   const avecAnnee = annee === true || (annee === 'auto' && d.getFullYear() !== new Date().getFullYear());
-  return `${jour} ${MOIS[d.getMonth()]}${avecAnnee ? ` ${d.getFullYear()}` : ''}`;
+  return `${numeroJour(d)} ${MOIS[d.getMonth()]}${avecAnnee ? ` ${d.getFullYear()}` : ''}`;
 }
 
 export function jourMoisCourt(d) {
-  return `${d.getDate() === 1 ? '1er' : d.getDate()} ${MOIS_COURTS[d.getMonth()]}`;
+  return `${numeroJour(d)} ${MOIS_COURTS[d.getMonth()]}`;
 }
 
 /** « lundi 30 novembre » */
@@ -60,11 +60,31 @@ export function dateLongue(d) {
   return `${nomJour(d)} ${jourMois(d)}`;
 }
 
-/** « du 30 novembre au 6 décembre » */
+/** « du 7 au 13 décembre », « du 30 novembre au 6 décembre » */
 export function periode(debut, fin) {
   const memeAnnee = debut.getFullYear() === fin.getFullYear();
   const annee = memeAnnee ? 'auto' : true;
+  if (memeAnnee && debut.getMonth() === fin.getMonth()) return `du ${numeroJour(debut)} au ${jourMois(fin, { annee })}`;
   return `du ${jourMois(debut, { annee })} au ${jourMois(fin, { annee })}`;
+}
+
+/** Une semaine sur une ligne : « 7 – 13 décembre », « 30 nov. – 6 déc. », « 28 déc. – 3 janv. 2027 ». */
+export function periodeCourte(debut, fin) {
+  const autreAnnee = debut.getFullYear() !== fin.getFullYear() || fin.getFullYear() !== new Date().getFullYear();
+  const annee = autreAnnee ? ` ${fin.getFullYear()}` : '';
+  if (debut.getMonth() === fin.getMonth() && debut.getFullYear() === fin.getFullYear()) {
+    return `${numeroJour(debut)} – ${numeroJour(fin)} ${MOIS[fin.getMonth()]}${annee}`;
+  }
+  return `${numeroJour(debut)} ${MOIS_COURTS[debut.getMonth()]} – ${numeroJour(fin)} ${MOIS_COURTS[fin.getMonth()]}${annee}`;
+}
+
+/** Position d'une semaine par rapport à celle en cours : « Cette semaine », « Semaine prochaine », « Il y a 3 semaines »… */
+export function semaineRelative(debut, enCours) {
+  const ecart = Math.round((debut - enCours) / (7 * 86400000));
+  if (ecart === 0) return 'Cette semaine';
+  if (ecart === 1) return 'Semaine prochaine';
+  if (ecart === -1) return 'Semaine dernière';
+  return ecart > 0 ? `Dans ${ecart} semaines` : `Il y a ${-ecart} semaines`;
 }
 
 export function duree(minutes) {

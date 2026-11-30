@@ -2,7 +2,9 @@
 
 import datetime as dt
 import json
+import random
 import shutil
+import sqlite3
 import tempfile
 import threading
 import unittest
@@ -113,6 +115,61 @@ class TestPlanningEtCourses(Base):
         historique = depot.historique(self.conn)
         self.assertEqual(historique["semaines"][0]["repas"][0]["nom"], "Velouté de poireaux")
 
+    def test_verrou_et_vider(self):
+        rid = self.id_recette("Velouté de poireaux")
+        lundi = dt.date(2026, 11, 30)
+        depot.modifier_reglages(self.conn, {"personnes": 4})
+        depot.modifier_jour(self.conn, "2026-12-01", {"recette_id": rid, "fixe": True})
+        depot.modifier_jour(self.conn, "2026-12-03", {"personnes": 6})
+        depot.modifier_jour(self.conn, "2026-12-05", {"actif": False})
+        self.assertTrue(depot.verrouiller_semaine(self.conn, lundi, True)["verrouillee"])
+
+        # Verrouillée : ni modification, ni tirage, ni vidage, ni reprise d'une autre semaine.
+        for action in (
+            lambda: depot.modifier_jour(self.conn, "2026-12-02", {"recette_id": rid}),
+            lambda: depot.tirer_semaine(self.conn, lundi),
+            lambda: depot.vider_semaine(self.conn, lundi),
+            lambda: depot.copier_semaine(self.conn, "2026-11-23", "2026-11-30"),
+        ):
+            with self.assertRaises(depot.ErreurDonnees) as contexte:
+                action()
+            self.assertEqual(contexte.exception.statut, 409)
+        # Les personnes par défaut sont figées : changer le réglage ne touche pas aux courses faites.
+        depot.modifier_reglages(self.conn, {"personnes": 2})
+        self.assertEqual(depot.semaine(self.conn, lundi)[1]["personnes_effectives"], 4)
+        self.assertEqual(depot.semaine(self.conn, lundi + dt.timedelta(days=7))[1]["personnes_effectives"], 2)
+
+        etat = depot.verrouiller_semaine(self.conn, lundi, False)
+        self.assertFalse(etat["verrouillee"])
+        self.assertEqual(etat["jours"][1]["personnes_effectives"], 2)
+        etat = depot.vider_semaine(self.conn, lundi)
+        self.assertEqual(etat["vides"], 1)
+        self.assertTrue(all(j["recette"] is None for j in etat["jours"]))
+        self.assertEqual(etat["jours"][3]["personnes"], 6)  # le nombre de personnes reste
+        self.assertFalse(etat["jours"][5]["actif"])         # les jours sans repas aussi
+        self.assertEqual(depot.historique(self.conn)["semaines"], [])
+
+    def test_jamais_deux_semaines_de_suite(self):
+        # Même sans délai pour les plats récents : seul le lundi est prévu, et le velouté
+        # était au menu le dimanche d'avant.
+        depot.modifier_reglages(self.conn, {"delai_repetition": 0, "jours": [0]})
+        veloute = self.id_recette("Velouté de poireaux")
+        omelette = depot.enregistrer_recette(self.conn, {"nom": "Omelette", "ingredients": [{"nom": "Œuf", "quantite": 3}]})
+        depot.modifier_jour(self.conn, "2026-11-29", {"recette_id": veloute})
+        for graine in range(20):
+            resultat = depot.tirer_semaine(self.conn, dt.date(2026, 11, 30), mode="tout", rng=random.Random(graine))
+            self.assertEqual(resultat["jours"][0]["recette"]["id"], omelette)
+
+    @unittest.skipIf(sqlite3.sqlite_version_info < (3, 35, 0), "DROP COLUMN demande SQLite 3.35")
+    def test_migration_retire_la_colonne_exemple(self):
+        self.conn.execute("ALTER TABLE recettes ADD COLUMN exemple INTEGER NOT NULL DEFAULT 0")
+        db.ecrire_meta(self.conn, "version_schema", 1)
+        self.conn.valider()
+        db.initialiser(self.chemin, str(self.recettes))
+        colonnes = [ligne[1] for ligne in self.conn.execute("PRAGMA table_info(recettes)")]
+        self.assertNotIn("exemple", colonnes)
+        self.assertEqual(db.lire_meta(self.conn, "version_schema"), db.VERSION_SCHEMA)
+
     def test_premier_jour_de_la_semaine(self):
         depot.modifier_reglages(self.conn, {"premier_jour": 5})
         jours = depot.semaine(self.conn, dt.date(2026, 12, 2))
@@ -168,6 +225,18 @@ class TestServeur(Base):
         statut, tirage = self.appel("POST", "/api/planning/tirage", {"semaine": "2026-11-30", "mode": "completer"})
         self.assertEqual(statut, 200)
         self.assertEqual(len(tirage["jours"]), 7)
+
+        statut, verrou = self.appel("POST", "/api/planning/verrou", {"semaine": "2026-11-30", "verrouillee": True})
+        self.assertEqual((statut, verrou["verrouillee"]), (200, True))
+        statut, erreur = self.appel("POST", "/api/planning/vider", {"semaine": "2026-11-30"})
+        self.assertEqual(statut, 409)
+        self.assertIn("verrouillée", erreur["erreur"])
+        self.appel("POST", "/api/planning/verrou", {"semaine": "2026-11-30", "verrouillee": False})
+        statut, videe = self.appel("POST", "/api/planning/vider", {"semaine": "2026-11-30"})
+        self.assertEqual(statut, 200)
+        self.assertTrue(all(j["recette"] is None for j in videe["jours"]))
+        statut, _ = self.appel("POST", "/api/planning/vider", {})
+        self.assertEqual(statut, 400)
 
     def test_protections(self):
         statut, _ = self.appel("POST", "/api/types", {"nom": "Test"}, {"Sec-Fetch-Site": "cross-site"})

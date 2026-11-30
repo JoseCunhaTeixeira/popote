@@ -83,14 +83,14 @@ export async function afficher(racine) {
         { valeur: 'prefere', libelle: 'De préférence' },
         { valeur: 'ignore', libelle: 'Peu importe' },
       ], reg.saison, (v) => enregistrer({ saison: v }), 'Saison des recettes tirées'),
-      h('p', { class: 'aide' }, '« De préférence » : une recette hors saison n’est tirée que s’il n’y a plus de recette de saison qui convienne.')),
+      h('p', { class: 'aide' }, '« De préférence » : une recette hors saison peut être tirée, avec quatre fois moins de chances qu’une recette de saison.')),
     reglage('Éviter les plats servis récemment', null,
-      selecteur([0, 1, 2, 3, 4, 6, 8].map((n) => ({
-        valeur: n, libelle: n === 0 ? 'Non' : `Pendant ${f.pluriel(n, 'semaine')}`,
-      })), reg.delai_repetition, (v) => enregistrer({ delai_repetition: Number(v) }), { 'aria-label': 'Délai avant de reproposer un plat' }),
-      h('p', { class: 'aide' }, 'Un plat servi la semaine dernière a très peu de chances de revenir ; ses chances remontent ensuite jusqu’à la fin du délai.')),
+      selecteur([1, 2, 3, 4, 6, 8].map((n) => ({
+        valeur: n, libelle: n === 1 ? 'Seulement la semaine d’avant' : `Pendant ${f.pluriel(n, 'semaine')}`,
+      })), Math.max(1, reg.delai_repetition), (v) => enregistrer({ delai_repetition: Number(v) }), { 'aria-label': 'Délai avant de reproposer un plat' }),
+      h('p', { class: 'aide' }, 'Une recette n’est jamais tirée deux semaines de suite. Au-delà, un plat servi récemment a moins de chances de revenir, puis ses chances remontent jusqu’à la fin du délai.')),
     interrupteur('Varier les types de plats dans la semaine', reg.varier_types,
-      (v) => enregistrer({ varier_types: v }), 'Deux gratins ou deux plats de pâtes deviennent moins probables.'),
+      (v) => enregistrer({ varier_types: v }), 'Un plat qui ressemble à un plat déjà prévu (mêmes types : deux gratins, deux plats de pâtes…) devient moins probable.'),
     h('div', { class: 'grille-champs' },
       h('label', { class: 'champ' }, h('span', {}, 'Temps maximum en semaine'),
         selecteur(TEMPS, reg.temps_max_semaine ?? '', (v) => enregistrer({ temps_max_semaine: v ? Number(v) : null }))),
@@ -271,7 +271,7 @@ export async function afficher(racine) {
   const fichiersCarte = carte('Fichiers de recettes',
     h('p', {}, 'Chaque recette est aussi un fichier JSON lisible dans ',
       h('code', {}, fichiers.dossier || 'data/recettes'),
-      '. Copiez un exemple pour en ajouter une ; le format est décrit dans LISEZMOI.md, dans ce dossier.'),
+      '. Copiez-en un pour en ajouter une ; le format est décrit dans LISEZMOI.md, dans ce dossier.'),
     zoneSynchro,
     h('div', {}, h('button', {
       type: 'button', class: 'btn',
@@ -328,24 +328,7 @@ export async function afficher(racine) {
       fichierImport,
       segments([{ valeur: 'ajouter', libelle: 'Ajouter ce qui manque' }, { valeur: 'remplacer', libelle: 'Tout remplacer' }],
         modeImport, (v) => { modeImport = v; }, 'Mode d’import'),
-      h('div', {}, h('button', { type: 'button', class: 'btn', onclick: importer }, icone('envoyer'), 'Importer'))),
-    meta.nb_exemples ? reglage('Recettes d’exemple', `${f.pluriel(meta.nb_exemples, 'recette')} d’exemple`,
-      h('div', {}, h('button', {
-        type: 'button', class: 'btn btn-danger',
-        onclick: async () => {
-          const ok = await confirmer('Les recettes d’exemple seront supprimées (leurs fichiers vont dans data/recettes/corbeille). Vos propres recettes ne bougent pas.',
-            { titre: 'Supprimer les exemples', ok: 'Supprimer les exemples', danger: true });
-          if (!ok) return;
-          try {
-            const { supprimees } = await api.post('/exemples/supprimer');
-            await chargerMeta(true);
-            toast(`${f.pluriel(supprimees, 'recette d’exemple supprimée', 'recettes d’exemple supprimées')}.`);
-            rafraichir();
-          } catch (e) {
-            erreur(e);
-          }
-        },
-      }, icone('poubelle'), 'Supprimer les recettes d’exemple'))) : null);
+      h('div', {}, h('button', { type: 'button', class: 'btn', onclick: importer }, icone('envoyer'), 'Importer'))));
 
   racine.append(
     h('header', { class: 'page-tete' }, h('div', {}, h('h1', {}, 'Réglages'), h('p', {}, `Popote ${meta.version}`))),

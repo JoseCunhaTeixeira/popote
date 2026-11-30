@@ -89,6 +89,8 @@ const ICONES = {
   calendrier: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   soleil: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
   lune: '<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>',
+  cadenas: '<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v1.5"/>',
+  'cadenas-ouvert': '<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 7.6-1.7"/><path d="M12 14.5v1.5"/>',
 };
 
 export function icone(nom, classe = '') {
@@ -198,9 +200,20 @@ export function menu(libelle, elements) {
     document.removeEventListener('click', dehors, true);
     document.removeEventListener('keydown', clavier);
   }
+  // Sous le bouton, aligné sur sa droite, mais toujours en entier dans l'écran
+  // (sur téléphone, le bouton peut se retrouver au bord gauche).
+  function placer() {
+    const marge = 8;
+    const ancre = enveloppe.getBoundingClientRect();
+    const largeur = liste.offsetWidth;
+    const ecran = document.documentElement.clientWidth;
+    const gauche = Math.max(marge, Math.min(ancre.right - largeur, ecran - marge - largeur));
+    liste.style.left = `${Math.round(gauche - ancre.left)}px`;
+  }
   bouton.addEventListener('click', () => {
     if (!liste.hidden) return fermer();
     liste.hidden = false;
+    placer();
     bouton.setAttribute('aria-expanded', 'true');
     document.addEventListener('click', dehors, true);
     document.addEventListener('keydown', clavier);

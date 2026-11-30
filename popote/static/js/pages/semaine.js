@@ -1,4 +1,5 @@
 // Page « Semaine » : un repas par jour, choisi à la main ou tiré au sort.
+// Une semaine verrouillée (courses faites) ne se modifie plus.
 
 import { api } from '../api.js';
 import {
@@ -7,14 +8,16 @@ import {
 } from '../etat.js';
 import * as f from '../format.js';
 import {
-  compteur, erreur, h, icone, menu, note, puces, retarder, segments, toast, vide,
+  compteur, confirmer, erreur, h, icone, menu, note, puces, retarder, segments, toast, vide,
 } from '../ui.js';
 import { badgesRecette, choisirRecette, LIBELLES_SAISON } from '../composants.js';
 
 const ANIMER = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/** Libellé complet sur grand écran, court sur téléphone. */
+const libelle = (long, court) => [h('span', { class: 'libelle-long' }, long), h('span', { class: 'libelle-court' }, court)];
+
 export async function afficher(racine, params) {
-  const meta = getMeta();
   const debut = semaineDepuisParams(params);
   const milieu = f.ajouterJours(debut, 3);
   const [initiale, saison, recettes] = await Promise.all([
@@ -29,10 +32,21 @@ export async function afficher(racine, params) {
   const produits = produitsChoisis();
   const nomsRecettes = recettes.map((r) => r.nom);
 
+  const fin = f.lireIso(donnees.fin);
+  const enCours = f.debutSemaine(f.aujourdhui(), getMeta().reglages.premier_jour);
+  const estEnCours = f.dateIso(debut) === f.dateIso(enCours);
+  const lien = (d) => `#/semaine?s=${f.dateIso(d)}`;
+
+  const nbRepas = h('p', {});
+  const outils = h('div', { class: 'semaine-outils' });
   const listeJours = h('ol', { class: 'jours', 'aria-label': 'Repas de la semaine' });
   const zoneAvertissements = h('div', { class: 'avertissements', 'aria-live': 'polite' });
   const zoneEquilibre = h('div', {});
   const resumePanneau = h('span', { class: 'resume-filtres' });
+  const aideJours = h('p', { class: 'aide aide-jours' },
+    'Choisissez un plat pour un jour : il est épinglé et le tirage complète les autres jours. ',
+    'Le dé d’un jour ne change que ce jour-là.');
+  let boutonVider = null;
 
   // --- Actions ---------------------------------------------------------------
 
@@ -89,56 +103,125 @@ export async function afficher(racine, params) {
     }
   }
 
-  async function nePlusProposer(jour) {
-    const recette = jour.recette;
+  async function vider() {
+    const avant = donnees.jours.filter((j) => j.actif && j.recette)
+      .map((j) => ({ date: j.date, recette_id: j.recette.id, fixe: j.fixe }));
+    if (!avant.length) return;
+    const n = avant.length;
+    const ok = await confirmer(
+      `${n === 1 ? 'La recette prévue' : `Les ${n} recettes prévues`} ${f.periode(debut, fin)} `
+      + `${n === 1 ? 'sera retirée' : 'seront retirées'}. Les jours sans repas et le nombre de personnes ne changent pas.`,
+      { titre: 'Vider la semaine', ok: 'Vider la semaine', danger: true });
+    if (!ok) return;
     try {
-      await api.put(`/recettes/${recette.id}/frequence`, { frequence: 'jamais' });
-      toast(`« ${recette.nom} » ne sera plus tirée au sort.`, {
-        action: {
-          libelle: 'Annuler',
-          faire: async () => {
-            await api.put(`/recettes/${recette.id}/frequence`, { frequence: recette.frequence });
-            toast(`« ${recette.nom} » peut de nouveau être tirée au sort.`);
-          },
-        },
-      });
-      await tirer('jour', jour.date);
+      donnees = await api.post('/planning/vider', { semaine: donnees.semaine });
+      avertissements = [];
+      rendreJours();
+      rendreAvertissements();
+      rendreEquilibre();
+      toast('Semaine vidée.', { action: { libelle: 'Annuler', faire: () => annuler(avant) } });
     } catch (e) {
       erreur(e);
     }
   }
 
+  async function verrouiller(verrouillee) {
+    try {
+      donnees = await api.post('/planning/verrou', { semaine: donnees.semaine, verrouillee });
+      avertissements = [];
+      rendreOutils();
+      rendreJours();
+      rendreAvertissements();
+      outils.querySelector(`[data-focus="${verrouillee ? 'deverrouiller' : 'verrouiller'}"]`)?.focus();
+      toast(verrouillee ? 'Semaine verrouillée : les repas et les quantités ne changent plus.' : 'Semaine déverrouillée.');
+    } catch (e) {
+      erreur(e);
+    }
+  }
+
+  // --- Barre d'outils ------------------------------------------------------------
+
+  function rendreOutils() {
+    if (donnees.verrouillee) {
+      boutonVider = null;
+      outils.replaceChildren(h('div', { class: 'verrou' },
+        icone('cadenas'),
+        h('p', { class: 'verrou-texte' },
+          h('strong', {}, 'Semaine verrouillée'),
+          h('span', {}, 'Les courses sont faites : plus de tirage ni de changement.')),
+        h('button', {
+          type: 'button', class: 'btn btn-petit', dataset: { focus: 'deverrouiller' },
+          onclick: () => verrouiller(false),
+        }, icone('cadenas-ouvert'), 'Déverrouiller')));
+      return;
+    }
+    boutonVider = h('button', {
+      type: 'button', class: 'btn btn-danger', title: 'Retirer toutes les recettes de la semaine', onclick: vider,
+    }, icone('poubelle'), libelle('Vider la semaine', 'Vider'));
+    outils.replaceChildren(
+      h('div', { class: 'actions-semaine' },
+        h('button', { type: 'button', class: 'btn btn-primaire', onclick: () => tirer('completer') },
+          icone('de'), libelle('Compléter au hasard', 'Compléter')),
+        h('button', {
+          type: 'button', class: 'btn', onclick: () => tirer('tout'),
+          title: 'Tire à nouveau tous les jours, sauf les recettes épinglées',
+        }, icone('relancer'), 'Tout relancer'),
+        h('button', {
+          type: 'button', class: 'btn', dataset: { focus: 'verrouiller' }, onclick: () => verrouiller(true),
+          title: 'Courses faites : plus de tirage ni de changement pour cette semaine',
+        }, icone('cadenas'), 'Verrouiller'),
+        boutonVider),
+      h('div', { class: 'personnes-defaut' },
+        h('span', {}, 'Personnes par défaut'),
+        compteur(donnees.personnes_defaut, {
+          min: 1, max: 30, libelle: 'Personnes par défaut', onChange: retarder(async (n) => {
+            try {
+              await api.put('/reglages', { personnes: n });
+              await chargerMeta(true);
+              donnees = await api.get(`/planning?semaine=${donnees.semaine}`);
+              rendreJours();
+            } catch (e) {
+              erreur(e);
+            }
+          }, 500),
+        })));
+  }
+
   // --- Jours -------------------------------------------------------------------
 
   function jourEl(jour) {
+    const verrouillee = donnees.verrouillee;
     const d = f.lireIso(jour.date);
     const estAujourdhui = jour.date === f.dateIso(f.aujourdhui());
     const r = jour.recette;
     const li = h('li', {
-      class: ['jour', !jour.actif && 'inactif', jour.actif && !r && 'vide', estAujourdhui && 'aujourdhui'],
+      class: ['jour', !jour.actif && 'inactif', jour.actif && !r && 'libre', estAujourdhui && 'aujourdhui'],
       dataset: { date: jour.date },
     });
     const marge = h('div', { class: 'jour-marge' },
-      h('span', { class: 'jour-nom' }, f.majuscule(f.nomJour(d))),
-      h('span', { class: 'jour-date' }, f.jourMois(d)),
-      estAujourdhui ? h('span', { class: 'visuellement-cache' }, "(aujourd'hui)") : null);
+      h('span', { class: 'jour-quand' },
+        h('span', { class: 'jour-nom' }, f.majuscule(f.nomJour(d))),
+        h('span', { class: 'jour-date' }, f.jourMois(d)),
+        estAujourdhui ? h('span', { class: 'visuellement-cache' }, "(aujourd'hui)") : null));
     const corps = h('div', { class: 'jour-corps' });
     li.append(marge, corps);
 
     if (!jour.actif) {
-      corps.append(
-        h('p', { class: 'jour-statut' }, 'Pas de repas prévu'),
-        h('div', { class: 'jour-actions' },
+      corps.append(h('p', { class: 'jour-statut' }, 'Pas de repas prévu'));
+      if (!verrouillee) {
+        corps.append(h('div', { class: 'jour-actions' },
           h('button', {
             type: 'button', class: 'btn btn-petit', dataset: { focus: `${jour.date}:actif` },
             onclick: () => modifierJour(jour.date, { actif: true }),
           }, icone('plus'), 'Prévoir un repas')));
+      }
       return li;
     }
 
     if (r) {
       corps.append(
-        h('a', { class: 'jour-recette', href: `#/recette/${r.id}` }, h('span', { class: 'nom-tire' }, r.nom)),
+        h('a', { class: 'jour-recette', href: `#/recette/${r.id}?personnes=${jour.personnes_effectives}` },
+          h('span', { class: 'nom-tire' }, r.nom)),
         h('div', { class: 'jour-infos' },
           r.temps_total ? h('span', {}, icone('horloge'), f.duree(r.temps_total)) : null,
           r.types.length ? h('span', {}, r.types.join(', ')) : null,
@@ -146,6 +229,13 @@ export async function afficher(racine, params) {
           badgesRecette(r)));
     } else {
       corps.append(h('p', { class: 'jour-statut' }, 'Rien de prévu'));
+    }
+
+    if (verrouillee) {
+      const n = jour.personnes_effectives;
+      marge.append(h('span', { class: 'personnes-lecture', title: f.pluriel(n, 'personne') },
+        icone('personne'), String(n), h('span', { class: 'visuellement-cache' }, n > 1 ? ' personnes' : ' personne')));
+      return li;
     }
 
     const personnes = compteur(jour.personnes_effectives, {
@@ -160,9 +250,7 @@ export async function afficher(racine, params) {
         type: 'button', class: 'btn btn-petit', dataset: { focus: `${jour.date}:tirer` },
         title: r ? 'Tirer une autre recette pour ce jour seulement' : 'Tirer une recette au sort pour ce jour',
         onclick: () => tirer('jour', jour.date),
-      }, icone('de'),
-      h('span', { class: 'libelle-long' }, r ? 'Autre recette' : 'Tirer au sort'),
-      h('span', { class: 'libelle-court' }, r ? 'Autre' : 'Tirer')),
+      }, icone('de'), libelle(r ? 'Autre recette' : 'Tirer au sort', r ? 'Autre' : 'Tirer')),
       h('button', {
         type: 'button', class: 'btn btn-petit', dataset: { focus: `${jour.date}:choisir` },
         'aria-label': `Choisir la recette du ${f.dateLongue(d)}`,
@@ -180,7 +268,6 @@ export async function afficher(racine, params) {
       }, icone('epingle')) : null,
       menu(`Autres actions pour le ${f.dateLongue(d)}`, [
         r && { libelle: 'Retirer la recette', icone: 'croix', action: () => modifierJour(jour.date, { recette_id: null }) },
-        r && { libelle: 'Ne plus proposer cette recette', icone: 'interdit', action: () => nePlusProposer(jour) },
         { libelle: 'Pas de repas ce jour-là', icone: 'calendrier', action: () => modifierJour(jour.date, { actif: false }) },
       ])));
     return li;
@@ -196,6 +283,14 @@ export async function afficher(racine, params) {
         if (cible) melanger(cible, 420 + i * 110);
       });
     }
+    majNbRepas();
+    if (boutonVider) boutonVider.disabled = !donnees.jours.some((j) => j.actif && j.recette);
+    aideJours.hidden = donnees.verrouillee;
+  }
+
+  function majNbRepas() {
+    const n = donnees.jours.filter((j) => j.actif).length;
+    nbRepas.textContent = `${f.pluriel(n, 'repas prévu', 'repas prévus')} sur 7`;
   }
 
   // Le seul moment animé : les noms défilent comme un tirage, puis se posent.
@@ -281,7 +376,7 @@ export async function afficher(racine, params) {
           filtres.saison || getMeta().reglages.saison,
           (valeur) => { filtres.saison = valeur; enregistrerFiltres(filtres); majResume(); },
           'Recettes de saison'),
-        h('p', { class: 'aide' }, 'Une recette est de saison quand tous ses fruits et légumes le sont.')),
+        h('p', { class: 'aide' }, 'Une recette est de saison quand tous ses fruits et légumes le sont. « De préférence » : une recette hors saison a quatre fois moins de chances.')),
       blocProduits,
       h('div', { class: 'bloc' },
         h('h2', {}, 'Équilibre de la semaine'),
@@ -301,66 +396,44 @@ export async function afficher(racine, params) {
 
   // --- Mise en page ----------------------------------------------------------------
 
-  const fin = f.lireIso(donnees.fin);
-  const premier = getMeta().reglages.premier_jour;
-  const cetteSemaine = f.debutSemaine(f.aujourdhui(), premier);
-  const lien = (d) => `#/semaine?s=${f.dateIso(d)}`;
-  const nbRepas = donnees.jours.filter((j) => j.actif).length;
+  // En haut, la semaine affichée (« Semaine prochaine », « 7 – 13 décembre ») ;
+  // « Aujourd’hui » ramène à la semaine en cours et garde sa place pour que
+  // les flèches ne bougent pas d’une semaine à l’autre.
+  const entete = h('header', { class: 'page-tete' },
+    h('div', {},
+      h('h1', { class: 'titre-semaine' },
+        h('span', { class: ['surtitre', estEnCours && 'surtitre-actuel'] }, f.semaineRelative(debut, enCours)),
+        h('span', { class: 'titre-dates' }, f.periodeCourte(debut, fin))),
+      nbRepas),
+    h('nav', { class: 'semaine-nav', 'aria-label': 'Changer de semaine' },
+      h('a', { class: 'btn-icone', href: lien(f.ajouterJours(debut, -7)), 'aria-label': 'Semaine précédente', title: 'Semaine précédente' }, icone('gauche')),
+      estEnCours
+        ? h('button', { type: 'button', class: 'btn btn-petit', disabled: true, title: 'Vous êtes sur la semaine en cours' }, 'Aujourd’hui')
+        : h('a', { class: 'btn btn-petit', href: lien(enCours), title: 'Revenir à la semaine en cours' }, 'Aujourd’hui'),
+      h('a', { class: 'btn-icone', href: lien(f.ajouterJours(debut, 7)), 'aria-label': 'Semaine suivante', title: 'Semaine suivante' }, icone('droite')),
+      h('a', { class: 'btn btn-discret btn-petit lien-historique', href: '#/historique' }, icone('historique'), 'Historique')));
+  majNbRepas();
 
   if (!recettes.length) {
-    racine.append(
-      h('header', { class: 'page-tete' }, h('h1', {}, `Semaine ${f.periode(debut, fin)}`)),
+    racine.append(entete,
       vide('Aucune recette pour l’instant',
         'Ajoutez des recettes dans l’application, ou des fichiers dans le dossier data/recettes, puis tirez la semaine au sort.',
         h('a', { class: 'btn btn-primaire', href: '#/recette/nouvelle' }, icone('plus'), 'Ajouter une recette')));
     return;
   }
 
-  racine.append(
-    h('header', { class: 'page-tete' },
-      h('div', {},
-        h('h1', {}, `Semaine ${f.periode(debut, fin)}`),
-        h('p', {}, `${f.pluriel(nbRepas, 'repas prévu', 'repas prévus')} sur 7`)),
-      h('nav', { class: 'semaine-nav', 'aria-label': 'Changer de semaine' },
-        h('a', { class: 'btn-icone', href: lien(f.ajouterJours(debut, -7)), 'aria-label': 'Semaine précédente', title: 'Semaine précédente' }, icone('gauche')),
-        f.dateIso(debut) !== f.dateIso(cetteSemaine)
-          ? h('a', { class: 'btn btn-petit', href: lien(cetteSemaine) }, 'Cette semaine') : null,
-        h('a', { class: 'btn-icone', href: lien(f.ajouterJours(debut, 7)), 'aria-label': 'Semaine suivante', title: 'Semaine suivante' }, icone('droite')),
-        h('a', { class: 'btn btn-discret btn-petit', href: '#/historique' }, icone('historique'), 'Historique'))));
-
   panneauEl = panneau();
-  racine.append(h('div', { class: 'planificateur' },
+  racine.append(entete, h('div', { class: 'planificateur' },
     h('section', { 'aria-label': 'Jours de la semaine' },
-      h('div', { class: 'semaine-outils' },
-        h('div', { class: 'barre-actions' },
-          h('button', { type: 'button', class: 'btn btn-primaire', onclick: () => tirer('completer') }, icone('de'), 'Compléter au hasard'),
-          h('button', {
-            type: 'button', class: 'btn', onclick: () => tirer('tout'),
-            title: 'Tire à nouveau tous les jours, sauf les recettes épinglées',
-          }, icone('relancer'), 'Tout relancer')),
-        h('div', { class: 'personnes-defaut' },
-          h('span', {}, 'Personnes par défaut'),
-          compteur(donnees.personnes_defaut, {
-            min: 1, max: 30, libelle: 'Personnes par défaut', onChange: retarder(async (n) => {
-              try {
-                await api.put('/reglages', { personnes: n });
-                await chargerMeta(true);
-                donnees = await api.get(`/planning?semaine=${donnees.semaine}`);
-                rendreJours();
-              } catch (e) {
-                erreur(e);
-              }
-            }, 500),
-          }))),
+      outils,
       zoneAvertissements,
       listeJours,
-      h('p', { class: 'aide aide-jours' },
-        'Choisissez un plat pour un jour : il est épinglé et le tirage complète les autres jours. ',
-        'Le dé d’un jour ne change que ce jour-là.'),
+      aideJours,
       h('div', { class: 'pied-semaine' },
         h('a', { class: 'btn btn-primaire', href: `#/courses?s=${donnees.semaine}` }, icone('panier'), 'Voir la liste de courses'))),
     panneauEl));
 
+  rendreOutils();
   rendreJours();
   rendreEquilibre();
   majResume();
