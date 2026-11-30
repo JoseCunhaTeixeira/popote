@@ -124,10 +124,10 @@ export function toast(message, { type = 'info', action = null, duree } = {}) {
   }
   el.addEventListener('click', (e) => { if (!e.target.closest('button')) fermer(); });
   zone.append(el);
-  const lecture = 1500 + 40 * String(message).length;
-  setTimeout(fermer, duree ?? (action ? borner(lecture + 2000, 4000, 6000)
-    : type === 'erreur' ? borner(lecture + 1000, 3500, 6000)
-      : borner(lecture, 2000, 5000)));
+  const lecture = 1000 + 30 * String(message).length;
+  setTimeout(fermer, duree ?? (action ? borner(lecture + 1000, 3000, 4000)
+    : type === 'erreur' ? borner(lecture + 500, 2500, 4500)
+      : borner(lecture, 1500, 3000)));
 }
 
 export const erreur = (e) => toast(e?.message || String(e), { type: 'erreur' });

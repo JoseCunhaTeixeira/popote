@@ -139,7 +139,7 @@ export async function afficher(racine, params) {
       rendreJours();
       rendreAvertissements();
       outils.querySelector(`[data-focus="${verrouillee ? 'deverrouiller' : 'verrouiller'}"]`)?.focus();
-      toast(verrouillee ? 'Semaine verrouillée : les repas et les quantités ne changent plus.' : 'Semaine déverrouillée.');
+      toast(verrouillee ? 'Semaine verrouillée.' : 'Semaine déverrouillée.');
     } catch (e) {
       erreur(e);
     }
