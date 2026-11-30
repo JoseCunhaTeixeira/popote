@@ -37,6 +37,8 @@ export async function afficher(racine, params) {
   const fin = f.ajouterJours(debut, 6);
   const zone = h('div', {});
   let details = stock.lire('courses.details', window.matchMedia('(min-width: 700px)').matches);
+  // Le placard est ouvert par défaut ; s'il est replié, il le reste (sur cet appareil).
+  let placardOuvert = stock.lire('courses.placard', true);
   zone.classList.toggle('sans-details', !details);
   const resume = h('div', { class: 'courses-resume', 'aria-live': 'polite' });
 
@@ -228,10 +230,14 @@ export async function afficher(racine, params) {
     } else {
       if (liste.rayons.length) contenu.push(listeRayons(liste.rayons));
       if (liste.placard.length) {
-        contenu.push(h('details', { class: 'placard' },
+        const placard = h('details', {
+          class: 'placard', open: placardOuvert,
+          ontoggle: () => { placardOuvert = placard.open; stock.ecrire('courses.placard', placardOuvert); },
+        },
           h('summary', {}, `Placard : ${f.pluriel(liste.placard.length, 'produit')} normalement déjà à la maison`),
           h('p', { class: 'aide' }, 'Vérifiez qu’il en reste. Choisissez ce qui va au placard dans Réglages → Ingrédients.'),
-          h('ul', { class: 'articles' }, liste.placard.map(articleEl))));
+          h('ul', { class: 'articles' }, liste.placard.map(articleEl)));
+        contenu.push(placard);
       }
       if (liste.repas.length) {
         contenu.push(h('section', { class: 'section' },

@@ -104,7 +104,7 @@ export function icone(nom, classe = '') {
 
 // --- Notifications ---------------------------------------------------------
 
-const borner = (n, min, max) => Math.min(max, Math.max(min, n));
+const DUREE_TOAST = 1000;
 
 function fermerToast(el) {
   el.classList.add('sortie');
@@ -112,8 +112,8 @@ function fermerToast(el) {
 }
 
 /** toast('Enregistré') ; toast('Oups', { type: 'erreur' }) ; toast('Relancé', { action: { libelle: 'Annuler', faire } })
- *  Un seul à la fois ; il reste le temps de le lire (un peu plus avec un bouton), et se ferme d'une touche. */
-export function toast(message, { type = 'info', action = null, duree } = {}) {
+ *  Un seul à la fois, une seconde, et il se ferme d'une touche. */
+export function toast(message, { type = 'info', action = null } = {}) {
   const zone = document.getElementById('toasts');
   for (const ancien of zone.querySelectorAll('.toast:not(.sortie)')) fermerToast(ancien);
   const el = h('div', { class: ['toast', `toast-${type}`], role: type === 'erreur' ? 'alert' : 'status' },
@@ -124,10 +124,7 @@ export function toast(message, { type = 'info', action = null, duree } = {}) {
   }
   el.addEventListener('click', (e) => { if (!e.target.closest('button')) fermer(); });
   zone.append(el);
-  const lecture = 1000 + 30 * String(message).length;
-  setTimeout(fermer, duree ?? (action ? borner(lecture + 1000, 3000, 4000)
-    : type === 'erreur' ? borner(lecture + 500, 2500, 4500)
-      : borner(lecture, 1500, 3000)));
+  setTimeout(fermer, DUREE_TOAST);
 }
 
 export const erreur = (e) => toast(e?.message || String(e), { type: 'erreur' });
