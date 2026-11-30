@@ -224,10 +224,13 @@ export async function afficher(racine, params) {
       return li;
     }
 
+    const lienRecette = r
+      ? h('a', { class: 'jour-recette', href: `#/recette/${r.id}?personnes=${jour.personnes_effectives}` },
+        h('span', { class: 'nom-tire' }, r.nom))
+      : null;
     if (r) {
       corps.append(
-        h('a', { class: 'jour-recette', href: `#/recette/${r.id}?personnes=${jour.personnes_effectives}` },
-          h('span', { class: 'nom-tire' }, r.nom)),
+        lienRecette,
         h('div', { class: 'jour-infos' },
           r.temps_total ? h('span', {}, icone('horloge'), f.duree(r.temps_total)) : null,
           r.types.length ? h('span', {}, r.types.join(', ')) : null,
@@ -244,9 +247,16 @@ export async function afficher(racine, params) {
       return li;
     }
 
+    const enregistrerPersonnes = retarder(
+      (n) => modifierJour(jour.date, { personnes: n === donnees.personnes_defaut ? null : n }, { rendre: false }), 450);
     const personnes = compteur(jour.personnes_effectives, {
       min: 1, max: 30, libelle: `Personnes pour le repas du ${f.dateLongue(d)}`, icone: 'personne',
-      onChange: retarder((n) => modifierJour(jour.date, { personnes: n === donnees.personnes_defaut ? null : n }, { rendre: false }), 450),
+      onChange: (n) => {
+        // Tout de suite, sans attendre l'enregistrement : la recette s'ouvre pour ce nombre.
+        if (lienRecette) lienRecette.href = `#/recette/${r.id}?personnes=${n}`;
+        personnes.classList.toggle('compteur-perso', n !== donnees.personnes_defaut);
+        enregistrerPersonnes(n);
+      },
     });
     if (jour.personnes !== null) personnes.classList.add('compteur-perso');
     marge.append(personnes);

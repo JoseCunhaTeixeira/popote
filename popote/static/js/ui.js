@@ -104,20 +104,30 @@ export function icone(nom, classe = '') {
 
 // --- Notifications ---------------------------------------------------------
 
-/** toast('Enregistré') ; toast('Oups', { type: 'erreur' }) ; toast('Relancé', { action: { libelle: 'Annuler', faire } }) */
+const borner = (n, min, max) => Math.min(max, Math.max(min, n));
+
+function fermerToast(el) {
+  el.classList.add('sortie');
+  setTimeout(() => el.remove(), 260);
+}
+
+/** toast('Enregistré') ; toast('Oups', { type: 'erreur' }) ; toast('Relancé', { action: { libelle: 'Annuler', faire } })
+ *  Un seul à la fois ; il reste le temps de le lire (un peu plus avec un bouton), et se ferme d'une touche. */
 export function toast(message, { type = 'info', action = null, duree } = {}) {
   const zone = document.getElementById('toasts');
+  for (const ancien of zone.querySelectorAll('.toast:not(.sortie)')) fermerToast(ancien);
   const el = h('div', { class: ['toast', `toast-${type}`], role: type === 'erreur' ? 'alert' : 'status' },
     h('span', {}, message));
-  const fermer = () => {
-    el.classList.add('sortie');
-    setTimeout(() => el.remove(), 260);
-  };
+  const fermer = () => fermerToast(el);
   if (action) {
     el.append(h('button', { type: 'button', onclick: () => { fermer(); action.faire(); } }, action.libelle));
   }
+  el.addEventListener('click', (e) => { if (!e.target.closest('button')) fermer(); });
   zone.append(el);
-  setTimeout(fermer, duree ?? (action ? 8000 : type === 'erreur' ? 6500 : 3200));
+  const lecture = 1500 + 40 * String(message).length;
+  setTimeout(fermer, duree ?? (action ? borner(lecture + 2000, 4000, 6000)
+    : type === 'erreur' ? borner(lecture + 1000, 3500, 6000)
+      : borner(lecture, 2000, 5000)));
 }
 
 export const erreur = (e) => toast(e?.message || String(e), { type: 'erreur' });

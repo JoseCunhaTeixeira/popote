@@ -4,8 +4,37 @@
 import { api } from '../api.js';
 import { getMeta, premierJour } from '../etat.js';
 import * as f from '../format.js';
+import { adressePrecedente, revenir } from '../nav.js';
 import { compteur, confirmer, dialogue, erreur, h, icone, menu, segments, toast } from '../ui.js';
 import { badgesRecette, calendrierMois, plageMois } from '../composants.js';
+
+// Pages d'où l'on ouvre une recette : le lien « ← » y ramène.
+const ORIGINES = [
+  [/^#\/semaine(\?|$)/, 'Semaine'],
+  [/^#\/courses(\?|$)/, 'Courses'],
+  [/^#\/historique(\?|$)/, 'Historique'],
+  [/^#\/recettes(\?|$)/, 'Recettes'],
+];
+
+/** D'où l'on vient : la semaine, les courses, l'historique ou la liste des recettes (avec ses
+ *  filtres), même après un passage par « Modifier » ; la liste des recettes à défaut. */
+function retour(id) {
+  const precedente = adressePrecedente();
+  const origine = ORIGINES.find(([motif]) => motif.test(precedente));
+  if (origine) {
+    sessionStorage.setItem('popote.retour', JSON.stringify({ recette: id, adresse: precedente, libelle: origine[1] }));
+    return { adresse: precedente, libelle: origine[1], arriere: true };
+  }
+  if (precedente.startsWith(`#/recette/${id}/`)) {
+    try {
+      const memo = JSON.parse(sessionStorage.getItem('popote.retour'));
+      if (memo?.recette === id) return { adresse: memo.adresse, libelle: memo.libelle, arriere: false };
+    } catch {
+      /* rien de mémorisé */
+    }
+  }
+  return { adresse: '#/recettes', libelle: 'Recettes', arriere: false };
+}
 
 export async function afficher(racine, params, id) {
   const r = await api.get(`/recettes/${id}`);
@@ -122,8 +151,13 @@ export async function afficher(racine, params, id) {
   const passees = r.historique.filter((d) => d <= f.dateIso(f.aujourdhui()));
   const futures = r.historique.filter((d) => d > f.dateIso(f.aujourdhui())).reverse();
 
+  const origine = retour(id);
   racine.append(
-    h('p', { class: 'fil' }, h('a', { href: '#/recettes' }, icone('gauche'), 'Recettes')),
+    h('p', { class: 'fil' }, h('a', {
+      href: origine.adresse,
+      // Juste après la page d'origine : un vrai retour en arrière, à la même hauteur.
+      onclick: origine.arriere ? (e) => { e.preventDefault(); revenir(); } : null,
+    }, icone('gauche'), origine.libelle)),
     h('div', { class: 'fiche' },
       h('header', { class: 'fiche-tete' },
         h('h1', {}, r.nom),

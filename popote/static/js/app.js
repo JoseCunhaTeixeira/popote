@@ -1,7 +1,7 @@
 // Démarrage et navigation (adresses du type #/recettes?q=tomate).
 
 import { chargerMeta } from './etat.js';
-import { definirRouteur, lireAdresse } from './nav.js';
+import { definirRouteur, lireAdresse, memoriserPrecedente, positionARestaurer } from './nav.js';
 import { h, icone } from './ui.js';
 import * as courses from './pages/courses.js';
 import * as edition from './pages/edition.js';
@@ -53,10 +53,10 @@ async function router() {
     await route.page(contenu, params, chemin.match(route.motif));
     if (numero !== generation) return;
     racine.replaceChildren(contenu);
-    if (chemin !== cheminPrecedent) {
-      window.scrollTo(0, 0);
-      racine.focus({ preventScroll: true });
-    }
+    const position = positionARestaurer(location.hash);
+    if (chemin !== cheminPrecedent) racine.focus({ preventScroll: true });
+    if (position !== undefined) window.scrollTo(0, position);
+    else if (chemin !== cheminPrecedent) window.scrollTo(0, 0);
     cheminPrecedent = chemin;
   } catch (e) {
     if (numero !== generation) return;
@@ -88,5 +88,9 @@ function boutonTheme() {
 
 boutonTheme();
 definirRouteur(router);
-window.addEventListener('hashchange', router);
+window.addEventListener('hashchange', (e) => {
+  // La page quittée est encore affichée : on garde son adresse et sa hauteur.
+  memoriserPrecedente(new URL(e.oldURL).hash, window.scrollY);
+  router();
+});
 router();

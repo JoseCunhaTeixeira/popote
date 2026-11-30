@@ -294,7 +294,7 @@ async function enregistrerRetourAuchan(code, semaine) {
     const morceaux = [`${f.pluriel(ajoutes, 'article ajouté', 'articles ajoutés')} au panier Auchan`];
     if (bilan.introuvable) morceaux.push(`${f.pluriel(bilan.introuvable, 'introuvable', 'introuvables')}`);
     if (bilan.erreur) morceaux.push(`${f.pluriel(bilan.erreur, 'à vérifier', 'à vérifier')}`);
-    toast(`${morceaux.join(', ')}.`, { duree: 7000 });
+    toast(`${morceaux.join(', ')}.`);
   } catch (e) {
     erreur(e);
   }
