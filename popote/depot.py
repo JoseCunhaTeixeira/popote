@@ -971,6 +971,29 @@ def modifier_jour(conn, jour, modifs, reg=None):
     )
 
 
+def echanger_jours(conn, jour, avec):
+    """Échange les plats de deux jours de la même semaine : c'est ainsi qu'un plat
+    change de jour. Le plat et son épingle passent à l'autre jour ; le nombre de
+    personnes reste attaché au jour. Vers un jour sans plat, le plat s'y déplace
+    et laisse son ancien jour vide."""
+    reg = reglages(conn)
+    jour, avec = lire_date(jour), lire_date(avec)
+    debut = debut_semaine(jour, reg["premier_jour"])
+    if debut_semaine(avec, reg["premier_jour"]) != debut:
+        raise ErreurDonnees("Les deux jours doivent être dans la même semaine.")
+    _verifier_ouverte(conn, debut, reg)
+    jours = {j["date"]: j for j in semaine(conn, debut, reg)}
+    if not (jours[jour]["actif"] and jours[avec]["actif"]):
+        raise ErreurDonnees("Aucun repas n'est prévu ce jour-là.")
+    for source, cible in ((jour, avec), (avec, jour)):
+        plat = jours[source]["recette"]
+        modifier_jour(
+            conn, cible.isoformat(),
+            {"recette_id": plat["id"], "fixe": jours[source]["fixe"]} if plat else {"recette_id": None}, reg,
+        )
+    return semaine_json(conn, semaine(conn, debut, reg), reg)
+
+
 def ecarts_recents(conn, debut, nb_semaines):
     """{recette_id: jours} entre la semaine et le repas le plus proche, avant ou après,
     dans la limite de `nb_semaines`. Sert à éviter de reproposer un plat récent."""

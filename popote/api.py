@@ -195,6 +195,12 @@ def modifier_jour(req, conn, jour):
     return depot.semaine_json(conn, depot.semaine(conn, _jour(jour), reg), reg)
 
 
+@route("POST", "/api/planning/echanger")
+def echanger_jours(req, conn):
+    corps = req.objet()
+    return depot.echanger_jours(conn, corps.get("jour"), corps.get("avec"))
+
+
 @route("POST", "/api/planning/tirage")
 def tirage(req, conn):
     corps = req.objet()

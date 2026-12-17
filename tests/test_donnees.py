@@ -130,6 +130,7 @@ class TestPlanningEtCourses(Base):
             lambda: depot.tirer_semaine(self.conn, lundi),
             lambda: depot.vider_semaine(self.conn, lundi),
             lambda: depot.copier_semaine(self.conn, "2026-11-23", "2026-11-30"),
+            lambda: depot.echanger_jours(self.conn, "2026-12-01", "2026-12-02"),
         ):
             with self.assertRaises(depot.ErreurDonnees) as contexte:
                 action()
@@ -148,6 +149,37 @@ class TestPlanningEtCourses(Base):
         self.assertEqual(etat["jours"][3]["personnes"], 6)  # le nombre de personnes reste
         self.assertFalse(etat["jours"][5]["actif"])         # les jours sans repas aussi
         self.assertEqual(depot.historique(self.conn)["semaines"], [])
+
+    def test_echanger_deux_jours(self):
+        # Le plat et son épingle changent de jour ; le nombre de personnes reste au jour.
+        veloute = self.id_recette("Velouté de poireaux")
+        omelette = depot.enregistrer_recette(self.conn, {"nom": "Omelette", "ingredients": [{"nom": "Œuf", "quantite": 3}]})
+        depot.modifier_jour(self.conn, "2026-12-01", {"recette_id": veloute, "fixe": True, "personnes": 6})
+        depot.modifier_jour(self.conn, "2026-12-02", {"recette_id": omelette})
+        etat = depot.echanger_jours(self.conn, "2026-12-01", "2026-12-02")
+        mardi, mercredi = etat["jours"][1], etat["jours"][2]
+        self.assertEqual((mardi["recette"]["id"], mardi["fixe"], mardi["personnes"]), (omelette, False, 6))
+        self.assertEqual((mercredi["recette"]["id"], mercredi["fixe"], mercredi["personnes"]), (veloute, True, None))
+
+    def test_deplacer_un_plat_vers_un_jour_vide(self):
+        veloute = self.id_recette("Velouté de poireaux")
+        depot.modifier_jour(self.conn, "2026-12-01", {"recette_id": veloute, "fixe": True})
+        etat = depot.echanger_jours(self.conn, "2026-12-01", "2026-12-03")
+        self.assertIsNone(etat["jours"][1]["recette"])
+        self.assertEqual((etat["jours"][3]["recette"]["id"], etat["jours"][3]["fixe"]), (veloute, True))
+        # L'historique ne garde pas le plat à son ancien jour.
+        repas = depot.historique(self.conn)["semaines"][0]["repas"]
+        self.assertEqual([r["date"] for r in repas], ["2026-12-03"])
+
+    def test_echange_refuse(self):
+        veloute = self.id_recette("Velouté de poireaux")
+        depot.modifier_jour(self.conn, "2026-12-01", {"recette_id": veloute})
+        depot.modifier_jour(self.conn, "2026-12-02", {"actif": False})
+        # Pas de repas d'un côté ou de l'autre ; un jour de la semaine d'après.
+        for jour, avec in (("2026-12-01", "2026-12-02"), ("2026-12-02", "2026-12-01"), ("2026-12-01", "2026-12-08")):
+            with self.assertRaises(depot.ErreurDonnees):
+                depot.echanger_jours(self.conn, jour, avec)
+        self.assertEqual(depot.semaine(self.conn, dt.date(2026, 12, 1))[1]["recette"]["id"], veloute)
 
     def test_frise(self):
         rid = self.id_recette("Velouté de poireaux")
@@ -248,6 +280,10 @@ class TestServeur(Base):
         self.assertTrue(all(j["recette"] is None for j in videe["jours"]))
         statut, _ = self.appel("POST", "/api/planning/vider", {})
         self.assertEqual(statut, 400)
+        self.appel("PUT", "/api/planning/2026-11-30", {"recette_id": cree["id"]})
+        statut, echange = self.appel("POST", "/api/planning/echanger", {"jour": "2026-11-30", "avec": "2026-12-01"})
+        self.assertEqual(statut, 200)
+        self.assertEqual([j["recette"] and j["recette"]["id"] for j in echange["jours"][:2]], [None, cree["id"]])
         statut, frise = self.appel("GET", "/api/planning/frise?debut=2026-11-30&semaines=2")
         self.assertEqual((statut, [s["semaine"] for s in frise]), (200, ["2026-11-30", "2026-12-07"]))
 

@@ -688,6 +688,13 @@ textarea.saisie { min-height: 120px; line-height: 1.6; resize: vertical; }
 .jour-infos { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: var(--t-s); color: var(--texte-2); }
 .jour-infos > span { display: inline-flex; align-items: center; gap: 4px; }
 .jour-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 2px; }
+/* Un plat qui peut changer de jour : ses deux flèches, empilées à droite du plat. */
+.jour-corps.deplacable { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; }
+.jour-corps.deplacable > * { grid-column: 1; }
+.jour-corps.deplacable > .jour-deplacer { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+.jour-deplacer { display: grid; background: var(--surface-2); border-radius: var(--r-controle); }
+.jour-deplacer .btn-icone { width: 34px; height: 34px; }
+.jour-deplacer .btn-icone:hover:not(:disabled) { color: var(--accent-fort); background: transparent; }
 .libelle-court { display: none; }
 .nom-tire { display: inline-block; }
 .nom-tire.melange { color: var(--texte-3); }

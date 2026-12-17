@@ -51,7 +51,7 @@ export async function afficher(racine, params) {
   const resumePanneau = h('span', { class: 'resume-filtres' });
   const aideJours = h('p', { class: 'aide aide-jours' },
     'Choisissez un plat pour un jour : il est épinglé et le tirage complète les autres jours. ',
-    'Le dé d’un jour ne change que ce jour-là.');
+    'Le dé d’un jour ne change que ce jour-là. Les flèches font passer un plat au jour d’avant ou d’après.');
   let boutonVider = null;
 
   // --- Actions ---------------------------------------------------------------
@@ -66,6 +66,26 @@ export async function afficher(racine, params) {
       erreur(e);
       return false;
     }
+  }
+
+  // Le plat de `jour` passe à `cible` (et celui de `cible`, s'il y en a un, prend sa place).
+  let deplacement = false;
+  async function deplacer(jour, cible, sens) {
+    if (deplacement) return; // un double clic ne remet pas le plat où il était
+    deplacement = true;
+    try {
+      donnees = await api.post('/planning/echanger', { jour: jour.date, avec: cible.date });
+    } catch (e) {
+      erreur(e);
+      return;
+    } finally {
+      deplacement = false;
+    }
+    rendreJours();
+    // Le focus suit le plat : appuyer encore le déplace d'un jour de plus dans le même sens.
+    const meme = listeJours.querySelector(`[data-focus="${cible.date}:${sens}"]`);
+    const autre = listeJours.querySelector(`[data-focus="${cible.date}:${sens === 'haut' ? 'bas' : 'haut'}"]`);
+    (meme && !meme.disabled ? meme : autre)?.focus();
   }
 
   async function tirer(mode, jour = null) {
@@ -286,7 +306,32 @@ export async function afficher(racine, params) {
         r && { libelle: 'Retirer la recette', icone: 'croix', action: () => modifierJour(jour.date, { recette_id: null }) },
         { libelle: 'Pas de repas ce jour-là', icone: 'calendrier', action: () => modifierJour(jour.date, { actif: false }) },
       ])));
+    const [avant, apres] = voisins(jour);
+    if (r && (avant || apres)) {
+      corps.classList.add('deplacable');
+      corps.append(fleches(jour, avant, apres));
+    }
     return li;
+  }
+
+  // Jours de repas juste avant et juste après `jour` dans la semaine (les jours sans repas sont sautés).
+  function voisins(jour) {
+    const actifs = donnees.jours.filter((j) => j.actif);
+    const i = actifs.indexOf(jour);
+    return [actifs[i - 1] ?? null, actifs[i + 1] ?? null];
+  }
+
+  function fleches(jour, avant, apres) {
+    const fleche = (sens, cible, sansCible) => {
+      const texte = cible ? `Déplacer au ${f.dateLongue(f.lireIso(cible.date))}` : sansCible;
+      return h('button', {
+        type: 'button', class: 'btn-icone', disabled: !cible, dataset: { focus: `${jour.date}:${sens}` },
+        'aria-label': texte, title: texte, onclick: () => deplacer(jour, cible, sens),
+      }, icone(sens));
+    };
+    return h('div', { class: 'jour-deplacer', role: 'group', 'aria-label': 'Changer de jour' },
+      fleche('haut', avant, 'Déplacer plus tôt'),
+      fleche('bas', apres, 'Déplacer plus tard'));
   }
 
   function rendreJours(animes = []) {
