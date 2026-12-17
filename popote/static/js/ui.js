@@ -309,12 +309,24 @@ export function selecteur(options, valeur, onChange, attributs = {}) {
   return select;
 }
 
+/** Appelle `fonction` `delai` ms après le dernier appel ; `.maintenant()` fait tout
+ * de suite l'appel en attente, s'il y en a un, et renvoie son résultat. */
 export function retarder(fonction, delai = 400) {
   let minuterie;
-  return (...args) => {
+  let enAttente = null;
+  const retardee = (...args) => {
     clearTimeout(minuterie);
-    minuterie = setTimeout(() => fonction(...args), delai);
+    enAttente = args;
+    minuterie = setTimeout(retardee.maintenant, delai);
   };
+  retardee.maintenant = () => {
+    clearTimeout(minuterie);
+    if (!enAttente) return undefined;
+    const args = enAttente;
+    enAttente = null;
+    return fonction(...args);
+  };
+  return retardee;
 }
 
 export function vide(titre, texte, ...actions) {

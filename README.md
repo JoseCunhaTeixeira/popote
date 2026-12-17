@@ -8,8 +8,8 @@ Recettes, menu de la semaine et liste de courses, pour la maison.
   semaine, la viande avec modération…). Un plat choisi à la main est épinglé :
   le tirage complète le reste. Les courses faites, **Verrouiller** fige la
   semaine (plus de tirage ni de changement) ; **Vider la semaine** repart de zéro.
-  Les flèches d'un plat le font passer au jour d'avant ou d'après (en échangeant
-  avec le plat de ce jour) ; le nombre de personnes reste celui du jour.
+  Les flèches d'un plat le font passer au jour d'avant ou d'après, avec son
+  nombre de personnes et son épingle (les deux jours échangent leur contenu).
   En haut, la frise des semaines : touchez une semaine pour l'ouvrir, faites-la
   glisser, ou avancez et reculez d'une semaine avec les flèches ; la barre de
   chaque semaine montre les repas déjà choisis, et un cadenas les semaines verrouillées.

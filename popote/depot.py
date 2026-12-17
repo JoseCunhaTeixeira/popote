@@ -972,10 +972,10 @@ def modifier_jour(conn, jour, modifs, reg=None):
 
 
 def echanger_jours(conn, jour, avec):
-    """Échange les plats de deux jours de la même semaine : c'est ainsi qu'un plat
-    change de jour. Le plat et son épingle passent à l'autre jour ; le nombre de
-    personnes reste attaché au jour. Vers un jour sans plat, le plat s'y déplace
-    et laisse son ancien jour vide."""
+    """Échange le contenu de deux jours de la même semaine : c'est ainsi qu'un plat
+    change de jour. Le plat, son épingle et le nombre de personnes passent à l'autre
+    jour ; seule la date reste. Vers un jour sans plat, le plat s'y déplace et son
+    ancien jour devient vide (avec le nombre de personnes du jour vide)."""
     reg = reglages(conn)
     jour, avec = lire_date(jour), lire_date(avec)
     debut = debut_semaine(jour, reg["premier_jour"])
@@ -987,10 +987,8 @@ def echanger_jours(conn, jour, avec):
         raise ErreurDonnees("Aucun repas n'est prévu ce jour-là.")
     for source, cible in ((jour, avec), (avec, jour)):
         plat = jours[source]["recette"]
-        modifier_jour(
-            conn, cible.isoformat(),
-            {"recette_id": plat["id"], "fixe": jours[source]["fixe"]} if plat else {"recette_id": None}, reg,
-        )
+        contenu = {"recette_id": plat["id"], "fixe": jours[source]["fixe"]} if plat else {"recette_id": None}
+        modifier_jour(conn, cible.isoformat(), {**contenu, "personnes": jours[source]["personnes"]}, reg)
     return semaine_json(conn, semaine(conn, debut, reg), reg)
 
 

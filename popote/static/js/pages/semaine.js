@@ -51,7 +51,7 @@ export async function afficher(racine, params) {
   const resumePanneau = h('span', { class: 'resume-filtres' });
   const aideJours = h('p', { class: 'aide aide-jours' },
     'Choisissez un plat pour un jour : il est épinglé et le tirage complète les autres jours. ',
-    'Le dé d’un jour ne change que ce jour-là. Les flèches font passer un plat au jour d’avant ou d’après.');
+    'Le dé d’un jour ne change que ce jour-là. Les flèches font passer un plat, avec son nombre de personnes, au jour d’avant ou d’après.');
   let boutonVider = null;
 
   // --- Actions ---------------------------------------------------------------
@@ -68,12 +68,25 @@ export async function afficher(racine, params) {
     }
   }
 
-  // Le plat de `jour` passe à `cible` (et celui de `cible`, s'il y en a un, prend sa place).
+  // Nombre de personnes d'un jour, enregistré un peu après le dernier clic : un
+  // enregistreur par jour, gardé d'un affichage à l'autre pour que `deplacer` le trouve.
+  const enregistreurs = new Map();
+  function enregistreurPersonnes(date) {
+    if (!enregistreurs.has(date)) {
+      enregistreurs.set(date, retarder(
+        (n) => modifierJour(date, { personnes: n === donnees.personnes_defaut ? null : n }, { rendre: false }), 450));
+    }
+    return enregistreurs.get(date);
+  }
+
+  // Tout le contenu de `jour` (plat, épingle, personnes) passe à `cible`, qui prend sa place.
   let deplacement = false;
   async function deplacer(jour, cible, sens) {
     if (deplacement) return; // un double clic ne remet pas le plat où il était
     deplacement = true;
     try {
+      // Un nombre de personnes pas encore enregistré part avec son plat, pas après lui.
+      await Promise.all([jour.date, cible.date].map((date) => enregistreurs.get(date)?.maintenant()));
       donnees = await api.post('/planning/echanger', { jour: jour.date, avec: cible.date });
     } catch (e) {
       erreur(e);
@@ -267,8 +280,7 @@ export async function afficher(racine, params) {
       return li;
     }
 
-    const enregistrerPersonnes = retarder(
-      (n) => modifierJour(jour.date, { personnes: n === donnees.personnes_defaut ? null : n }, { rendre: false }), 450);
+    const enregistrerPersonnes = enregistreurPersonnes(jour.date);
     const personnes = compteur(jour.personnes_effectives, {
       min: 1, max: 30, libelle: `Personnes pour le repas du ${f.dateLongue(d)}`, icone: 'personne',
       onChange: (n) => {

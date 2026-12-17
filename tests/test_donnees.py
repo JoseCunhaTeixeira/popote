@@ -151,25 +151,28 @@ class TestPlanningEtCourses(Base):
         self.assertEqual(depot.historique(self.conn)["semaines"], [])
 
     def test_echanger_deux_jours(self):
-        # Le plat et son épingle changent de jour ; le nombre de personnes reste au jour.
+        # Tout le contenu du jour change de jour : le plat, son épingle et le nombre de personnes.
         veloute = self.id_recette("Velouté de poireaux")
         omelette = depot.enregistrer_recette(self.conn, {"nom": "Omelette", "ingredients": [{"nom": "Œuf", "quantite": 3}]})
         depot.modifier_jour(self.conn, "2026-12-01", {"recette_id": veloute, "fixe": True, "personnes": 6})
         depot.modifier_jour(self.conn, "2026-12-02", {"recette_id": omelette})
         etat = depot.echanger_jours(self.conn, "2026-12-01", "2026-12-02")
         mardi, mercredi = etat["jours"][1], etat["jours"][2]
-        self.assertEqual((mardi["recette"]["id"], mardi["fixe"], mardi["personnes"]), (omelette, False, 6))
-        self.assertEqual((mercredi["recette"]["id"], mercredi["fixe"], mercredi["personnes"]), (veloute, True, None))
+        self.assertEqual((mardi["recette"]["id"], mardi["fixe"], mardi["personnes"]), (omelette, False, None))
+        self.assertEqual((mercredi["recette"]["id"], mercredi["fixe"], mercredi["personnes"]), (veloute, True, 6))
 
     def test_deplacer_un_plat_vers_un_jour_vide(self):
+        # Le jour vide prend la place du plat, avec son propre nombre de personnes.
         veloute = self.id_recette("Velouté de poireaux")
-        depot.modifier_jour(self.conn, "2026-12-01", {"recette_id": veloute, "fixe": True})
+        depot.modifier_jour(self.conn, "2026-12-01", {"recette_id": veloute, "fixe": True, "personnes": 6})
+        depot.modifier_jour(self.conn, "2026-12-03", {"personnes": 3})
         etat = depot.echanger_jours(self.conn, "2026-12-01", "2026-12-03")
-        self.assertIsNone(etat["jours"][1]["recette"])
-        self.assertEqual((etat["jours"][3]["recette"]["id"], etat["jours"][3]["fixe"]), (veloute, True))
+        mardi, jeudi = etat["jours"][1], etat["jours"][3]
+        self.assertEqual((mardi["recette"], mardi["personnes"]), (None, 3))
+        self.assertEqual((jeudi["recette"]["id"], jeudi["fixe"], jeudi["personnes"]), (veloute, True, 6))
         # L'historique ne garde pas le plat à son ancien jour.
         repas = depot.historique(self.conn)["semaines"][0]["repas"]
-        self.assertEqual([r["date"] for r in repas], ["2026-12-03"])
+        self.assertEqual([(r["date"], r["personnes"]) for r in repas], [("2026-12-03", 6)])
 
     def test_echange_refuse(self):
         veloute = self.id_recette("Velouté de poireaux")
